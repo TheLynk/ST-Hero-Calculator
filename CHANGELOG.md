@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.13.1 — 2026-11-29
+
+- Import de captures (héros) : meilleure lecture des éléments. Les éléments de même forme mais de couleur différente (ex. Élément Tornade gris et Élément Gaïa vert) ne sont plus confondus : l'outil compare maintenant aussi la couleur de l'icône. Exemple : Denam (Chronomancien), 2 objets lus Tornade au lieu de Gaïa et Tornade. Les autres captures testées donnent le même résultat qu'avant.
+
 ## v1.13.0 — 2026-11-29
 
 - Affinité des enchantements : le bonus ×2 (élément ou esprit d'affinité) s'applique seulement si l'enchantement et l'objet sont tous les deux au palier 14 ou plus. Sinon, le bonus vaut ×1,5. Vérifié sur les Poings en crocs de dragon (T13) et les Grèves de la garde vermeille (T12) : la DEF d'Aaron passe de 4 511 à 4 339 (jeu : 4 343).

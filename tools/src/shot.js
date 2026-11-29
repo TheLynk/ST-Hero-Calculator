@@ -39,16 +39,18 @@ function tpl(key,I,idx,cols,cell,N,maskFn){const k=key+'|'+N;if(SH.tpl[k]) retur
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const n=j*N+i;if(F.A[n]>0.6&&(!maskFn||maskFn(i/N,j/N))) ids.push(n)}
   const P={ids,F,ch:[],gray:null};
   const prep=arr=>{let m=0;for(const n of ids) m+=arr[n];m/=ids.length||1;const c=new Float32Array(ids.length);let s=0;ids.forEach((n,q)=>{c[q]=arr[n]-m;s+=c[q]*c[q]});return {c,s:Math.sqrt(s)||1}};
-  P.ch=[prep(F.R),prep(F.G),prep(F.B)];const Gr=new Float32Array(N*N);for(let n=0;n<N*N;n++) Gr[n]=.299*F.R[n]+.587*F.G[n]+.114*F.B[n];P.gray=prep(Gr);
+  P.ch=[prep(F.R),prep(F.G),prep(F.B)];P.mu=[F.R,F.G,F.B].map(arr=>{let m=0;for(const n of ids) m+=arr[n];return m/(ids.length||1)});const Gr=new Float32Array(N*N);for(let n=0;n<N*N;n++) Gr[n]=.299*F.R[n]+.587*F.G[n]+.114*F.B[n];P.gray=prep(Gr);
   return SH.tpl[k]=P}
 function corr(P,arr,pc){let m=0;const ids=P.ids;for(const n of ids) m+=arr[n];m/=ids.length||1;let s=0,d=0;for(let q=0;q<ids.length;q++){const v=arr[ids[q]]-m;s+=pc.c[q]*v;d+=v*v}return s/(pc.s*(Math.sqrt(d)||1))}
-function score(P,F,gray){if(P.ids.length<12) return -1;
+// col : pénalité si la couleur moyenne diffère (ex. éléments de même forme : Gaïa vert et Tornade gris)
+function score(P,F,gray,col){if(P.ids.length<12) return -1;
+  if(col&&P.mu){const mu=[F.R,F.G,F.B].map(arr=>{let m=0;for(const n of P.ids) m+=arr[n];return m/P.ids.length});const d=Math.hypot(mu[0]-P.mu[0],mu[1]-P.mu[1],mu[2]-P.mu[2])/255;return (corr(P,F.R,P.ch[0])+corr(P,F.G,P.ch[1])+corr(P,F.B,P.ch[2]))/3-col*d}
   if(gray){if(!F.Gr){F.Gr=new Float32Array(F.R.length);for(let n=0;n<F.R.length;n++) F.Gr[n]=.299*F.R[n]+.587*F.G[n]+.114*F.B[n]}return corr(P,F.Gr,P.gray)}
   return (corr(P,F.R,P.ch[0])+corr(P,F.G,P.ch[1])+corr(P,F.B,P.ch[2]))/3}
 // cherche le meilleur modèle autour de (cx,cy) avec petits décalages et changements d'échelle
 function bestOf(I,cx,cy,S,cands,o){const N=o.N||20,offs=o.offs||[-.1,-.05,0,.05,.1],scs=o.scs||[.88,.94,1,1.06,1.12],best=new Map();
   for(const sc of scs)for(const dy of offs)for(const dx of offs){const F=samp(I,cx+dx*S,cy+dy*S,S*sc,N,2);
-    for(const c of cands){const v=score(c.P,F,o.gray);const b=best.get(c);if(!b||v>b.v) best.set(c,{v,dx,dy,sc})}}
+    for(const c of cands){const v=score(c.P,F,o.gray,o.col);const b=best.get(c);if(!b||v>b.v) best.set(c,{v,dx,dy,sc})}}
   return [...best.entries()].map(([c,b])=>({...c,...b})).sort((a,b)=>b.v-a.v)}
 // ---- lecture du texte ----
 // masque du texte : 'white' = blanc pur ; 'bright' = pixels les plus clairs (seuil d'Otsu) ; cut = coupe après un grand espace (bouton « + »)
@@ -160,7 +162,7 @@ async function analyse(file,W,say){
     const ec=D.enchants.filter(e=>e.kind==='element'&&SA.ench[e.name]!=null).map(e=>({e,P:tpl('en:'+e.name,SH.ench,SA.ench[e.name],SA.cols,SA.cell,16)}));
     const sc=D.enchants.filter(e=>e.kind==='spirit'&&SA.ench[e.name]!=null).map(e=>({e,P:tpl('sp:'+e.name,SH.ench,SA.ench[e.name],SA.cols,SA.cell,20,sin)}));
     const so={N:20,gray:true,offs:[-.12,-.06,0,.06,.12],scs:[.85,.95,1.05,1.15]};
-    const eb=bestOf(I,x0+2.36*s,y0+.15*s,.74*s,ec,{N:16,offs:[-.15,-.1,-.05,0,.05,.1,.15],scs:[.85,.95,1.05,1.15]});
+    const eb=bestOf(I,x0+2.36*s,y0+.15*s,.74*s,ec,{col:.6,N:16,offs:[-.15,-.1,-.05,0,.05,.1,.15],scs:[.85,.95,1.05,1.15]});
     const st=bestOf(I,x0+2.33*s,y0+.22*s,.6*s,sc,so), sb=bestOf(I,x0+2.396*s,y0+.905*s,.6*s,sc,so);
     (R.dbgEn=R.dbgEn||[]).push([eb[0].e.name+':'+eb[0].v.toFixed(2),st[0].e.name+':'+st[0].v.toFixed(2),sb[0].e.name+':'+sb[0].v.toFixed(2)].join(' '));
     let E=null,Sp=null,eU=false,sU=false;

@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.13.1 — 2026-11-29
+
+- Screenshot import (heroes): better element reading. Elements with the same shape but a different colour (e.g. grey Tornado Element and green Gaia Element) are no longer mixed up: the tool now also compares the icon colour. Example: Denam (Chronomancer), 2 items read as Tornado instead of Gaia and Tornado. The other tested screenshots give the same result as before.
+
 ## v1.13.0 — 2026-11-29
 
 - Enchantment affinity: the ×2 bonus (affinity element or spirit) applies only if the enchantment and the item are both tier 14 or higher. Otherwise the bonus is ×1.5. Verified on Dragonfang Fists (T13) and Vermilion Guard Greaves (T12): Aaron's DEF goes from 4,511 to 4,339 (game: 4,343).

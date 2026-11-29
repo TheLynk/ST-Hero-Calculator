@@ -1,6 +1,16 @@
 {
- "version": "1.13.0",
+ "version": "1.13.1",
  "entries": [
+  {
+   "v": "1.13.1",
+   "date": "2026-11-29",
+   "fr": [
+    "Import de captures (héros) : meilleure lecture des éléments. Les éléments de même forme mais de couleur différente (ex. Élément Tornade gris et Élément Gaïa vert) ne sont plus confondus : l'outil compare maintenant aussi la couleur de l'icône. Exemple : Denam (Chronomancien), 2 objets lus Tornade au lieu de Gaïa et Tornade. Les autres captures testées donnent le même résultat qu'avant."
+   ],
+   "en": [
+    "Screenshot import (heroes): better element reading. Elements with the same shape but a different colour (e.g. grey Tornado Element and green Gaia Element) are no longer mixed up: the tool now also compares the icon colour. Example: Denam (Chronomancer), 2 items read as Tornado instead of Gaia and Tornado. The other tested screenshots give the same result as before."
+   ]
+  },
   {
    "v": "1.13.0",
    "date": "2026-11-29",
