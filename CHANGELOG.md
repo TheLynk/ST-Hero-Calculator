@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.13.2 — 2026-11-29
+
+- Puissance du Chronomancien : +10 % pour sa compétence innée (2e essai de la quête), comme le jeu (constante adventurer_chronomancer_innate_power_mult = 0,1). Vérifié sur Denam : 53 077 dans l'outil, 53 074 dans le jeu (avant : 48 252, −9,1 %). Les meilleurs builds pré-calculés du Chronomancien sont recalculés ; les builds enregistrés dans votre navigateur seront recalculés une fois.
+
 ## v1.13.1 — 2026-11-29
 
 - Import de captures (héros) : meilleure lecture des éléments. Les éléments de même forme mais de couleur différente (ex. Élément Tornade gris et Élément Gaïa vert) ne sont plus confondus : l'outil compare maintenant aussi la couleur de l'icône. Exemple : Denam (Chronomancien), 2 objets lus Tornade au lieu de Gaïa et Tornade. Les autres captures testées donnent le même résultat qu'avant.

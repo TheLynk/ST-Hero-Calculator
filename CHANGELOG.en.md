@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.13.2 — 2026-11-29
+
+- Chronomancer power: +10% for its innate skill (2nd quest attempt), like the game (constant adventurer_chronomancer_innate_power_mult = 0.1). Verified on Denam: 53,077 in the tool, 53,074 in game (before: 48,252, −9.1%). The Chronomancer precomputed best builds are recomputed; builds stored in your browser will be recomputed once.
+
 ## v1.13.1 — 2026-11-29
 
 - Screenshot import (heroes): better element reading. Elements with the same shape but a different colour (e.g. grey Tornado Element and green Gaia Element) are no longer mixed up: the tool now also compares the icon colour. Example: Denam (Chronomancer), 2 items read as Tornado instead of Gaia and Tornado. The other tested screenshots give the same result as before.

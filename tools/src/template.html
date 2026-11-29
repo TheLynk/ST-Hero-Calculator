@@ -500,7 +500,9 @@ function evaluate(ctx,picks,skillFams){
   const pbm=inn&&/\+(\d+)% power bonus/i.exec(inn.effect||'');
   // Chevalier noir / de la mort : « achève tout ennemi sous 10 % de PV » → puissance ×1,10 (vérifié sur R1 : 138 964 = 126 340 × 1,10)
   const exm=inn&&/defeat any enemy below (\d+)% HP/i.exec(inn.effect||'');
-  const power=(ap+dp)*(pbm?1+pbm[1]/100:1)*(exm?1+exm[1]/100:1);
+  // Chronomancien : 2e essai de la quête → puissance ×1,10 (constante adventurer_chronomancer_innate_power_mult = 0,1 ; vérifié sur Denam : 48 252 × 1,1 = 53 077, jeu 53 074)
+  const chm=n==='Chronomancer'&&inn?0.1:0;
+  const power=(ap+dp)*(pbm?1+pbm[1]/100:1+chm)*(exm?1+exm[1]/100:1);
   const score=ctx.obj==='threat'? threat*1e9+power : power;
   return {score,power,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
 }
@@ -647,7 +649,7 @@ function evalBuild(gear,skillNames){
 // ---------- résultats stockés ----------
 // PRE : meilleurs builds pré-calculés pour les réglages courants (recalculés quand les données changent)
 const PRE=/*PRECOMP*/{version:'',builds:{}};
-const FORMULA='f13'; // à changer quand une formule de calcul change (invalide les builds stockés)
+const FORMULA='f14'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const DATA_VERSION=DV+'-'+FORMULA;
 function settingsKey(ctx){
   return JSON.stringify([ctx.cls.name,ctx.obj,ctx.lvl,ctx.q,ctx.trans,ctx.star,ctx.eT,ctx.goldWild,$('srcCraft').checked,$('srcChest').checked,$('srcPrem').checked,ctx.base,ctx.card,+$('cardLv').value]);

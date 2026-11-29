@@ -1,6 +1,16 @@
 {
- "version": "1.13.1",
+ "version": "1.13.2",
  "entries": [
+  {
+   "v": "1.13.2",
+   "date": "2026-11-29",
+   "fr": [
+    "Puissance du Chronomancien : +10 % pour sa compétence innée (2e essai de la quête), comme le jeu (constante adventurer_chronomancer_innate_power_mult = 0,1). Vérifié sur Denam : 53 077 dans l'outil, 53 074 dans le jeu (avant : 48 252, −9,1 %). Les meilleurs builds pré-calculés du Chronomancien sont recalculés ; les builds enregistrés dans votre navigateur seront recalculés une fois."
+   ],
+   "en": [
+    "Chronomancer power: +10% for its innate skill (2nd quest attempt), like the game (constant adventurer_chronomancer_innate_power_mult = 0.1). Verified on Denam: 53,077 in the tool, 53,074 in game (before: 48,252, −9.1%). The Chronomancer precomputed best builds are recomputed; builds stored in your browser will be recomputed once."
+   ]
+  },
   {
    "v": "1.13.1",
    "date": "2026-11-29",

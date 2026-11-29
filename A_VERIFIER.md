@@ -355,11 +355,11 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 | Géomancien | Astromancien | ✅ Albin · ✅ Astromancien top 1 |
 | Chevalier noir | Chevalier de la mort | ⬜ (achève sous 10 % de PV, comme le Chevalier de la mort) · ✅ R1 |
 | Velite | Prétorien | ⬜ · ⬜ (G1 : capture lue, puissance pas encore comparée) |
-| Chronomancien | Tisse-Sort | ⬜ · ✅ B1 |
+| Chronomancien | Tisse-Sort | ✅ Denam (53 077 / 53 074, puissance ×1,10) · ✅ B1 |
 
 **Champions :** ✅ Maladie (35 518 / 35 516). Les autres champions : ⬜ (comparez l'étoile de l'onglet Champions avec le jeu).
 
-**Total :** 8 classes vérifiées sur 42. 9 classes ont une règle spéciale à vérifier en priorité.
+**Total :** 9 classes vérifiées sur 42. 9 classes ont une règle spéciale à vérifier en priorité.
 
 ### Test 20 — Affinité selon le palier de l'objet (v1.13.0)
 
