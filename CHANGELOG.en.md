@@ -1,5 +1,11 @@
 # Changelog — ST Hero Calculator
 
+## v1.13.0 — 2026-11-29
+
+- Enchantment affinity: the ×2 bonus (affinity element or spirit) applies only if the enchantment and the item are both tier 14 or higher. Otherwise the bonus is ×1.5. Verified on Dragonfang Fists (T13) and Vermilion Guard Greaves (T12): Aaron's DEF goes from 4,511 to 4,339 (game: 4,343).
+- Berserker and Jarl power: the innate skill bonus now follows its real HP thresholds (SkillData.GetAverageBuffMultiplier). The Beast Unleashed (Jarl, 80 / 55 / 30%) counts ×1.65 instead of ×1.5: +82.5% ATK and +16.5% evasion in power. The Berserker (75 / 50 / 25%) does not change.
+- All precomputed best builds are recomputed. Builds stored in your browser will be recomputed once.
+
 ## v1.12.0 — 2026-11-28
 
 - Team and quests tab: simulation results are now saved in the browser (Simulate, Best team, Best champion, Best team + champion, Theoretical team). If you run again with exactly the same data (quest, booster, heroes, champion, settings, tool version), the result is loaded without recomputing, with the note “Already simulated”. If any data changes, the tool recomputes. The “Recompute” link forces a new computation. The tool keeps the last 150 results.

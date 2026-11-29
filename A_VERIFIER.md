@@ -315,6 +315,61 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 - Attention aux graines : Sibyle a 40 graines par stat, pas 80. Avec 80, l'outil donnait +5 % de PV et +3 % de DEF.
 - À vérifier : un Ninja (bonus compté à ×0,5).
 
+### Test 19 — Puissance de chaque classe : liste à vérifier
+
+**But :** vérifier que la puissance calculée par l'outil est la même que dans le jeu, pour chaque classe.
+
+**Ce qu'il faut envoyer, pour 1 héros de la classe :**
+1. une capture de l'onglet **Infos** du héros (puissance, PV, ATQ, DEF, ESQ, élément) ;
+2. le **preset exporté** de ce héros, avec les bonnes graines (souvent 40, pas 80).
+
+**Légende :** ✅ vérifiée · 🔶 règle spéciale, à vérifier en priorité · ⬜ formule standard, à vérifier une fois.
+
+**Ce que le code du jeu dit (Adventurer.CalculateRawEvasionPower et CalculateCriticalRatePower) :**
+- Daimyo : +15 % d'esquive dans la puissance.
+- Samouraï et Daimyo : +15 % de chance de critique dans la puissance.
+- Conquistador : chance de critique ×1,15 dans la puissance.
+- Baladin et Acrobate : une partie de l'esquive compte comme chance de critique.
+- Ninja et Sensei : bonus « jusqu'à subir des dégâts » comptés à ×0,5 (Ninja) ou ×0,75 (Sensei).
+- Berserker et Jarl : aucune règle propre dans ce code ; leur bonus passe par la moyenne des bonus de la compétence innée (SkillData.GetAverageBuffMultiplier). ✅ L'ajustement de l'outil (ST Central) donne le bon résultat pour le Berserker (Vivy, 29/11/2026).
+
+| Classe de base | Classe promue | État |
+|---|---|---|
+| Soldat | Mercenaire | ⬜ · ⬜ |
+| Voleur | Aigrefin | ⬜ · ⬜ |
+| Mage | Archimage | ⬜ · ⬜ |
+| Barbare | Grand chef | ⬜ · ⬜ |
+| Moine | Grand maître | ⬜ · ⬜ |
+| Clerc | Évêque | ⬜ · ⬜ |
+| Chevalier | Seigneur | ⬜ · ⬜ |
+| Mousquetaire | Conquistador | ⬜ · 🔶 (crit ×1,15) |
+| Druide | Archidruide | ⬜ · ⬜ |
+| Forestier | Guetteur | ⬜ · ⬜ |
+| Vagabond | Guidepas | ⬜ · 🔶 (esquive max 78 %) |
+| Sorcelleur | Malesort | ⬜ · ⬜ |
+| Samouraï | Daimyo | 🔶 (crit +15 %) · 🔶 (crit +15 %, esquive +15 %) |
+| Ninja | Sensei | 🔶 (bonus ×0,5) · ✅ Sibyle (404 753 / 404 730) |
+| Sorcelame | Sorceguerre | ⬜ · ✅ PartoutV2 |
+| Berserker | Jarl | ✅ Vivy (47 526 / 47 532) · 🔶 Aaron : à revérifier après la v1.13.0 (compétence innée ×1,65 au lieu de ×1,5) |
+| Baladin | Acrobate | 🔶 (esquive → crit) · 🔶 (esquive → crit) |
+| Géomancien | Astromancien | ✅ Albin · ✅ Astromancien top 1 |
+| Chevalier noir | Chevalier de la mort | ⬜ (achève sous 10 % de PV, comme le Chevalier de la mort) · ✅ R1 |
+| Velite | Prétorien | ⬜ · ⬜ (G1 : capture lue, puissance pas encore comparée) |
+| Chronomancien | Tisse-Sort | ⬜ · ✅ B1 |
+
+**Champions :** ✅ Maladie (35 518 / 35 516). Les autres champions : ⬜ (comparez l'étoile de l'onglet Champions avec le jeu).
+
+**Total :** 8 classes vérifiées sur 42. 9 classes ont une règle spéciale à vérifier en priorité.
+
+### Test 20 — Affinité selon le palier de l'objet (v1.13.0)
+
+- ✅ Le bonus d'affinité (élément ou esprit) vaut ×2 seulement si l'enchantement **et** l'objet sont au palier 14 ou plus. Sinon, il vaut ×1,5.
+  - Poings en crocs de dragon (T13) + Élément Géhenne (T14) : +164 DEF (×1,5). + Esprit de bahamut (T14) : +163 DEF (×1,5).
+  - Grèves de la garde vermeille (T12) + Élément Géhenne (T14) : +164 DEF (×1,5).
+- ✅ Objets de Mundra (Égide, Remède) : l'élément ×1,5 est plafonné à la stat brute de l'objet (sans l'esprit). L'outil trouve 723 / 386 de DEF, le jeu 724 / 387 (arrondi).
+- Aaron (Jarl) : DEF 4 339 dans l'outil, 4 343 dans le jeu (avant : 4 511).
+- À vérifier : l'Ambroisie de Vivy (T12, affinité Feu) avec l'Élément Géhenne (T14). Avec la nouvelle règle, son bonus de PV passe de ×2 à ×1,5. Comparez les PV de Vivy dans l'outil et dans le jeu, et envoyez la fiche de l'Ambroisie.
+
 ## Lecture des captures (import)
 
 | # | Test | Quoi envoyer |

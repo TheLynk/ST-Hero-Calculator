@@ -1,6 +1,20 @@
 {
- "version": "1.12.0",
+ "version": "1.13.0",
  "entries": [
+  {
+   "v": "1.13.0",
+   "date": "2026-11-29",
+   "fr": [
+    "Affinité des enchantements : le bonus ×2 (élément ou esprit d'affinité) s'applique seulement si l'enchantement et l'objet sont tous les deux au palier 14 ou plus. Sinon, le bonus vaut ×1,5. Vérifié sur les Poings en crocs de dragon (T13) et les Grèves de la garde vermeille (T12) : la DEF d'Aaron passe de 4 511 à 4 339 (jeu : 4 343).",
+    "Puissance des Berserkers et des Jarls : le bonus de la compétence innée suit maintenant ses vrais seuils de PV (SkillData.GetAverageBuffMultiplier). La bête déchaînée (Jarl, 80 / 55 / 30 %) compte ×1,65 au lieu de ×1,5 : +82,5 % d'ATK et +16,5 % d'esquive dans la puissance. Le Berserker (75 / 50 / 25 %) ne change pas.",
+    "Tous les meilleurs builds pré-calculés sont recalculés. Les builds enregistrés dans votre navigateur seront recalculés une fois."
+   ],
+   "en": [
+    "Enchantment affinity: the ×2 bonus (affinity element or spirit) applies only if the enchantment and the item are both tier 14 or higher. Otherwise the bonus is ×1.5. Verified on Dragonfang Fists (T13) and Vermilion Guard Greaves (T12): Aaron's DEF goes from 4,511 to 4,339 (game: 4,343).",
+    "Berserker and Jarl power: the innate skill bonus now follows its real HP thresholds (SkillData.GetAverageBuffMultiplier). The Beast Unleashed (Jarl, 80 / 55 / 30%) counts ×1.65 instead of ×1.5: +82.5% ATK and +16.5% evasion in power. The Berserker (75 / 50 / 25%) does not change.",
+    "All precomputed best builds are recomputed. Builds stored in your browser will be recomputed once."
+   ]
+  },
   {
    "v": "1.12.0",
    "date": "2026-11-28",

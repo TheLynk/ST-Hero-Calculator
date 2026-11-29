@@ -1,5 +1,11 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.13.0 — 2026-11-29
+
+- Affinité des enchantements : le bonus ×2 (élément ou esprit d'affinité) s'applique seulement si l'enchantement et l'objet sont tous les deux au palier 14 ou plus. Sinon, le bonus vaut ×1,5. Vérifié sur les Poings en crocs de dragon (T13) et les Grèves de la garde vermeille (T12) : la DEF d'Aaron passe de 4 511 à 4 339 (jeu : 4 343).
+- Puissance des Berserkers et des Jarls : le bonus de la compétence innée suit maintenant ses vrais seuils de PV (SkillData.GetAverageBuffMultiplier). La bête déchaînée (Jarl, 80 / 55 / 30 %) compte ×1,65 au lieu de ×1,5 : +82,5 % d'ATK et +16,5 % d'esquive dans la puissance. Le Berserker (75 / 50 / 25 %) ne change pas.
+- Tous les meilleurs builds pré-calculés sont recalculés. Les builds enregistrés dans votre navigateur seront recalculés une fois.
+
 ## v1.12.0 — 2026-11-28
 
 - Onglet Équipe et quêtes : les résultats des simulations sont maintenant enregistrés dans le navigateur (Simuler, Meilleure équipe, Meilleur champion, Meilleure équipe + champion, Équipe théorique). Si vous relancez avec exactement les mêmes données (quête, bonus, héros, champion, réglages, version de l'outil), le résultat est rechargé sans recalcul, avec la mention « Résultat déjà simulé ». Si une donnée change, l'outil recalcule. Le lien « Recalculer » force un nouveau calcul. L'outil garde les 150 derniers résultats.
