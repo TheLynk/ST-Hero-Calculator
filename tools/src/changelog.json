@@ -1,6 +1,20 @@
 {
- "version": "1.13.2",
+ "version": "1.14.0",
  "entries": [
+  {
+   "v": "1.14.0",
+   "date": "2026-12-01",
+   "fr": [
+    "Simulateur de quêtes : la colonne « Puissance » affiche la puissance dans la quête, comme l'écran de quête du jeu. Elle compte la compétence de chef et le chant d'aura du champion, les boosts et le mini-boss. La puissance hors quête est affichée en dessous. Vérifié avec Rudo : PassePartout 404 597 (jeu 404 558), B1 288 885 (jeu 288 877).",
+    "Puissance des champions : un effet à durée limitée (compétence de chef de Rudo) compte pour durée / (durée + 5), comme le jeu. Rudo : 40 028 (jeu 40 022 ; avant : 41 240).",
+    "Combat : l'effet à durée limitée de la compétence de chef de Rudo (critique, bonus de barrière) s'arrête à la fin du tour indiqué, comme le jeu. Avant, il durait toute la quête."
+   ],
+   "en": [
+    "Quest simulator: the “Power” column shows the power in the quest, like the game quest screen. It counts the champion leader skill and aurasong, boosts and the miniboss. The power outside the quest is shown below. Verified with Rudo: PassePartout 404,597 (game 404,558), B1 288,885 (game 288,877).",
+    "Champion power: a time-limited effect (Rudo's leader skill) counts for duration / (duration + 5), like the game. Rudo: 40,028 (game 40,022; before: 41,240).",
+    "Combat: the time-limited effect of Rudo's leader skill (crit, barrier bonus) ends at the end of the given round, like the game. Before, it lasted the whole quest."
+   ]
+  },
   {
    "v": "1.13.2",
    "date": "2026-11-29",

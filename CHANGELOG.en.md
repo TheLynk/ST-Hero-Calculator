@@ -1,5 +1,11 @@
 # Changelog — ST Hero Calculator
 
+## v1.14.0 — 2026-12-01
+
+- Quest simulator: the “Power” column shows the power in the quest, like the game quest screen. It counts the champion leader skill and aurasong, boosts and the miniboss. The power outside the quest is shown below. Verified with Rudo: PassePartout 404,597 (game 404,558), B1 288,885 (game 288,877).
+- Champion power: a time-limited effect (Rudo's leader skill) counts for duration / (duration + 5), like the game. Rudo: 40,028 (game 40,022; before: 41,240).
+- Combat: the time-limited effect of Rudo's leader skill (crit, barrier bonus) ends at the end of the given round, like the game. Before, it lasted the whole quest.
+
 ## v1.13.2 — 2026-11-29
 
 - Chronomancer power: +10% for its innate skill (2nd quest attempt), like the game (constant adventurer_chronomancer_innate_power_mult = 0.1). Verified on Denam: 53,077 in the tool, 53,074 in game (before: 48,252, −9.1%). The Chronomancer precomputed best builds are recomputed; builds stored in your browser will be recomputed once.

@@ -20,16 +20,22 @@ const FAMC={fighter:'Fighter',rogue:'Rogue',spellcaster:'Spellcaster'};
 const inCls=(list,h)=>!list||String(list).split(',').some(c=>FAMC[c.trim()]?FAMC[c.trim()]===h.family:c.trim()===h.gcls);
 // modificateurs (Quest.ApplyModifier) : valeurs additives, × effet (Mercenaire), × quête éclair (Bjorn), × boss (Ashley, ATQ et DEF)
 function buildMods(q,mods,party,opts){
-  const mi={mHp:1,mDmg:1,mPR:0,mCrit:1,mCM:1,mAoe:1,mAoeO:1,mEva:0,rab:0,bpm:1,hpCons:0,afam:0};
-  for(const h of party) Object.assign(h,{hpCons:0,aM:1,dM:1,hM:1,hA:0,sM:1,eB:0,cB:0,cmB:0,agM:1,rg:0});
+  const mi={mHp:1,mDmg:1,mPR:0,mCrit:1,mCM:1,mAoe:1,mAoeO:1,mEva:0,rab:0,bpm:1,hpCons:0,afam:0,bdur:[]};
+  for(const h of party) Object.assign(h,{hpCons:0,aM:1,dM:1,hM:1,hA:0,sM:1,eB:0,cB:0,cmB:0,agM:1,rg:0,dur:[]});
   for(const m of mods){if(!m) continue;
     const champ=m.modifierProvider==='champion'&&!m.isAurastone;
-    const fm=q.fl&&!m.isAurastone?(m.FlashQuestModMult||1):1, bm=(q.b||opts.mini)&&!m.isAurastone?(m.bossMult||1):1;
+    let fm=q.fl&&!m.isAurastone?(m.FlashQuestModMult||1):1; const bm=(q.b||opts.mini)&&!m.isAurastone?(m.bossMult||1):1;
+    // effets à durée (QuestModifierData.Duration, chef de Rudo) : en combat, annulés à la fin du tour « durée » (Quest.DoCombat) ;
+    // pour la puissance (Quest.GetModifiersForPowerCalculation), comptés × durée / (durée + 5)
+    const du=+m.duration||0; if(du&&opts.pow) fm*=du/(du+5);
+    if(du&&!opts.pow&&m.barrierPowerMult) mi.bdur.push({r:du,f:m.barrierPowerMult});
     mi.mHp+=m.mHp||0;mi.mDmg+=m.mDmg||0;mi.mPR+=m.mDmgPerRound||0;mi.mCrit+=m.mCrit||0;mi.mCM+=m.mCritMult||0;mi.mAoe+=m.mAoe||0;mi.mAoeO+=m.mAoeOdds||0;mi.mEva+=m.mEva||0;
     if(m.barrierPowerMult) mi.bpm*=m.barrierPowerMult; mi.rab+=m.randomAttackBonus||0; mi.hpCons+=m.hpConsumption||0; mi.afam+=m.atkFromAdvMult||0;
     for(const h of party){
       if(m.classes&&!inCls(m.classes,h)) continue;
       const e=(champ?1+(h.champB||0):1)*fm;
+      const d0=du&&!opts.pow?{r:du,aM:0,dM:0,eB:0,cB:0,cmB:0}:null;
+      if(d0){if(m.atk&&inCls(m.atkClass,h)) d0.aM=m.atk*e*bm; if(m.def) d0.dM=m.def*e*bm; if(m.evasion&&inCls(m.evasionClass,h)) d0.eB=m.evasion*e; if(m.critical&&inCls(m.criticalClass,h)) d0.cB=m.critical*e; if(m.critMult) d0.cmB=m.critMult*e; h.dur.push(d0)}
       if(m.atk&&inCls(m.atkClass,h)) h.aM+=m.atk*e*bm;
       if(m.def) h.dM+=m.def*e*bm;
       if(m.hp&&inCls(m.hpClass,h)) h.hM+=m.hp*e;
@@ -49,10 +55,10 @@ function buildMods(q,mods,party,opts){
 function fight(q,mi,party,R,opts){
   const isB=!!(q.b||opts.mini);
   const mMax=Math.round(q.hp*mi.mHp);let mHp=mMax;
-  const H=party.map(h=>{const hp=Math.round((h.hp+h.hA)*h.hM*(h.startHp||1));return{h,hp,max:Math.round((h.hp+h.hA)*h.hM),sh:Math.round((h.shield||0)*h.sM),shMax:Math.round((h.shield||0)*h.sM),hit:false,surv:false,lord:false,dance:false,rah:0,rnh:0,conq:0,dmg:0,absorbed:0,dead:false}});
+  const H=party.map(h=>{const hp=Math.round((h.hp+h.hA)*h.hM*(h.startHp||1));return{h,aM:h.aM,dM:h.dM,eB:h.eB,cB:h.cB,cmB:h.cmB,hp,max:Math.round((h.hp+h.hA)*h.hM),sh:Math.round((h.shield||0)*h.sM),shMax:Math.round((h.shield||0)*h.sM),hit:false,surv:false,lord:false,dance:false,rah:0,rnh:0,conq:0,dmg:0,absorbed:0,dead:false}});
   const alive=()=>H.filter(x=>!x.dead);
   const evaOf=(x,round)=>{const h=x.h;if(round===1&&h.cls==='Daimyo') return 1;
-    let e=h.eva+h.eB-(q.acc||0);
+    let e=h.eva+x.eB-(q.acc||0);
     if(h.bers) e+=h.bers.evaBuf*bersN(x); if(h.ninja&&!x.hit) e+=h.ninja.evaBuf;
     return Math.min(e,h.maxEva)};
   const bersN=x=>{const r=x.hp/x.max;return x.h.bers.th.filter(t=>r<=t).length};
@@ -70,7 +76,11 @@ function fight(q,mi,party,R,opts){
   };
   const lordSave=(x,dmg,dm)=>{if(x.h.cls==='Lord'||x.hp-Math.max(1,Math.round(dm*dmg))>0) return null;
     return H.find(y=>y.h.cls==='Lord'&&!y.dead&&!y.lord)||null};
+  let bpm=mi.bpm;
   for(;round<=maxR;round++){
+    // fin des effets à durée (annulés à la fin du tour « durée »)
+    for(const b of mi.bdur) if(b.r===round-1) bpm/=b.f;
+    for(const x of H) for(const d of x.h.dur||[]) if(d.r===round-1){x.aM-=d.aM;x.dM-=d.dM;x.eB-=d.eB;x.cB-=d.cB;x.cmB-=d.cmB}
     for(const x of alive()) x.rnh++;
     // --- attaque du monstre ---
     const al=alive(); if(!al.length) break;
@@ -78,7 +88,7 @@ function fight(q,mi,party,R,opts){
     if(al.length>1&&R()<=q.ao*mi.mAoeO){
       for(const x of al){ if(x.dead) continue;
         const dmg=Math.round(q.aoe*mi.mAoe*grow); let ev=R()<Math.max(0,evaOf(x,round));
-        const dm=defMult(x.h.def*x.h.dM*(isB?x.h.bossD:1),tdef,false);
+        const dm=defMult(x.h.def*x.dM*(isB?x.h.bossD:1),tdef,false);
         const L=lordSave(x,dmg,dm); let t=x; if(L){L.lord=true;t=L;ev=false}
         hitHero(t,dmg,false,true,ev,dm,x);
       }
@@ -88,7 +98,7 @@ function fight(q,mi,party,R,opts){
       let ev=R()<Math.max(0,evaOf(x,round));
       const crit=R()<q.cr*mi.mCrit;
       let dmg=q.dmg*mi.mDmg*grow; if(crit) dmg*=q.cm*mi.mCM; dmg=Math.round(dmg);
-      const dm=defMult(x.h.def*x.h.dM*(isB?x.h.bossD:1),tdef,crit);
+      const dm=defMult(x.h.def*x.dM*(isB?x.h.bossD:1),tdef,crit);
       const L=lordSave(x,dmg,dm); let t=x; if(L){L.lord=true;t=L;ev=false}
       hitHero(t,dmg,crit,false,ev,dm,x);
     }
@@ -98,7 +108,7 @@ function fight(q,mi,party,R,opts){
     // --- barrière élémentaire ---
     let shattered=true;
     if(q.bp>0&&opts.bel){let pw=0;for(const x of alive()){const h=x.h;if(h.elem===opts.bel) pw+=h.el;else if(h.elem==='all'||h.elem==='Any') pw+=Math.round(h.el*cn('all_element_barrier_effectiveness',0.5))}
-      shattered=Math.round(pw*mi.bpm)>=q.bp}
+      shattered=Math.round(pw*bpm)>=q.bp}
     // --- attaques des héros ---
     for(const x of H){ if(x.dead||mHp<=0) continue; const h=x.h;
       const mEv=mi.mEva>0&&R()<Math.min(mi.mEva,cn('quest_evasion_max',0.75));
@@ -106,13 +116,13 @@ function fight(q,mi,party,R,opts){
       if(round===1&&(h.cls==='Samurai'||h.cls==='Daimyo')) crit=true;
       else if(x.dance) crit=true;
       else if(mEv) crit=false;
-      else {let c=h.crit+h.cB-(q.po||0); if(h.ninja&&!x.hit) c+=h.ninja.critBuf; crit=R()<Math.max(0,c)}
+      else {let c=h.crit+x.cB-(q.po||0); if(h.ninja&&!x.hit) c+=h.ninja.critBuf; crit=R()<Math.max(0,c)}
       // ATQ de combat (Character.GetBattleAttack) : bonus conditionnels ajoutés au % d'ATQ
       let cond=0; if(isB) cond+=h.bossA; if(round===1) cond+=h.dino; if(mHp/mMax<0.5) cond+=h.shark; if(h.bers) cond+=h.bers.atkBuf*bersN(x);
       const atk=(h.atk+(h.hemma?x.absorbed*h.aBr*(h.card||1):0))*(h.aBr+cond)/h.aBr; // Hemma : PV absorbés ajoutés à l'ATQ de base
       const rb=mi.rab>0?R()*mi.rab:0;
-      let d=atk*(h.aM*(1+rb));
-      if(crit){let m=h.cm+h.cmB+(h.cls==='Conquistador'?cn('adventurer_conquistador_crit_bonus',0.25)*x.conq:0); if(m>1) d*=m;
+      let d=atk*(x.aM*(1+rb));
+      if(crit){let m=h.cm+x.cmB+(h.cls==='Conquistador'?cn('adventurer_conquistador_crit_bonus',0.25)*x.conq:0); if(m>1) d*=m;
         if(h.cls==='Conquistador') x.conq=Math.min(x.conq+1,cn('adventurer_conquistador_crit_max_stacks',4))}
       else x.conq=0;
       d=Math.max(1,Math.round(d))*(1-(q.dr||0));

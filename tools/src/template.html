@@ -475,8 +475,19 @@ function evaluate(ctx,picks,skillFams){
   const crit=critSet>=0?critSet:Math.min(100,pct(cls.crit)*100+ic*100+T.crit);
   const cm=cls.critDmg+T.critD/100;
   const eva=evaSet>=0?evaSet:pct(cls.eva)*100+ie*100+T.eva;
-  // puissance (ST Central)
-  const n=cls.name; let ev=eva;
+  // puissance (ST Central) : voir powerOf
+  const pp={n:cls.name,inn,atkPw,defPw,hp,crit,cm,eva,threat,aMod:1+T.atkP/100+cAtk};
+  const {power,ap,dp,nEva}=powerOf(pp);
+  const score=ctx.obj==='threat'? threat*1e9+power : power;
+  return {score,power,pp,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
+}
+
+/* ---------- puissance (Character.CalculateRawPower) ; Q : modificateurs de quête (facultatif) ---------- */
+function powerOf(P,Q){
+  const {n,inn,threat,aMod}=P; let {atkPw,defPw,hp,crit,cm,eva}=P;
+  // modificateurs de quête (Character.CalculatePower(ModifiersInfo, QuestData)) : ATQ ×, DEF ×, PV (+, ×), crit +, dégâts crit +, esquive +
+  if(Q){atkPw*=Q.aM*(1+(Q.rab||0)/2);defPw*=Q.dM;hp=(hp+Q.hA)*Q.hM;crit=Math.min(100,crit+Q.cB*100);cm+=Q.cmB;eva+=Q.eB*100}
+  let ev=eva;
   // Berserker / Jarl : bonus de la compétence innée sous les seuils de PV, comptés à leur multiplicateur moyen (SkillData.GetAverageBuffMultiplier) :
   // (s1−s2)×1 + (s2−s3)×2 + s3×3 ; 75/50/25 % → ×1,5 (vérifié : Berserker Vivy, +40 % ATK → +60 %) ; 80/55/30 % (Jarl, la bête déchaînée) → ×1,65
   const bz=(n==='Berserker'||n==='Jarl')&&inn&&/\+(\d+)% Attack and \+(\d+)% Evasion when HP falls below (\d+)%.*?below (\d+)% HP.*?below (\d+)% HP/i.exec(inn.effect||'');
@@ -490,7 +501,6 @@ function evaluate(ctx,picks,skillFams){
   if(nb) ev=eva+nEva*nbm;
   const e=Math.min(ev,n==='Pathfinder'?78:75)/100,critP=nb?Math.min(100,crit+nCrit*nbm):crit;
   let ap=atkPw*(1+critP/100*(cm-1))*0.8;
-  const aMod=1+T.atkP/100+cAtk;
   if(n==='Berserker'||n==='Jarl') ap*=(aMod+bzAtk)/aMod;
   if(n==='Samurai'||n==='Daimyo') ap+=atkPw*0.15*(cm-1)*0.8;
   if(n==='Dancer'||n==='Acrobat') ap+=atkPw*0.2*Math.min(eva,80)/100*(cm-1);
@@ -503,8 +513,7 @@ function evaluate(ctx,picks,skillFams){
   // Chronomancien : 2e essai de la quête → puissance ×1,10 (constante adventurer_chronomancer_innate_power_mult = 0,1 ; vérifié sur Denam : 48 252 × 1,1 = 53 077, jeu 53 074)
   const chm=n==='Chronomancer'&&inn?0.1:0;
   const power=(ap+dp)*(pbm?1+pbm[1]/100:1+chm)*(exm?1+exm[1]/100:1);
-  const score=ctx.obj==='threat'? threat*1e9+power : power;
-  return {score,power,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
+  return {power,ap,dp,nEva};
 }
 
 /* ---------- options par emplacement ---------- */

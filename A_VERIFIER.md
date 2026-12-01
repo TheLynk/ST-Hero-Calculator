@@ -370,6 +370,22 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 - Aaron (Jarl) : DEF 4 339 dans l'outil, 4 343 dans le jeu (avant : 4 511).
 - À vérifier : l'Ambroisie de Vivy (T12, affinité Feu) avec l'Élément Géhenne (T14). Avec la nouvelle règle, son bonus de PV passe de ×2 à ×1,5. Comparez les PV de Vivy dans l'outil et dans le jeu, et envoyez la fiche de l'Ambroisie.
 
+### Test 21 — Puissance dans l'écran de quête (v1.14.0)
+
+**Ce que l'outil fait :** la colonne « Puissance » du simulateur suit le jeu (QuestSetupPartyControl.CalculateValuesForCharacter → Character.CalculatePower(ModifiersInfo, QuestData)).
+- ATQ × multiplicateur d'ATQ × (1 + bonus d'attaque aléatoire / 2), DEF × multiplicateur, PV (+ bonus) × multiplicateur, crit +, dégâts crit +, esquive +.
+- Les modificateurs viennent de toute l'équipe : chef et chant d'aura du champion, boosts, mini-boss.
+- Un effet à durée limitée (chef de Rudo, 6 tours au rang 4) compte × durée / (durée + 5) (Quest.GetModifiersForPowerCalculation).
+
+**Vérifié le 01/12/2026 (Jungle antique, Rudo rang 4/5 + Aura de tempêtes) :**
+- PassePartout : 404 597 dans l'outil, 404 558 dans le jeu.
+- B1 : 288 885 dans l'outil, 288 877 dans le jeu.
+- Rudo (champion) : 40 028 dans l'outil, 40 022 dans le jeu (avant : 41 240).
+
+**À vérifier :**
+1. 🔶 Aaron (Jarl) dans la même équipe : le jeu affiche 76 337.
+2. 🔶 Une équipe avec un boost d'ATQ : comparez la puissance de chaque héros.
+
 ## Lecture des captures (import)
 
 | # | Test | Quoi envoyer |

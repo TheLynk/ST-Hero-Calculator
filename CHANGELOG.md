@@ -1,5 +1,11 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.14.0 — 2026-12-01
+
+- Simulateur de quêtes : la colonne « Puissance » affiche la puissance dans la quête, comme l'écran de quête du jeu. Elle compte la compétence de chef et le chant d'aura du champion, les boosts et le mini-boss. La puissance hors quête est affichée en dessous. Vérifié avec Rudo : PassePartout 404 597 (jeu 404 558), B1 288 885 (jeu 288 877).
+- Puissance des champions : un effet à durée limitée (compétence de chef de Rudo) compte pour durée / (durée + 5), comme le jeu. Rudo : 40 028 (jeu 40 022 ; avant : 41 240).
+- Combat : l'effet à durée limitée de la compétence de chef de Rudo (critique, bonus de barrière) s'arrête à la fin du tour indiqué, comme le jeu. Avant, il durait toute la quête.
+
 ## v1.13.2 — 2026-11-29
 
 - Puissance du Chronomancien : +10 % pour sa compétence innée (2e essai de la quête), comme le jeu (constante adventurer_chronomancer_innate_power_mult = 0,1). Vérifié sur Denam : 53 077 dans l'outil, 53 074 dans le jeu (avant : 48 252, −9,1 %). Les meilleurs builds pré-calculés du Chronomancien sont recalculés ; les builds enregistrés dans votre navigateur seront recalculés une fois.
