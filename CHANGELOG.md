@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.14.2 — 2026-12-01
+
+- Puissance dans la quête : le critique n'est plus plafonné à 100 %, comme le jeu (Character.CalculateRawPower). PartoutV2 avec le méga boost d'ATQ : 1 177 605 (avant : 944 923 ; jeu : 1 251 949). PassePartout, R1 et Rudo ne changent pas.
+
 ## v1.14.1 — 2026-12-01
 
 - Combat : « Chances de critique fixées à 20 % » (artefact de Kiku-Ichimonji) et « Esquive fixée » bloquent aussi les bonus en quête, comme le jeu (Character.GetBattleCriticalRate). Le +50 % de crit du chef de Rudo et le crit des boosts ne s'ajoutent plus à ces héros. Avant, l'outil leur donnait trop de dégâts et un risque de mort trop bas.

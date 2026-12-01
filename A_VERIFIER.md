@@ -236,7 +236,7 @@ Seule la 3e ligne donne les 2 chiffres. Mais elle utilise 2 règles inconnues, s
 - Jeu : Rudo B (40–60 %), PassePartout, B1 et R1 A (15–40 %). Le jeu fait 50 combats : la note peut varier.
 - Outil v1.14.0 : 0,6 à 11 % (trop optimiste : crit des héros à Kiku compté à 47 % au lieu de 20 %).
 - Outil v1.14.1 (presets du 28/11) : Rudo 68 %, PassePartout 55 %, B1 63 %, R1 62 %. Rudo est bon ; les héros sont encore trop pessimistes d'environ 20 points.
-- 🔶 Cause restante à trouver.
+- ✅ Vérifié par l'utilisateur le 01/12/2026 : avec la v1.14.1, les résultats de l'outil sont similaires à ceux du jeu.
 
 **Ce qui n'est pas encore vérifié :**
 
@@ -393,7 +393,10 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 
 **À vérifier :**
 1. 🔶 Aaron (Jarl) dans la même équipe : le jeu affiche 76 337.
-2. 🔶 Une équipe avec un boost d'ATQ : comparez la puissance de chaque héros.
+2. Méga boost d'ATQ (01/12/2026, Rudo + PartoutV2 + PassePartout + R1) :
+   - ✅ Rudo 63 956 / 63 947 ; PassePartout 1 062 535 / 1 062 373 ; R1 542 551 / 542 846 (outil / jeu).
+   - 🔶 PartoutV2 : 1 177 605 dans l'outil (v1.14.2, crit non plafonné), 1 251 949 dans le jeu (−5,9 %). Son crit dépasse 100 % dans la quête (72 + 30 + 27 %).
+   - À faire : la puissance de PartoutV2 dans la quête SANS boost (l'outil prévoit 515 773).
 
 ## Lecture des captures (import)
 

@@ -1,6 +1,16 @@
 {
- "version": "1.14.1",
+ "version": "1.14.2",
  "entries": [
+  {
+   "v": "1.14.2",
+   "date": "2026-12-01",
+   "fr": [
+    "Puissance dans la quête : le critique n'est plus plafonné à 100 %, comme le jeu (Character.CalculateRawPower). PartoutV2 avec le méga boost d'ATQ : 1 177 605 (avant : 944 923 ; jeu : 1 251 949). PassePartout, R1 et Rudo ne changent pas."
+   ],
+   "en": [
+    "Power in the quest: crit is no longer capped at 100%, like the game (Character.CalculateRawPower). PartoutV2 with the Mega Power Booster: 1,177,605 (before: 944,923; game: 1,251,949). PassePartout, R1 and Rudo do not change."
+   ]
+  },
   {
    "v": "1.14.1",
    "date": "2026-12-01",

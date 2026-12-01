@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.14.2 — 2026-12-01
+
+- Power in the quest: crit is no longer capped at 100%, like the game (Character.CalculateRawPower). PartoutV2 with the Mega Power Booster: 1,177,605 (before: 944,923; game: 1,251,949). PassePartout, R1 and Rudo do not change.
+
 ## v1.14.1 — 2026-12-01
 
 - Combat: “Critical Hit Chance is set to 20%” (Kiku-Ichimonji artifact) and “Evasion is set” also block quest bonuses, like the game (Character.GetBattleCriticalRate). Rudo's +50% leader crit and booster crit no longer add to these heroes. Before, the tool gave them too much damage and a too low death risk.

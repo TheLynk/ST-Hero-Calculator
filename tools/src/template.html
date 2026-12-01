@@ -486,7 +486,8 @@ function evaluate(ctx,picks,skillFams){
 function powerOf(P,Q){
   const {n,inn,threat,aMod}=P; let {atkPw,defPw,hp,crit,cm,eva}=P;
   // modificateurs de quête (Character.CalculatePower(ModifiersInfo, QuestData)) : ATQ ×, DEF ×, PV (+, ×), crit +, dégâts crit +, esquive +
-  if(Q){atkPw*=Q.aM*(1+(Q.rab||0)/2);defPw*=Q.dM;hp=(hp+Q.hA)*Q.hM;crit=Math.min(100,crit+Q.cB*100);cm+=Q.cmB;eva+=Q.eB*100}
+  // crit non plafonné à 100 % (Character.CalculateRawPower : ATQ × 0,8 × (1 − crit + crit × dégâts crit), sans limite)
+  if(Q){atkPw*=Q.aM*(1+(Q.rab||0)/2);defPw*=Q.dM;hp=(hp+Q.hA)*Q.hM;crit=crit+Q.cB*100;cm+=Q.cmB;eva+=Q.eB*100}
   let ev=eva;
   // Berserker / Jarl : bonus de la compétence innée sous les seuils de PV, comptés à leur multiplicateur moyen (SkillData.GetAverageBuffMultiplier) :
   // (s1−s2)×1 + (s2−s3)×2 + s3×3 ; 75/50/25 % → ×1,5 (vérifié : Berserker Vivy, +40 % ATK → +60 %) ; 80/55/30 % (Jarl, la bête déchaînée) → ×1,65
@@ -499,7 +500,7 @@ function powerOf(P,Q){
   const nb=(n==='Ninja'||n==='Sensei')&&inn&&/\+(\d+)% Evasion and \+(\d+)% Critical Hit Chance until damaged/i.exec(inn.effect||''),nbm=n==='Sensei'?0.75:0.5;
   const nEva=nb?+nb[1]:0,nCrit=nb?+nb[2]:0;
   if(nb) ev=eva+nEva*nbm;
-  const e=Math.min(ev,n==='Pathfinder'?78:75)/100,critP=nb?Math.min(100,crit+nCrit*nbm):crit;
+  const e=Math.min(ev,n==='Pathfinder'?78:75)/100,critP=nb?(Q?crit+nCrit*nbm:Math.min(100,crit+nCrit*nbm)):crit;
   let ap=atkPw*(1+critP/100*(cm-1))*0.8;
   if(n==='Berserker'||n==='Jarl') ap*=(aMod+bzAtk)/aMod;
   if(n==='Samurai'||n==='Daimyo') ap+=atkPw*0.15*(cm-1)*0.8;
