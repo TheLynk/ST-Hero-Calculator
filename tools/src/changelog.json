@@ -1,6 +1,16 @@
 {
- "version": "1.14.2",
+ "version": "1.14.3",
  "entries": [
+  {
+   "v": "1.14.3",
+   "date": "2026-12-02",
+   "fr": [
+    "Puissance d'Ashley : +15 % de crit, pour son coup critique garanti au 1er tour, comme le Samouraï et le Daimyo. Dans la quête (Jungle antique, boss) : 71 240 dans l'outil, 71 232 dans le jeu (avant : 65 608). Hors quête : 63 140 (avant : 58 376)."
+   ],
+   "en": [
+    "Ashley's power: +15% crit, for her guaranteed critical hit on round 1, like the Samurai and the Daimyo. In the quest (Ancient Jungle, boss): 71,240 in the tool, 71,232 in game (before: 65,608). Outside the quest: 63,140 (before: 58,376)."
+   ]
+  },
   {
    "v": "1.14.2",
    "date": "2026-12-01",

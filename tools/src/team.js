@@ -238,10 +238,11 @@ function seedFit(u){const v=cfg(u),g={atk:+v.tCAtk||0,def:+v.tCDef||0,hp:+v.tCHp
 // ===== meilleur équipement d'un champion (familier + chant d'aura) =====
 // puissance du jeu (Hero.get_Power → Character.CalculatePower) avec la compétence de chef du champion et son chant d'aura comme modificateurs
 // vérifié sur Maladie : 35 516 (ATQ ×1,3, crit +10 %, esquive +15 %, dégâts crit +0,25)
+// Ashley : critique garanti au 1er tour (Quest.IsNextAttackCritical) → crit +15 % dans la puissance, comme Samouraï / Daimyo ; vérifié : 71 240 dans la quête, jeu 71 232
 // puissance du champion (Hero.get_Power) : sa compétence de chef et son chant d'aura comptés comme modificateurs de quête ;
 // effet à durée (chef de Rudo) compté × durée / (durée + 5) (Quest.GetModifiersForPowerCalculation) ; vérifié sur Rudo : 40 028 contre 40 022
 function champPower(u,s,aMod,threatAdd){const c=SD.champs[u],m=SD.mods[c.sk[s.sk-1]]||{},a=aMod||{},du=+m.duration||0,f=du?du/(du+5):1,g=k=>(+m[k]||0)*f+(+a[k]||0);
-  const atk=s.atk*(1+g('atk')),def=s.def*(1+g('def')),hp=s.hp*(1+g('hp')),e=Math.min(0.75,s.eva+g('evasion')),cr=s.crit+g('critical'),cm=s.cm+g('critMult'),th=(c.aggro||0)+(threatAdd||0);
+  const atk=s.atk*(1+g('atk')),def=s.def*(1+g('def')),hp=s.hp*(1+g('hp')),e=Math.min(0.75,s.eva+g('evasion')),cr=s.crit+g('critical')+(u==='ashley'?0.15:0),cm=s.cm+g('critMult'),th=(c.aggro||0)+(threatAdd||0);
   const ap=atk*(1+cr*(cm-1))*0.8,dp=th*hp/(1-e)*0.025+th*def*0.008+hp/(1-e)*5+def*1.2;return Math.round(ap+dp)}
 const auraModI=n=>{const g=n&&GM&&GM.items&&GM.items[n];const id=g&&g.uid;return id&&SD.mods[id]&&SD.mods[id].isAurastone?SD.mods[id]:null};
 function bestGear(u,mode,q,maxT){const v=cfg(u),c=SD.champs[u],lvl=Math.max(1,Math.min(100,+v.tCLvl||1)),rank=+v.tCRank||11,re=Math.max(0,+v.tCRe||0),tit=!!v.tCTitan,par=!!v.tCPar,seeds={atk:v.tCSa,def:v.tCSd,hp:v.tCSh};
@@ -281,7 +282,7 @@ function gearIcons(){for(const x of ['Fam','Aur']){const it=ITEM[$t('t'+x+'I').v
 // puissance du champion avec sa config (valeurs du jeu si cochées), compétence de chef et chant d'aura compris
 function cfgPower(u,Q){const v=cfg(u),s={...cfgStats(u)};if(v.tCUse){const o=(k,f)=>{if(v[k]!=null&&v[k]!=='') s[f]=k==='tCEva'?+v[k]/100:+v[k]};o('tCHp','hp');o('tCAtk','atk');o('tCDef','def');o('tCEva','eva')}
   const th=gearCfg(v).reduce((n,g)=>{const e=g.s&&ENCH[g.s];return n+(e?(+e.threat||0):0)},0);
-  if(Q){const T=(SD.champs[u].aggro||0)+th,atk=s.atk*Q.aM*(1+(Q.rab||0)/2),def=s.def*Q.dM,hp=(s.hp+Q.hA)*Q.hM,e=Math.min(0.75,s.eva+Q.eB),cr=s.crit+Q.cB,cm=s.cm+Q.cmB;
+  if(Q){const T=(SD.champs[u].aggro||0)+th,atk=s.atk*Q.aM*(1+(Q.rab||0)/2),def=s.def*Q.dM,hp=(s.hp+Q.hA)*Q.hM,e=Math.min(0.75,s.eva+Q.eB),cr=s.crit+Q.cB+(u==='ashley'?0.15:0),cm=s.cm+Q.cmB;
     return Math.round(atk*(1+cr*(cm-1))*0.8+T*hp/(1-e)*0.025+T*def*0.008+hp/(1-e)*5+def*1.2)}
   return champPower(u,s,auraModU(u),th)}
 // puissance affichée dans l'écran de quête (QuestSetupPartyControl.CalculateValuesForCharacter) : modificateurs de toute l'équipe

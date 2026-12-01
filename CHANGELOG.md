@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.14.3 — 2026-12-02
+
+- Puissance d'Ashley : +15 % de crit, pour son coup critique garanti au 1er tour, comme le Samouraï et le Daimyo. Dans la quête (Jungle antique, boss) : 71 240 dans l'outil, 71 232 dans le jeu (avant : 65 608). Hors quête : 63 140 (avant : 58 376).
+
 ## v1.14.2 — 2026-12-01
 
 - Puissance dans la quête : le critique n'est plus plafonné à 100 %, comme le jeu (Character.CalculateRawPower). PartoutV2 avec le méga boost d'ATQ : 1 177 605 (avant : 944 923 ; jeu : 1 251 949). PassePartout, R1 et Rudo ne changent pas.

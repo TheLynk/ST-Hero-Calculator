@@ -397,6 +397,10 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
    - ✅ Rudo 63 956 / 63 947 ; PassePartout 1 062 535 / 1 062 373 ; R1 542 551 / 542 846 (outil / jeu).
    - 🔶 PartoutV2 : 1 177 605 dans l'outil (v1.14.2, crit non plafonné), 1 251 949 dans le jeu (−5,9 %). Son crit dépasse 100 % dans la quête (72 + 30 + 27 %).
    - À faire : la puissance de PartoutV2 dans la quête SANS boost (l'outil prévoit 515 773).
+3. Ashley + PassePartout + B1 + Aaron, sans boost (02/12/2026, v1.14.3) :
+   - ✅ PassePartout 329 663 / 329 661 ; B1 241 845 / 241 845 ; Aaron 83 320 / 83 192 ; Ashley 71 240 / 71 232 (outil / jeu).
+   - Notes : jeu Ashley S, les 3 héros A ; outil Ashley A (21 %), les 3 héros A. Écart de note faible (le jeu fait 50 combats).
+   - 🔶 Puissance d'Ashley hors quête (fiche du champion) : l'outil donne 63 140.
 
 ## Lecture des captures (import)
 

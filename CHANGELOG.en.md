@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.14.3 — 2026-12-02
+
+- Ashley's power: +15% crit, for her guaranteed critical hit on round 1, like the Samurai and the Daimyo. In the quest (Ancient Jungle, boss): 71,240 in the tool, 71,232 in game (before: 65,608). Outside the quest: 63,140 (before: 58,376).
+
 ## v1.14.2 — 2026-12-01
 
 - Power in the quest: crit is no longer capped at 100%, like the game (Character.CalculateRawPower). PartoutV2 with the Mega Power Booster: 1,177,605 (before: 944,923; game: 1,251,949). PassePartout, R1 and Rudo do not change.
