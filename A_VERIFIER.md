@@ -225,9 +225,18 @@ Seule la 3e ligne donne les 2 chiffres. Mais elle utilise 2 règles inconnues, s
 - Attaque de zone (si l'équipe a 2 héros vivants ou plus) : chance « aoeOdds » ; sinon une cible tirée au sort selon la menace.
 - Dégâts reçus × multiplicateur de DEF : 1 + (DEF cible − DEF) / (2 × DEF cible), entre 0,5 et 2. Au-delà de 2 × la DEF cible : 50 % → 30 % → 25 %. Un coup critique ne descend jamais sous ×1.
 - Esquive : esquive − précision de la quête, 75 % max (78 % Éclaireur).
-- Barrière non brisée : −80 % de dégâts. Les éléments des héros vivants sont additionnés à chaque tour.
+- Barrière non brisée : −80 % de dégâts. Calculée une seule fois, avec tous les héros, même morts (v1.14.1, QuestData.IsBarrierShattered).
+- Critique ou esquive « fixé à X % » (artefact, ex. Kiku-Ichimonji) : aucun bonus de quête ne s'ajoute (v1.14.1, SkillData.CriticalRateOverride).
+- Effet à durée limitée (chef de Rudo) : s'arrête à la fin du tour indiqué (v1.14.0).
+- Risque de mort : 1er combat seulement (le jeu ne fait pas de 2e essai pour la note).
 - Classes : Samouraï et Daimyo (1er tour), Danseur et Acrobate (critique après une esquive), Ninja et Sensei, Berserker et Jarl, Seigneur (protège un allié), Clerc et Évêque (survit une fois), Conquistador, Chevalier noir et de la mort (achève sous 10 %), Chronomancien et Tisse-Sort (2e essai).
-- Champion : compétence de chef selon le rang, Mercenaire +25 %, Bjorn ×2 en quête éclair, Ashley ×2 contre un boss, Hemma (absorbe des PV).
+- Champion : compétence de chef selon le rang, Mercenaire +25 %, Bjorn ×2 en quête éclair, Ashley ×2 contre un boss et critique au 1er tour, Hemma (absorbe des PV).
+
+**Comparaison du 01/12/2026 (Jungle antique difficile, Rudo + PassePartout + B1 + R1, v1.14.1) :**
+- Jeu : Rudo B (40–60 %), PassePartout, B1 et R1 A (15–40 %). Le jeu fait 50 combats : la note peut varier.
+- Outil v1.14.0 : 0,6 à 11 % (trop optimiste : crit des héros à Kiku compté à 47 % au lieu de 20 %).
+- Outil v1.14.1 (presets du 28/11) : Rudo 68 %, PassePartout 55 %, B1 63 %, R1 62 %. Rudo est bon ; les héros sont encore trop pessimistes d'environ 20 points.
+- 🔶 Cause restante à trouver.
 
 **Ce qui n'est pas encore vérifié :**
 

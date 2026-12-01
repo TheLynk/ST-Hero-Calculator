@@ -479,7 +479,7 @@ function evaluate(ctx,picks,skillFams){
   const pp={n:cls.name,inn,atkPw,defPw,hp,crit,cm,eva,threat,aMod:1+T.atkP/100+cAtk};
   const {power,ap,dp,nEva}=powerOf(pp);
   const score=ctx.obj==='threat'? threat*1e9+power : power;
-  return {score,power,pp,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
+  return {score,power,pp,critSet,evaSet,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
 }
 
 /* ---------- puissance (Character.CalculateRawPower) ; Q : modificateurs de quête (facultatif) ---------- */

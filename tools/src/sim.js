@@ -20,7 +20,7 @@ const FAMC={fighter:'Fighter',rogue:'Rogue',spellcaster:'Spellcaster'};
 const inCls=(list,h)=>!list||String(list).split(',').some(c=>FAMC[c.trim()]?FAMC[c.trim()]===h.family:c.trim()===h.gcls);
 // modificateurs (Quest.ApplyModifier) : valeurs additives, × effet (Mercenaire), × quête éclair (Bjorn), × boss (Ashley, ATQ et DEF)
 function buildMods(q,mods,party,opts){
-  const mi={mHp:1,mDmg:1,mPR:0,mCrit:1,mCM:1,mAoe:1,mAoeO:1,mEva:0,rab:0,bpm:1,hpCons:0,afam:0,bdur:[]};
+  const mi={mHp:1,mDmg:1,mPR:0,mCrit:1,mCM:1,mAoe:1,mAoeO:1,mEva:0,rab:0,bpm:1,hpCons:0,afam:0};
   for(const h of party) Object.assign(h,{hpCons:0,aM:1,dM:1,hM:1,hA:0,sM:1,eB:0,cB:0,cmB:0,agM:1,rg:0,dur:[]});
   for(const m of mods){if(!m) continue;
     const champ=m.modifierProvider==='champion'&&!m.isAurastone;
@@ -28,7 +28,7 @@ function buildMods(q,mods,party,opts){
     // effets à durée (QuestModifierData.Duration, chef de Rudo) : en combat, annulés à la fin du tour « durée » (Quest.DoCombat) ;
     // pour la puissance (Quest.GetModifiersForPowerCalculation), comptés × durée / (durée + 5)
     const du=+m.duration||0; if(du&&opts.pow) fm*=du/(du+5);
-    if(du&&!opts.pow&&m.barrierPowerMult) mi.bdur.push({r:du,f:m.barrierPowerMult});
+
     mi.mHp+=m.mHp||0;mi.mDmg+=m.mDmg||0;mi.mPR+=m.mDmgPerRound||0;mi.mCrit+=m.mCrit||0;mi.mCM+=m.mCritMult||0;mi.mAoe+=m.mAoe||0;mi.mAoeO+=m.mAoeOdds||0;mi.mEva+=m.mEva||0;
     if(m.barrierPowerMult) mi.bpm*=m.barrierPowerMult; mi.rab+=m.randomAttackBonus||0; mi.hpCons+=m.hpConsumption||0; mi.afam+=m.atkFromAdvMult||0;
     for(const h of party){
@@ -58,6 +58,7 @@ function fight(q,mi,party,R,opts){
   const H=party.map(h=>{const hp=Math.round((h.hp+h.hA)*h.hM*(h.startHp||1));return{h,aM:h.aM,dM:h.dM,eB:h.eB,cB:h.cB,cmB:h.cmB,hp,max:Math.round((h.hp+h.hA)*h.hM),sh:Math.round((h.shield||0)*h.sM),shMax:Math.round((h.shield||0)*h.sM),hit:false,surv:false,lord:false,dance:false,rah:0,rnh:0,conq:0,dmg:0,absorbed:0,dead:false}});
   const alive=()=>H.filter(x=>!x.dead);
   const evaOf=(x,round)=>{const h=x.h;if(round===1&&h.cls==='Daimyo') return 1;
+    if(h.evaLock!=null) return h.evaLock; // esquive fixée (Character.GetBattleEvasion : EvasionOverride, sans bonus ni précision)
     let e=h.eva+x.eB-(q.acc||0);
     if(h.bers) e+=h.bers.evaBuf*bersN(x); if(h.ninja&&!x.hit) e+=h.ninja.evaBuf;
     return Math.min(e,h.maxEva)};
@@ -76,10 +77,11 @@ function fight(q,mi,party,R,opts){
   };
   const lordSave=(x,dmg,dm)=>{if(x.h.cls==='Lord'||x.hp-Math.max(1,Math.round(dm*dmg))>0) return null;
     return H.find(y=>y.h.cls==='Lord'&&!y.dead&&!y.lord)||null};
-  let bpm=mi.bpm;
+  let barOK=true;
+  if(q.bp>0&&opts.bel){let pw=0;for(const x of H){const h=x.h;if(h.elem===opts.bel) pw+=h.el;else if(h.elem==='all'||h.elem==='Any') pw+=Math.round(h.el*cn('all_element_barrier_effectiveness',0.5))}
+    barOK=Math.round(pw*mi.bpm)>=q.bp}
   for(;round<=maxR;round++){
     // fin des effets à durée (annulés à la fin du tour « durée »)
-    for(const b of mi.bdur) if(b.r===round-1) bpm/=b.f;
     for(const x of H) for(const d of x.h.dur||[]) if(d.r===round-1){x.aM-=d.aM;x.dM-=d.dM;x.eB-=d.eB;x.cB-=d.cB;x.cmB-=d.cmB}
     for(const x of alive()) x.rnh++;
     // --- attaque du monstre ---
@@ -106,16 +108,18 @@ function fight(q,mi,party,R,opts){
     const hem=H.find(x=>x.h.hemma&&!x.dead);
     if(hem) for(const y of alive()){ if(y===hem||!y.h.hpCons) continue; const a=Math.round(y.max*y.h.hpCons); if(a<y.hp){y.hp-=a;hem.absorbed+=a;hem.h.hemN=(hem.h.hemN||0)+1;const g=Math.min(a,hem.max-hem.hp);hem.hp+=g}}
     // --- barrière élémentaire ---
-    let shattered=true;
-    if(q.bp>0&&opts.bel){let pw=0;for(const x of alive()){const h=x.h;if(h.elem===opts.bel) pw+=h.el;else if(h.elem==='all'||h.elem==='Any') pw+=Math.round(h.el*cn('all_element_barrier_effectiveness',0.5))}
-      shattered=Math.round(pw*bpm)>=q.bp}
+    // --- barrière élémentaire ---
+    // (QuestData.IsBarrierShattered : tous les héros comptent, même morts — Quest.DoCombat passe la liste complète (Select, sans filtre) ;
+    //  multiplicateur de la compétence de chef du champion, sans fin de durée) → calculé une seule fois, avant le combat
+    const shattered=barOK;
     // --- attaques des héros ---
     for(const x of H){ if(x.dead||mHp<=0) continue; const h=x.h;
       const mEv=mi.mEva>0&&R()<Math.min(mi.mEva,cn('quest_evasion_max',0.75));
       let crit;
-      if(round===1&&(h.cls==='Samurai'||h.cls==='Daimyo')) crit=true;
+      if(round===1&&(h.cls==='Samurai'||h.cls==='Daimyo'||h.champ==='ashley')) crit=true; // Quest.IsNextAttackCritical : Samouraï, Daimyo, championne Ashley
       else if(x.dance) crit=true;
       else if(mEv) crit=false;
+      else if(h.critLock!=null) crit=R()<h.critLock; // critique fixé (Character.GetBattleCriticalRate : CriticalRateOverride, sans bonus du chef, des boosts ni la parade)
       else {let c=h.crit+x.cB-(q.po||0); if(h.ninja&&!x.hit) c+=h.ninja.critBuf; crit=R()<Math.max(0,c)}
       // ATQ de combat (Character.GetBattleAttack) : bonus conditionnels ajoutés au % d'ATQ
       let cond=0; if(isB) cond+=h.bossA; if(round===1) cond+=h.dino; if(mHp/mMax<0.5) cond+=h.shark; if(h.bers) cond+=h.bers.atkBuf*bersN(x);
@@ -149,9 +153,11 @@ function run(q,mods,party,opts={}){
   const redo=party.some(h=>h.cls==='Chronomancer'||h.cls==='Fateweaver');
   for(let i=0;i<N;i++){
     let r=fight(q,mi,party,R,opts);
+    // risque de mort : 1er combat seulement, comme la note du jeu (QuestUtils.StartCombatSimulations : un seul DoCombat, sans 2e essai)
+    r.H.forEach((x,k)=>{if(x.dead)death[k]++});
     if(!r.win&&redo) r=fight(q,mi,party,R,opts);
     if(r.win){win++;rounds+=r.rounds;maxR=Math.max(maxR,r.rounds);minR=Math.min(minR,r.rounds)}
-    let tot=0;r.H.forEach((x,k)=>{if(x.dead)death[k]++;dmg[k]+=x.dmg;tot+=x.dmg});prog+=Math.min(1,tot/Math.round(q.hp*mi.mHp));
+    let tot=0;r.H.forEach((x,k)=>{dmg[k]+=x.dmg;tot+=x.dmg});prog+=Math.min(1,tot/Math.round(q.hp*mi.mHp));
   }
   const w=win/N;
   return {n:N,win:w,prog:prog/N,death:death.map(d=>d/N),grade:death.map(d=>grade(d/N)),dmg:dmg.map(d=>d/N),rounds:win?rounds/win:0,minR:win?minR:0,maxR,mHp:Math.round(q.hp*mi.mHp),mi};

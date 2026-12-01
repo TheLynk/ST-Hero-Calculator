@@ -1,5 +1,12 @@
 # Changelog — ST Hero Calculator
 
+## v1.14.1 — 2026-12-01
+
+- Combat: “Critical Hit Chance is set to 20%” (Kiku-Ichimonji artifact) and “Evasion is set” also block quest bonuses, like the game (Character.GetBattleCriticalRate). Rudo's +50% leader crit and booster crit no longer add to these heroes. Before, the tool gave them too much damage and a too low death risk.
+- Combat: the elemental barrier is computed once, with all heroes (even dead) and the full leader barrier bonus, like the game (QuestData.IsBarrierShattered). Before, a hero's death could bring the barrier back.
+- Death risk and rating: counted on the 1st fight only, like the game rating. The Chronomancer / Fateweaver 2nd attempt still counts for the win.
+- Combat: the champion Ashley always lands a critical hit on round 1, like the game.
+
 ## v1.14.0 — 2026-12-01
 
 - Quest simulator: the “Power” column shows the power in the quest, like the game quest screen. It counts the champion leader skill and aurasong, boosts and the miniboss. The power outside the quest is shown below. Verified with Rudo: PassePartout 404,597 (game 404,558), B1 288,885 (game 288,877).

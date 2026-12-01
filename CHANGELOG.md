@@ -1,5 +1,12 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.14.1 — 2026-12-01
+
+- Combat : « Chances de critique fixées à 20 % » (artefact de Kiku-Ichimonji) et « Esquive fixée » bloquent aussi les bonus en quête, comme le jeu (Character.GetBattleCriticalRate). Le +50 % de crit du chef de Rudo et le crit des boosts ne s'ajoutent plus à ces héros. Avant, l'outil leur donnait trop de dégâts et un risque de mort trop bas.
+- Combat : la barrière élémentaire est calculée une seule fois, avec tous les héros (même morts) et le bonus de barrière complet du chef, comme le jeu (QuestData.IsBarrierShattered). Avant, la mort d'un héros pouvait faire revenir la barrière.
+- Risque de mort et note : comptés sur le 1er combat seulement, comme la note du jeu. Le 2e essai du Chronomancien / Tisse-Sort compte toujours pour la victoire.
+- Combat : la championne Ashley fait toujours un coup critique au 1er tour, comme le jeu.
+
 ## v1.14.0 — 2026-12-01
 
 - Simulateur de quêtes : la colonne « Puissance » affiche la puissance dans la quête, comme l'écran de quête du jeu. Elle compte la compétence de chef et le chant d'aura du champion, les boosts et le mini-boss. La puissance hors quête est affichée en dessous. Vérifié avec Rudo : PassePartout 404 597 (jeu 404 558), B1 288 885 (jeu 288 877).

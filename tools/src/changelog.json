@@ -1,6 +1,22 @@
 {
- "version": "1.14.0",
+ "version": "1.14.1",
  "entries": [
+  {
+   "v": "1.14.1",
+   "date": "2026-12-01",
+   "fr": [
+    "Combat : « Chances de critique fixées à 20 % » (artefact de Kiku-Ichimonji) et « Esquive fixée » bloquent aussi les bonus en quête, comme le jeu (Character.GetBattleCriticalRate). Le +50 % de crit du chef de Rudo et le crit des boosts ne s'ajoutent plus à ces héros. Avant, l'outil leur donnait trop de dégâts et un risque de mort trop bas.",
+    "Combat : la barrière élémentaire est calculée une seule fois, avec tous les héros (même morts) et le bonus de barrière complet du chef, comme le jeu (QuestData.IsBarrierShattered). Avant, la mort d'un héros pouvait faire revenir la barrière.",
+    "Risque de mort et note : comptés sur le 1er combat seulement, comme la note du jeu. Le 2e essai du Chronomancien / Tisse-Sort compte toujours pour la victoire.",
+    "Combat : la championne Ashley fait toujours un coup critique au 1er tour, comme le jeu."
+   ],
+   "en": [
+    "Combat: “Critical Hit Chance is set to 20%” (Kiku-Ichimonji artifact) and “Evasion is set” also block quest bonuses, like the game (Character.GetBattleCriticalRate). Rudo's +50% leader crit and booster crit no longer add to these heroes. Before, the tool gave them too much damage and a too low death risk.",
+    "Combat: the elemental barrier is computed once, with all heroes (even dead) and the full leader barrier bonus, like the game (QuestData.IsBarrierShattered). Before, a hero's death could bring the barrier back.",
+    "Death risk and rating: counted on the 1st fight only, like the game rating. The Chronomancer / Fateweaver 2nd attempt still counts for the win.",
+    "Combat: the champion Ashley always lands a critical hit on round 1, like the game."
+   ]
+  },
   {
    "v": "1.14.0",
    "date": "2026-12-01",

@@ -81,6 +81,8 @@ function fighterFromPreset(p){
     survive:Math.min(1,sum('survive')),regen:sum('regen'),champB:sum('championStatBonusMultiplier'),
     bers:inn?{atkBuf:inn.atkBuf||0,evaBuf:inn.evaBuf||0,th:String(inn.dmgBuf).split(',').map(Number)}:null,
     ninja:nin&&(n==='Ninja'||n==='Sensei')?{critBuf:nin.critBuf||0,evaBuf:nin.evaBuf||0}:null,
+    // « Chances de critique / esquive fixées à X % » (artefact) : le combat ignore tous les bonus (SkillData.CriticalRateOverride / EvasionOverride)
+    critLock:R.critSet>=0?R.critSet/100:null,evaLock:R.evaSet>=0?R.evaSet/100:null,
     dk:n==='Dark Knight'||n==='Death Knight'};
 }
 const cn0=(k,d)=>SD.cons[k]!=null?+SD.cons[k]:d;
