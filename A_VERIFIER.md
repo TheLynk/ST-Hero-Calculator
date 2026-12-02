@@ -432,6 +432,14 @@ Natalya (Sorcelame niv. 39, compétences Chausse-trappes, Maître-archer, Filet 
 
 ✅ L'effet de Midas (+50 % sur l'anneau et la Cloche, ajouté au +20 % de l'innée) est juste. L'écart absolu (≈ 2-3 %, DEF 1 771 contre 1 938) vient des qualités et des graines non connues.
 
+### Test 24 — Tour et Tombe des Titans (v1.19.0, 02/12/2026)
+
+À vérifier dans le jeu :
+1. 🔶 Tombe : malédiction = stat × (1 + % de la courbe). Courbes du jeu (`tomb_curse_*_percentage`), linéaires entre les points et prolongées après le dernier point (hypothèse : `isClamped = False`). Exemple Tombe de la Terreur, profondeur 20 : PV +200 %, DEF +30 %, ATQ +60 % → PV 1 500 000, dégâts 480, DEF cible 16 640. Comparer avec le bulle d'aide « Malédiction de la Tombe » du jeu.
+2. 🔶 Arrondi des stats maudites (tronqué dans l'outil).
+3. 🔶 La malédiction touche aussi les dégâts de zone (l'outil : oui, même % que l'ATQ).
+4. 🔶 Les modificateurs aléatoires de la Tombe (Puissant, Blindé, Embusqué…) ne sont pas encore simulés.
+
 ## Lecture des captures (import)
 
 | # | Test | Quoi envoyer |

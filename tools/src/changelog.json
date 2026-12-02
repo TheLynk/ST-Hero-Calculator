@@ -1,6 +1,18 @@
 {
- "version": "1.18.1",
+ "version": "1.19.0",
  "entries": [
+  {
+   "v": "1.19.0",
+   "date": "2026-12-02",
+   "fr": [
+    "Équipe et quêtes : ajout de la Tour des Titans (données du jeu, 185 combats). Ses 6 paliers (Alpha, Bêta, Gamma, Delta, Epsilon, Terreur) remplacent les difficultés, avec un choix d'étage (1 à 30, avec les boss et le titan).",
+    "Tombe des Titans (sous-sols de la tour) : ouverte aux paliers Epsilon et Terreur, comme dans le jeu. Un champ « Profondeur » applique la Malédiction de la Tombe au boss (PV, DEF et ATQ en plus, courbes du jeu). La Tombe de la Terreur a une barrière d'un élément au hasard : les 6 éléments sont au choix."
+   ],
+   "en": [
+    "Team & quests: added the Tower of Titans (game data, 185 fights). Its 6 tiers (Alpha, Beta, Gamma, Delta, Epsilon, Terror) replace the difficulties, with a floor choice (1 to 30, with the bosses and the titan).",
+    "Tomb of Titans (tower basements): open for the Epsilon and Terror tiers, like in the game. A « Depth » field applies the Tomb curse to the boss (more HP, DEF and ATK, game curves). The Terror Tomb has a barrier of a random element: all 6 elements can be chosen."
+   ]
+  },
   {
    "v": "1.18.1",
    "date": "2026-12-02",

@@ -1,5 +1,10 @@
 # Changelog — ST Hero Calculator
 
+## v1.19.0 — 2026-12-02
+
+- Team & quests: added the Tower of Titans (game data, 185 fights). Its 6 tiers (Alpha, Beta, Gamma, Delta, Epsilon, Terror) replace the difficulties, with a floor choice (1 to 30, with the bosses and the titan).
+- Tomb of Titans (tower basements): open for the Epsilon and Terror tiers, like in the game. A « Depth » field applies the Tomb curse to the boss (more HP, DEF and ATK, game curves). The Terror Tomb has a barrier of a random element: all 6 elements can be chosen.
+
 ## v1.18.1 — 2026-12-02
 
 - Elemental barrier: the list is replaced. If the quest has only one possible element, the tool shows it as text with its icon. Only the Extreme area quests (14 quests) have 3 possible elements: the game draws one, and you choose it with 3 icon buttons.

@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.19.0 — 2026-12-02
+
+- Équipe et quêtes : ajout de la Tour des Titans (données du jeu, 185 combats). Ses 6 paliers (Alpha, Bêta, Gamma, Delta, Epsilon, Terreur) remplacent les difficultés, avec un choix d'étage (1 à 30, avec les boss et le titan).
+- Tombe des Titans (sous-sols de la tour) : ouverte aux paliers Epsilon et Terreur, comme dans le jeu. Un champ « Profondeur » applique la Malédiction de la Tombe au boss (PV, DEF et ATQ en plus, courbes du jeu). La Tombe de la Terreur a une barrière d'un élément au hasard : les 6 éléments sont au choix.
+
 ## v1.18.1 — 2026-12-02
 
 - Barrière élémentaire : la liste est remplacée. Si la quête n'a qu'un élément possible, l'outil l'affiche en texte avec son icône. Seules les quêtes Extrêmes des zones (14 quêtes) ont 3 éléments possibles : le jeu en tire un, et vous le choisissez avec 3 boutons à icône.
