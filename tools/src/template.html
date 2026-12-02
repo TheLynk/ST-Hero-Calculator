@@ -191,7 +191,6 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
   <label class="chk"><input type="checkbox" id="srcPrem" checked> %%crown%% Packs, pass, événements</label>
 
   <h2 style="margin-top:18px">Règles</h2>
-  <label class="chk"><input type="checkbox" id="goldWild" checked> %%gold%% L'élément Or compte pour tous les héros</label>
   <p class="note lab" style="margin:8px 0 0">%%paragon%% 5e emplacement de compétence : automatique pour une classe évoluée au niveau 100 (Paragon 50).</p>
   <div id="busy"></div>
   <div id="src" class="note"></div>
@@ -637,7 +636,7 @@ function makeCtx(){
   const sd=id=>Math.max(0,Math.min(80,+$(id).value||0));
   const base={atk:num('bAtk',est.atk)+4*sd('sAtk'),def:num('bDef',est.def)+4*sd('sDef'),hp:num('bHp',est.hp)+sd('sHp')};
   const cardLvl=+$('cardLv').value, card=[1,1.05,1.10,1.25][cardLvl];
-  const ctx={cls,lvl,maxT,base,card,trans:+$('trans').value,star:$('star').checked,q:+$('qual').value,eT:+$('enchTier').value,goldWild:$('goldWild').checked,obj:$('obj').value,nSlots,
+  const ctx={cls,lvl,maxT,base,card,trans:+$('trans').value,star:$('star').checked,q:+$('qual').value,eT:+$('enchTier').value,goldWild:false,obj:$('obj').value,nSlots,
     innate:FAMS.find(f=>f.type==='Innate'&&f.tiers.some(s=>eligible(s,cls))),
     fams:FAMS.filter(f=>f.type==='Hero'&&f.tiers.some(s=>eligible(s,cls)))};
   return ctx;
@@ -679,7 +678,7 @@ function evalBuild(gear,skillNames){
 // ---------- résultats stockés ----------
 // PRE : meilleurs builds pré-calculés pour les réglages courants (recalculés quand les données changent)
 const PRE=/*PRECOMP*/{version:'',builds:{}};
-const FORMULA='f15'; // à changer quand une formule de calcul change (invalide les builds stockés)
+const FORMULA='f16'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const DATA_VERSION=DV+'-'+FORMULA;
 function settingsKey(ctx){
   return JSON.stringify([ctx.cls.name,ctx.obj,ctx.lvl,ctx.q,ctx.trans,ctx.star,ctx.eT,ctx.goldWild,$('srcCraft').checked,$('srcChest').checked,$('srcPrem').checked,ctx.base,ctx.card,+$('cardLv').value]);
@@ -812,7 +811,7 @@ const PKEY='sthc:presets', PMAX=41;
 const plist=()=>{const a=sget0(PKEY);return Array.isArray(a)?a.concat(Array(PMAX).fill(null)).slice(0,PMAX):Array(PMAX).fill(null)};
 function sget0(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function psave(a){try{localStorage.setItem(PKEY,JSON.stringify(a));return true}catch(e){return false}}
-const SET_IDS=['obj','lvl','qual','trans','enchTier','sAtk','sDef','sHp','cardLv','bAtk','bDef','bHp'], SET_CHK=['star','srcCraft','srcChest','srcPrem','goldWild'], GV_IDS=['gPow','gHp','gAtk','gDef','gEva','gEl'];
+const SET_IDS=['obj','lvl','qual','trans','enchTier','sAtk','sDef','sHp','cardLv','bAtk','bDef','bHp'], SET_CHK=['star','srcCraft','srcChest','srcPrem'], GV_IDS=['gPow','gHp','gAtk','gDef','gEva','gEl'];
 function pfill(sel){const a=plist(),cur=sel!=null?sel:(+$('pSlot').value||0);
   $('pSlot').innerHTML=a.map((p,i)=>`<option value="${i}">${i+1}. ${p?esc(p.name||'?')+' · '+esc(nm(D.classes.find(c=>c.name===p.cls))||p.cls):'— vide —'}</option>`).join('');
   $('pSlot').value=cur; const p=a[cur]; $('pName').value=p?p.name||'':'';}

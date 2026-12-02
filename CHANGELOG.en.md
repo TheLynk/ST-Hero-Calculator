@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.10 — 2026-12-02
+
+- Gold element: it no longer counts for the heroes' element value (in-game test on 2026-12-02: it is only for the King champion). The « Gold element counts for all heroes » box is removed. « All elements » classes (e.g. Spellknight) still count it. Precomputed and stored builds are computed again.
+
 ## v1.17.9 — 2026-12-02
 
 - Manual mode: the item list shows only the items the hero can equip at his level (max tier for the level, like « Max equipment tier » in the game). An item already chosen above this tier stays in the list, with « tier too high » and a warning.

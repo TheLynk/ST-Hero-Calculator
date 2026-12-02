@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.10 — 2026-12-02
+
+- Élément Or : il ne compte plus pour la valeur d'élément des héros (test en jeu le 02/12/2026 : il sert seulement au champion Roi). La case « L'élément Or compte pour tous les héros » est retirée. Les classes « tous éléments » (ex. Sorceguerre, Sage-lame) le comptent toujours. Les builds pré-calculés et stockés sont recalculés.
+
 ## v1.17.9 — 2026-12-02
 
 - Mode manuel : la liste des objets montre seulement les objets que le héros peut équiper à son niveau (tier max du niveau, comme « Palier d'équipement max » dans le jeu). Un objet déjà choisi au-dessus de ce tier reste dans la liste, avec la mention « tier trop haut » et un avertissement.

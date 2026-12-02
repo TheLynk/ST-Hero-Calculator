@@ -1,6 +1,16 @@
 {
- "version": "1.17.9",
+ "version": "1.17.10",
  "entries": [
+  {
+   "v": "1.17.10",
+   "date": "2026-12-02",
+   "fr": [
+    "Élément Or : il ne compte plus pour la valeur d'élément des héros (test en jeu le 02/12/2026 : il sert seulement au champion Roi). La case « L'élément Or compte pour tous les héros » est retirée. Les classes « tous éléments » (ex. Sorceguerre, Sage-lame) le comptent toujours. Les builds pré-calculés et stockés sont recalculés."
+   ],
+   "en": [
+    "Gold element: it no longer counts for the heroes' element value (in-game test on 2026-12-02: it is only for the King champion). The « Gold element counts for all heroes » box is removed. « All elements » classes (e.g. Spellknight) still count it. Precomputed and stored builds are computed again."
+   ]
+  },
   {
    "v": "1.17.9",
    "date": "2026-12-02",

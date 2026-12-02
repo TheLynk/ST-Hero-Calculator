@@ -115,7 +115,6 @@ EN=[
 ('<label for="bHp">PV</label>','<label for="bHp">HP</label>'),
 ('Sources autorisées','Allowed sources'),('Objets fabricables','Craftable items'),('Objets de coffres','Chest items'),('Packs, pass, événements','Packs, passes, events'),
 ('<h2 style="margin-top:18px">Règles</h2>','<h2 style="margin-top:18px">Rules</h2>'),
-("L'élément Or compte pour tous les héros","Gold element counts for all heroes"),
 
 ('<h2>Équipement optimal</h2>','<h2>Best gear</h2>'),
 ('<th>Objet</th><th>Élément</th><th>Esprit</th><th class="n">Élém.</th><th class="n">ATK objet</th><th class="n">DEF objet</th><th class="n">PV objet</th>',

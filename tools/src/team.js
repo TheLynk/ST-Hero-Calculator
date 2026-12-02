@@ -485,7 +485,7 @@ async function bestAll(){const {q,opts}=setup();const pre=plist(),ids=pre.map((p
 
 // ===== équipe théorique : meilleur build de chaque classe (réglages choisis), puis recherche des meilleures équipes avec champion =====
 function theoPreset(c,o){const set={obj:'power',lvl:String(o.lvl),qual:String(o.q),trans:String(o.tr),enchTier:String(o.t),sAtk:String(o.sd),sDef:String(o.sd),sHp:String(o.sd),cardLv:'1',bAtk:'',bDef:'',bHp:''};
-  const chk={star:false,srcCraft:true,srcChest:o.src,srcPrem:o.src,goldWild:true};
+  const chk={star:false,srcCraft:true,srcChest:o.src,srcPrem:o.src};
   const keep={};SET_IDS.forEach(k=>keep[k]=$(k).value);const keepC={};SET_CHK.forEach(k=>keepC[k]=$(k).checked);const keepCls=$('cls').value;let b=null;
   try{SET_IDS.forEach(k=>$(k).value=set[k]);SET_CHK.forEach(k=>$(k).checked=chk[k]);$('cls').value=D.classes.indexOf(c);b=buildFor(makeCtx())}catch(e){b=null}
   finally{SET_IDS.forEach(k=>$(k).value=keep[k]);SET_CHK.forEach(k=>$(k).checked=keepC[k]);$('cls').value=keepCls;makeCtx()}
