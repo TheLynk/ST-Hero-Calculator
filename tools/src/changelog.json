@@ -1,6 +1,16 @@
 {
- "version": "1.17.8",
+ "version": "1.17.9",
  "entries": [
+  {
+   "v": "1.17.9",
+   "date": "2026-12-02",
+   "fr": [
+    "Mode manuel : la liste des objets montre seulement les objets que le héros peut équiper à son niveau (tier max du niveau, comme « Palier d'équipement max » dans le jeu). Un objet déjà choisi au-dessus de ce tier reste dans la liste, avec la mention « tier trop haut » et un avertissement."
+   ],
+   "en": [
+    "Manual mode: the item list shows only the items the hero can equip at his level (max tier for the level, like « Max equipment tier » in the game). An item already chosen above this tier stays in the list, with « tier too high » and a warning."
+   ]
+  },
   {
    "v": "1.17.8",
    "date": "2026-12-02",

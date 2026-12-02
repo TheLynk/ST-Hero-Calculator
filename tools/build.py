@@ -63,6 +63,8 @@ EN=[
 ("(t?'Rang '+t.tier:'Rang —')","(t?'Rank '+t.tier:'Rank —')"),
 ("[['pw','Puissance',fs(R.power)],['hp','PV',fs(R.hp)],['atk','ATQ',fs(R.atk)],['def','DEF',fs(R.def)],['eva','ESQ',Math.round(R.evaShow??R.eva)+' %'],['el','ÉLÉMENT',R.el]]","[['pw','Power',fs(R.power)],['hp','HP',fs(R.hp)],['atk','ATK',fs(R.atk)],['def','DEF',fs(R.def)],['eva','EVA',Math.round(R.evaShow??R.eva)+'%'],['el','ELEMENT',R.el]]"),
 ("<div><span>Crit</span><b>${R.crit.toFixed(0)} % · ×${R.cm.toFixed(2)}</b></div><div><span>Menace</span>","<div><span>Crit</span><b>${R.crit.toFixed(0)}% · ×${R.cm.toFixed(2)}</b></div><div><span>Threat</span>"),
+("' · tier trop haut'","' · tier too high'"),
+("`Attention : objet au-dessus du tier max du niveau (T${ctx.maxT}). `","`Warning: item above the max tier for this level (T${ctx.maxT}). `"),
 ("x.relic?' · relique':''","x.relic?' · relic':''"),
 ("title=\"Une seule relique par héros\"","title=\"Only one relic per hero\""),
 ('<select disabled aria-label="Élément"><option>','<select disabled aria-label="Element"><option>'),

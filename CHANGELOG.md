@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.9 — 2026-12-02
+
+- Mode manuel : la liste des objets montre seulement les objets que le héros peut équiper à son niveau (tier max du niveau, comme « Palier d'équipement max » dans le jeu). Un objet déjà choisi au-dessus de ce tier reste dans la liste, avec la mention « tier trop haut » et un avertissement.
+
 ## v1.17.8 — 2026-12-02
 
 - Mode manuel : correction de l'affichage d'un emplacement vide (« — Aucun objet — »). La ligne gardait un décalage et la liste d'objets devenait trop étroite. Une case vide en pointillés remplace maintenant l'icône.

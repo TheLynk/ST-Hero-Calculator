@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.9 — 2026-12-02
+
+- Manual mode: the item list shows only the items the hero can equip at his level (max tier for the level, like « Max equipment tier » in the game). An item already chosen above this tier stays in the list, with « tier too high » and a warning.
+
 ## v1.17.8 — 2026-12-02
 
 - Manual mode: fixed the layout of an empty slot (« — No item — »). The row was shifted and the item list became too narrow. A dashed empty box now replaces the icon.

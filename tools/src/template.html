@@ -772,7 +772,7 @@ function renderManual(){
     const QL=[['1','q_common','Normale'],['1.25','q_uncommon','Supérieure'],['1.5','q_flawless','Impeccable'],['2','q_epic','Épique'],['3','q_legendary','Légendaire']];
     const qa=QL.find(x=>+x[0]===+qN)||QL[4];
     const qSel=`<span class="mq">${ui(qa[1],26)}<select data-k="q" data-i="${i}" aria-label="Qualité">${QL.map(([v,,l])=>opt(v,l,+v===+qN)).join('')}</select></span>`;
-    const list=D.items.filter(x=>types.includes(x.type)).sort((a,b)=>b.tier-a.tier||nm(a).localeCompare(nm(b)));
+    const list=D.items.filter(x=>types.includes(x.type)&&(x.tier<=ctx.maxT||x.name===iN)).sort((a,b)=>b.tier-a.tier||nm(a).localeCompare(nm(b)));
     const eSel=!it?'<select disabled aria-label="Élément"><option>—</option></select>':it.builtElem?`<select disabled><option>${esc(nm(ENCH[it.builtElem])||it.builtElem)} (intégré)</option></select>`
       :`<select data-k="e" data-i="${i}" aria-label="Élément">${opt('','— Aucun élément —',!eN)}${elems.map(e=>opt(e.name,`${nm(e)} · T${e.tier} · ${ELFR[e.element]||e.element}`,e.name===eN)).join('')}</select>`;
     const sSel=!it?'<select disabled aria-label="Esprit"><option>—</option></select>':it.builtSpirit?`<select disabled><option>${esc(nm(ENCH[it.builtSpirit])||it.builtSpirit)} (intégré)</option></select>`
@@ -780,7 +780,7 @@ function renderManual(){
     const tv=tN==null?'':String(tN),fv=fN==null?'':String(fN);
     const tSel=`<select data-k="tr" data-i="${i}" aria-label="Transcendance de l'objet ${i+1}" title="Transcendance de cet objet">${opt('',`Transc. : réglage (${ctx.trans})`,tv==='')}${['0','1','2','3'].map(v=>opt(v,v==='0'?'Transc. : aucune':'Transc. : palier '+v,tv===v)).join('')}</select>`;
     const fSel=`<select data-k="sf" data-i="${i}" aria-label="Starforge de l'objet ${i+1}" title="Starforge de cet objet">${opt('',`Starforge : réglage (${ctx.star?'oui':'non'})`,fv==='')}${opt('1','Starforge : oui',fv==='1')}${opt('0','Starforge : non',fv==='0')}</select>`;
-    return `<div class="mrow">${(it&&icoItem(it,40))||'<span class="mempty" aria-hidden="true"></span>'}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
+    return `<div class="mrow">${(it&&icoItem(it,40))||'<span class="mempty" aria-hidden="true"></span>'}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}${x.tier>ctx.maxT?' · tier trop haut':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
   }).join('');
   const fams=ctx.fams;
   const inn=bestShown.R.inn;
@@ -801,7 +801,7 @@ function manualCompute(){
     .map(([c,k,v])=>`<div class="${c}"><span>${sic[c]}${k}</span><b>${v}</b></div>`).join('')+`<div><span>Crit</span><b>${R.crit.toFixed(0)} % · ×${R.cm.toFixed(2)}</b></div><div><span>Menace</span><b>${fr(R.threat)}</b></div>`;
   const best=bestShown.R, isP=ctx.obj==='power', a=isP?R.power:R.threat, b=isP?best.power:best.threat, d=b?((a-b)/b*100):0;
   $('mDelta').className='delta '+(d<-0.05?'neg':d>0.05?'pos':'');
-  $('mDelta').textContent=`${picks.filter(p=>p.it.relic).length>1?'Attention : une seule relique possible par héros dans le jeu. ':''}${uniq.length<fams.length?'Compétence en double ignorée. ':''}Écart avec le meilleur build : ${d>=0?'+':''}${d.toFixed(1).replace('.',',')} % (${isP?'puissance':'menace'} ${fr(a)} contre ${fr(b)})`;
+  $('mDelta').textContent=`${picks.some(p=>p.it.tier>ctx.maxT)?`Attention : objet au-dessus du tier max du niveau (T${ctx.maxT}). `:''}${picks.filter(p=>p.it.relic).length>1?'Attention : une seule relique possible par héros dans le jeu. ':''}${uniq.length<fams.length?'Compétence en double ignorée. ':''}Écart avec le meilleur build : ${d>=0?'+':''}${d.toFixed(1).replace('.',',')} % (${isP?'puissance':'menace'} ${fr(a)} contre ${fr(b)})`;
 // comparaison avec les valeurs du jeu
   const gv={pw:'gPow',hp:'gHp',atk:'gAtk',def:'gDef',eva:'gEva',el:'gEl'}, mv={pw:fl(R.power),hp:fl(R.hp),atk:fl(R.atk),def:fl(R.def),eva:R.evaShow??R.eva,el:R.el};
   document.querySelectorAll('#mSheet > div').forEach(d=>{const k=[...d.classList][0];if(!gv[k]) return;const g=+$(gv[k]).value;if(!g) return;
