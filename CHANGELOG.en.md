@@ -1,5 +1,10 @@
 # Changelog — ST Hero Calculator
 
+## v1.21.1 — 2026-12-02
+
+- Page settings: the copy now takes the whole page, with manual mode (items, qualities, elements, spirits, transcendence and starforge per item, skills) and the game values.
+- Paste settings: the tool reads the clipboard and applies at once. If the browser refuses, a box opens: a Ctrl+V in the box applies the settings directly, with no second click.
+
 ## v1.21.0 — 2026-12-02
 
 - Hero tab: new « Copy settings » and « Paste settings » buttons, at the bottom of the left column. They copy to the clipboard, then paste back, the page settings: class, goal, level, quality, transcendence, starforge, enchantment tier, seeds, card, bonuses and sources. If the browser refuses clipboard access, a text box opens to copy or paste by hand.

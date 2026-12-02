@@ -1,6 +1,18 @@
 {
- "version": "1.21.0",
+ "version": "1.21.1",
  "entries": [
+  {
+   "v": "1.21.1",
+   "date": "2026-12-02",
+   "fr": [
+    "Réglages de la page : la copie prend maintenant toute la page, avec le mode manuel (objets, qualités, éléments, esprits, transcendance et starforge par objet, compétences) et les valeurs du jeu.",
+    "Coller les réglages : l'outil lit le presse-papiers et applique tout de suite. Si le navigateur refuse, une case s'ouvre : un Ctrl+V dans la case applique les réglages directement, sans second clic."
+   ],
+   "en": [
+    "Page settings: the copy now takes the whole page, with manual mode (items, qualities, elements, spirits, transcendence and starforge per item, skills) and the game values.",
+    "Paste settings: the tool reads the clipboard and applies at once. If the browser refuses, a box opens: a Ctrl+V in the box applies the settings directly, with no second click."
+   ]
+  },
   {
    "v": "1.21.0",
    "date": "2026-12-02",

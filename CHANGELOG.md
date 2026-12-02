@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.21.1 — 2026-12-02
+
+- Réglages de la page : la copie prend maintenant toute la page, avec le mode manuel (objets, qualités, éléments, esprits, transcendance et starforge par objet, compétences) et les valeurs du jeu.
+- Coller les réglages : l'outil lit le presse-papiers et applique tout de suite. Si le navigateur refuse, une case s'ouvre : un Ctrl+V dans la case applique les réglages directement, sans second clic.
+
 ## v1.21.0 — 2026-12-02
 
 - Onglet Héros : nouveaux boutons « Copier les réglages » et « Coller les réglages », en bas de la colonne de gauche. Ils copient dans le presse-papiers, puis recollent, les réglages de la page : classe, objectif, niveau, qualité, transcendance, starforge, tier des enchantements, graines, carte, bonus et sources. Si le navigateur refuse l'accès au presse-papiers, une case de texte s'ouvre pour copier ou coller à la main.
