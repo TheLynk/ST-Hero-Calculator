@@ -1,6 +1,16 @@
 {
- "version": "1.17.7",
+ "version": "1.17.8",
  "entries": [
+  {
+   "v": "1.17.8",
+   "date": "2026-12-02",
+   "fr": [
+    "Mode manuel : correction de l'affichage d'un emplacement vide (« — Aucun objet — »). La ligne gardait un décalage et la liste d'objets devenait trop étroite. Une case vide en pointillés remplace maintenant l'icône."
+   ],
+   "en": [
+    "Manual mode: fixed the layout of an empty slot (« — No item — »). The row was shifted and the item list became too narrow. A dashed empty box now replaces the icon."
+   ]
+  },
   {
    "v": "1.17.7",
    "date": "2026-12-02",

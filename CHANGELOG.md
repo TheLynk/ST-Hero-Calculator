@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.8 — 2026-12-02
+
+- Mode manuel : correction de l'affichage d'un emplacement vide (« — Aucun objet — »). La ligne gardait un décalage et la liste d'objets devenait trop étroite. Une case vide en pointillés remplace maintenant l'icône.
+
 ## v1.17.7 — 2026-12-02
 
 - Héros : la puissance, les PV, l'ATQ et la DEF affichés sont maintenant tronqués, comme dans le jeu (avant : arrondis). Exemple, Olga (Clerc niveau 1, sans objet) : ATQ 26,25 → 26, DEF 10,5 → 10, puissance 145,7 → 145, comme le jeu. Les écarts avec le jeu utilisent aussi ces valeurs.

@@ -98,6 +98,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
 .man select{min-height:36px;font-size:14px;padding:4px 6px}
 .mrow{display:grid;grid-template-columns:44px minmax(0,2fr) 150px minmax(0,1.2fr) minmax(0,1.2fr);gap:8px;align-items:center;margin:6px 0}
 .tdb{margin-top:10px}.tdb textarea{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px ui-monospace,monospace;margin-top:6px}
+.mrow .mempty{width:40px;height:40px;border:1px dashed var(--line,#3a3f4b);border-radius:8px;box-sizing:border-box}
 .mrow .mts{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:700px){.mrow{grid-template-columns:44px minmax(0,1fr)}.mrow select:nth-of-type(n+2),.mrow .mq,.mrow .mts{grid-column:2}.mrow .mts{grid-template-columns:1fr}}
 .mq{display:flex;align-items:center;gap:6px}.mq select{flex:1;min-width:0}
@@ -779,7 +780,7 @@ function renderManual(){
     const tv=tN==null?'':String(tN),fv=fN==null?'':String(fN);
     const tSel=`<select data-k="tr" data-i="${i}" aria-label="Transcendance de l'objet ${i+1}" title="Transcendance de cet objet">${opt('',`Transc. : réglage (${ctx.trans})`,tv==='')}${['0','1','2','3'].map(v=>opt(v,v==='0'?'Transc. : aucune':'Transc. : palier '+v,tv===v)).join('')}</select>`;
     const fSel=`<select data-k="sf" data-i="${i}" aria-label="Starforge de l'objet ${i+1}" title="Starforge de cet objet">${opt('',`Starforge : réglage (${ctx.star?'oui':'non'})`,fv==='')}${opt('1','Starforge : oui',fv==='1')}${opt('0','Starforge : non',fv==='0')}</select>`;
-    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
+    return `<div class="mrow">${(it&&icoItem(it,40))||'<span class="mempty" aria-hidden="true"></span>'}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
   }).join('');
   const fams=ctx.fams;
   const inn=bestShown.R.inn;
