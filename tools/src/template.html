@@ -678,7 +678,7 @@ function evalBuild(gear,skillNames){
 // ---------- résultats stockés ----------
 // PRE : meilleurs builds pré-calculés pour les réglages courants (recalculés quand les données changent)
 const PRE=/*PRECOMP*/{version:'',builds:{}};
-const FORMULA='f16'; // à changer quand une formule de calcul change (invalide les builds stockés)
+const FORMULA='f17'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const DATA_VERSION=DV+'-'+FORMULA;
 function settingsKey(ctx){
   return JSON.stringify([ctx.cls.name,ctx.obj,ctx.lvl,ctx.q,ctx.trans,ctx.star,ctx.eT,ctx.goldWild,$('srcCraft').checked,$('srcChest').checked,$('srcPrem').checked,ctx.base,ctx.card,+$('cardLv').value]);
@@ -717,9 +717,17 @@ function optimiseBuild(ctx){
   const rank=n=>{const o=opts.flat().filter(x=>x.s.name===n);return o.length};
   for(const n of spNames.filter(n=>n&&/Leviathan|Tomb|Kraken|Chimera|Behemoth|Eagle|Carbuncle|Krampus|Mammoth|Titan|Bahamut|Griffin|Ouroboros/.test(n)))
     starts.push(opts.map(o=>{const c=o.filter(x=>x.s.name===n);const pool=c.length?c:o;return pool.reduce((a,b)=>(b.st.atk+b.st.def_+b.st.hp*10+b.val*50>a.st.atk+a.st.def_+a.st.hp*10+a.val*50?b:a))}));
+  // départs « reliques à bonus de coffre » (Anneau / Amulette de Midas) : la relique + les objets du même coffre ensemble.
+  // Un seul changement à la fois ne trouve pas cette paire (la Cloche sans Midas, ou Midas sans la Cloche, sont moins bons).
+  const heur=o=>o.st.atk+o.st.def_+o.st.hp*10+o.val*50;
+  const chestStarts=[];
+  for(let i=0;i<opts.length;i++) for(const rel of [...new Set(opts[i].filter(o=>o.it.chestBon).map(o=>o.it.name))]){
+    const src=opts[i].find(o=>o.it.name===rel).it.chestBon[0];
+    chestStarts.push(opts.map((o,j)=>{const pool=j===i?o.filter(x=>x.it.name===rel):o.filter(x=>x.it.chest&&x.it.chest.includes(src)&&!x.it.relic);return (pool.length?pool:o.filter(x=>!x.it.relic)).reduce((a,b)=>heur(b)>heur(a)?b:a)}));
+  }
   let best=null;
   const quick=starts.map(s=>optimise(ctx,opts,s,false,1)).sort((a,b)=>b.score-a.score);
-  for(const q of quick.slice(0,2)){const r=optimise(ctx,opts,q.picks,true);if(!best||r.score>best.score)best=r}
+  for(const q of quick.slice(0,2).map(x=>x.picks).concat(chestStarts)){const r=optimise(ctx,opts,q,true);if(!best||r.score>best.score)best=r}
   return best;
 }
 // build stocké (pré-calculé ou déjà calculé) ou calculé maintenant, puis stocké ; renvoie le build compact {g,s}

@@ -1,6 +1,16 @@
 {
- "version": "1.17.10",
+ "version": "1.17.11",
  "entries": [
+  {
+   "v": "1.17.11",
+   "date": "2026-12-02",
+   "fr": [
+    "Meilleur équipement : la recherche essaie maintenant l'Anneau (ou l'Amulette) de Midas avec les objets de la cité d'or en même temps. Avant, elle ratait cette paire, car un seul changement à la fois ne l'améliore pas (ex. Sorcelame niv. 39, légendaire sans transcendance : Cloche en platine + Anneau de Midas 502 367 au lieu de 497 081). Les builds pré-calculés et stockés sont recalculés."
+   ],
+   "en": [
+    "Best gear: the search now tries the Ring (or Amulet) of Midas together with the Lost City of Gold items. Before, it missed this pair, because one change at a time does not improve it (e.g. level 39 Spellblade, legendary without transcendence: Platinum Bell + Ring of Midas 502,367 instead of 497,081). Precomputed and stored builds are computed again."
+   ]
+  },
   {
    "v": "1.17.10",
    "date": "2026-12-02",

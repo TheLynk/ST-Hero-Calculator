@@ -420,6 +420,18 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 4. 🔶 Paola : ATQ +12,5 %, esquive 5 % contre 3 %. À vérifier avec une capture.
 5. 🔶 Beowulf, Joppo : PV +3 %. Albin : ATQ +2 %. À vérifier avec une capture.
 
+### Test 23 — Anneau de Midas contre Marée sereine (v1.17.10, 02/12/2026)
+
+Natalya (Sorcelame niv. 39, compétences Chausse-trappes, Maître-archer, Filet antimagie, Attaque puissante, rang 3). Mêmes objets, seul l'anneau change. Cloche en platine (coffre de la cité d'or) + Élément Platine.
+
+| | Jeu | Outil (qualité normale, sans graines) |
+|---|---|---|
+| Midas : puissance / ATQ / PV | 48 235 / 37 752 / 637 | 47 002 / 37 076 / 593 |
+| Marée : puissance / ATQ / PV | 39 277 / 30 118 / 366 | 38 028 / 29 443 / 324 |
+| Rapport ATQ Midas / Marée | 1,2535 | 1,259 |
+
+✅ L'effet de Midas (+50 % sur l'anneau et la Cloche, ajouté au +20 % de l'innée) est juste. L'écart absolu (≈ 2-3 %, DEF 1 771 contre 1 938) vient des qualités et des graines non connues.
+
 ## Lecture des captures (import)
 
 | # | Test | Quoi envoyer |

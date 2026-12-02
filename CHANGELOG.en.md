@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.11 — 2026-12-02
+
+- Best gear: the search now tries the Ring (or Amulet) of Midas together with the Lost City of Gold items. Before, it missed this pair, because one change at a time does not improve it (e.g. level 39 Spellblade, legendary without transcendence: Platinum Bell + Ring of Midas 502,367 instead of 497,081). Precomputed and stored builds are computed again.
+
 ## v1.17.10 — 2026-12-02
 
 - Gold element: it no longer counts for the heroes' element value (in-game test on 2026-12-02: it is only for the King champion). The « Gold element counts for all heroes » box is removed. « All elements » classes (e.g. Spellknight) still count it. Precomputed and stored builds are computed again.
