@@ -1,5 +1,10 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.7 — 2026-12-02
+
+- Heroes: the shown power, HP, ATK and DEF are now truncated, like in the game (before: rounded). Example, Olga (level 1 Cleric, no item): ATK 26.25 → 26, DEF 10.5 → 10, power 145.7 → 145, like the game. Gaps with the game also use these values.
+- English version: 4 texts of the hero sheet and manual mode stayed in French. They are now translated.
+
 ## v1.17.6 — 2026-12-02
 
 - Manual mode: new « — No item — » choice to leave a slot empty. An empty slot gives no stats, no element and no spirit.

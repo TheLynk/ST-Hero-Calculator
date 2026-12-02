@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.7 — 2026-12-02
+
+- Héros : la puissance, les PV, l'ATQ et la DEF affichés sont maintenant tronqués, comme dans le jeu (avant : arrondis). Exemple, Olga (Clerc niveau 1, sans objet) : ATQ 26,25 → 26, DEF 10,5 → 10, puissance 145,7 → 145, comme le jeu. Les écarts avec le jeu utilisent aussi ces valeurs.
+- Version anglaise : 4 textes de la fiche du héros et du mode manuel restaient en français. Ils sont maintenant traduits.
+
 ## v1.17.6 — 2026-12-02
 
 - Mode manuel : nouveau choix « — Aucun objet — » pour laisser un emplacement vide. L'emplacement vide ne donne aucune stat, aucun élément et aucun esprit.

@@ -1,6 +1,18 @@
 {
- "version": "1.17.6",
+ "version": "1.17.7",
  "entries": [
+  {
+   "v": "1.17.7",
+   "date": "2026-12-02",
+   "fr": [
+    "Héros : la puissance, les PV, l'ATQ et la DEF affichés sont maintenant tronqués, comme dans le jeu (avant : arrondis). Exemple, Olga (Clerc niveau 1, sans objet) : ATQ 26,25 → 26, DEF 10,5 → 10, puissance 145,7 → 145, comme le jeu. Les écarts avec le jeu utilisent aussi ces valeurs.",
+    "Version anglaise : 4 textes de la fiche du héros et du mode manuel restaient en français. Ils sont maintenant traduits."
+   ],
+   "en": [
+    "Heroes: the shown power, HP, ATK and DEF are now truncated, like in the game (before: rounded). Example, Olga (level 1 Cleric, no item): ATK 26.25 → 26, DEF 10.5 → 10, power 145.7 → 145, like the game. Gaps with the game also use these values.",
+    "English version: 4 texts of the hero sheet and manual mode stayed in French. They are now translated."
+   ]
+  },
   {
    "v": "1.17.6",
    "date": "2026-12-02",
