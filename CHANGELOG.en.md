@@ -1,5 +1,10 @@
 # Changelog — ST Hero Calculator
 
+## v1.18.1 — 2026-12-02
+
+- Elemental barrier: the list is replaced. If the quest has only one possible element, the tool shows it as text with its icon. Only the Extreme area quests (14 quests) have 3 possible elements: the game draws one, and you choose it with 3 icon buttons.
+- Fix: the barrier choice went back to the first element at each setting change. It is now kept.
+
 ## v1.18.0 — 2026-12-02
 
 - Team & quests tab: new « Quest » card at the top right, above the flash quest calendar. Areas are icons side by side, then the Normal / Boss choice, then the flash quest icons, then the 4 difficulties as buttons. The mini-boss and the elemental barrier are below the difficulties. The chosen quest name is in the card title. The left column now starts with the champion.

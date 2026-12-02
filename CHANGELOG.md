@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.18.1 — 2026-12-02
+
+- Barrière élémentaire : la liste est remplacée. Si la quête n'a qu'un élément possible, l'outil l'affiche en texte avec son icône. Seules les quêtes Extrêmes des zones (14 quêtes) ont 3 éléments possibles : le jeu en tire un, et vous le choisissez avec 3 boutons à icône.
+- Correction : le choix de la barrière revenait au premier élément à chaque changement de réglage. Il est maintenant gardé.
+
 ## v1.18.0 — 2026-12-02
 
 - Onglet Équipe et quêtes : nouvelle carte « Quête » en haut à droite, au-dessus du calendrier des quêtes éclair. Les zones sont des icônes côte à côte, puis le choix Normal / Boss, puis les icônes des quêtes éclair, puis les 4 difficultés en boutons. Le mini-boss et la barrière élémentaire sont sous les difficultés. Le nom de la quête choisie est dans le titre de la carte. La colonne de gauche commence maintenant par le champion.

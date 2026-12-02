@@ -1,6 +1,18 @@
 {
- "version": "1.18.0",
+ "version": "1.18.1",
  "entries": [
+  {
+   "v": "1.18.1",
+   "date": "2026-12-02",
+   "fr": [
+    "Barrière élémentaire : la liste est remplacée. Si la quête n'a qu'un élément possible, l'outil l'affiche en texte avec son icône. Seules les quêtes Extrêmes des zones (14 quêtes) ont 3 éléments possibles : le jeu en tire un, et vous le choisissez avec 3 boutons à icône.",
+    "Correction : le choix de la barrière revenait au premier élément à chaque changement de réglage. Il est maintenant gardé."
+   ],
+   "en": [
+    "Elemental barrier: the list is replaced. If the quest has only one possible element, the tool shows it as text with its icon. Only the Extreme area quests (14 quests) have 3 possible elements: the game draws one, and you choose it with 3 icon buttons.",
+    "Fix: the barrier choice went back to the first element at each setting change. It is now kept."
+   ]
+  },
   {
    "v": "1.18.0",
    "date": "2026-12-02",
