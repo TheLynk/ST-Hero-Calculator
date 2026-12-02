@@ -138,7 +138,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
 </style>
 </head>
 <body>
-<header><h1>ST Hero Calculator</h1><button type="button" id="verBtn" class="ver" aria-expanded="false" title="Journal des modifications">v/*VERSTR*/</button><a class="lang" href="en.html">English</a><a class="lang" href="https://github.com/TheLynk/ST-Hero-Calculator" target="_blank" rel="noopener">GitHub</a><span>Meilleur équipement et compétences par classe · données : <b>Shop Titans Data Spreadsheet</b> <span id="sheetVer"></span></span></header>
+<header><h1>ST Hero Calculator</h1><button type="button" id="verBtn" class="ver" aria-expanded="false" title="Journal des modifications">v/*VERSTR*/</button><a class="lang" href="en.html">English</a><a class="lang" href="https://github.com/TheLynk/ST-Hero-Calculator" target="_blank" rel="noopener">GitHub</a><span>Meilleur équipement et compétences par classe · données : <b>Shop Titans Data Spreadsheet</b> <span id="sheetVer"></span><span id="gameVer"></span></span></header>
 <div id="changelog" class="card note clog" hidden></div>
 <div id="toolBar" class="databar update" role="status" aria-live="polite" hidden></div>
 <div id="dataBar" class="databar" role="status" aria-live="polite"></div>
@@ -279,6 +279,8 @@ function startApp(D){
 const DV=dataVersion(D); // avant toute modification de D
 const $ = id => document.getElementById(id);
 $('sheetVer').textContent=D.sheetVersion?'('+D.sheetVersion+')':'';
+// fichiers du jeu lus (sans lancer le jeu) : noms, icônes, compétences, combat
+$('gameVer').innerHTML=GM&&GM.ver?(LANG_UI==='en'?' + <b>game files</b> (v'+GM.ver+')':' + <b>fichiers du jeu</b> (v'+GM.ver+')'):'';
 const FR = {Fighter:'Combattant',Rogue:'Roublard',Spellcaster:'Lanceur de sorts'};
 const ELFR = {Fire:'Feu',Water:'Eau',Air:'Air',Earth:'Terre',Light:'Lumière',Dark:'Ténèbres',Gold:'Or',Any:'Tous'};
 const ITEM_TYPES = new Set(D.items.map(i=>i.type));

@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.16.1 — 2026-12-02
+
+- En-tête : l'outil indique ses deux sources de données. Exemple : « Shop Titans Data Spreadsheet (client v26.11.0 · …) + fichiers du jeu (v26.12.0) ».
+
 ## v1.16.0 — 2026-12-02
 
 - Données du jeu mises à jour avec la version 26.12.0 (fichiers lus sans lancer le jeu).
