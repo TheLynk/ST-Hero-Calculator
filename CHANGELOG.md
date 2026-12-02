@@ -1,5 +1,16 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.22.0 — 2026-12-02
+
+- Calcul en parallèle : la page répartit maintenant la recherche du meilleur build sur plusieurs cœurs du processeur (Web Workers, jusqu'à 8, un cœur reste libre). Le résultat est le même qu'avant, en moins de temps sur un PC à plusieurs cœurs.
+- Le cœur du calcul est dans un fichier source à part (tools/src/core.js) : même code pour la page, ses Web Workers et le pré-calcul.
+- Pré-calcul avec Node.js : precalcul.bat n'utilise plus de navigateur ni Playwright. Il lance tools/precompute.js sur tous les cœurs (moins 1), avec environ 50 Mo de mémoire par cœur. Il faut Node.js (nodejs.org) et Python (pour construire les pages).
+- Meilleur build : la recherche « tout attaque » se fait aussi avec le choix glouton des compétences, puis les échanges. Exemple, Daimyo niveau 100 : 1 712 185 (au lieu de 1 682 340 en v1.21.2). Les builds pré-calculés et stockés sont recalculés.
+
+## v1.21.2 — 2026-12-02
+
+- Meilleur build : après le choix des compétences une par une, l'outil essaie aussi d'échanger chaque compétence contre chaque autre. Exemple, Daimyo niveau 39 (légendaire, transcendance 1, graines 80) : Attaque puissante au lieu de Forme parfaite, 574 823 au lieu de 550 744 (+4,4 %). Les builds pré-calculés et stockés sont recalculés.
+
 ## v1.21.1 — 2026-12-02
 
 - Réglages de la page : la copie prend maintenant toute la page, avec le mode manuel (objets, qualités, éléments, esprits, transcendance et starforge par objet, compétences) et les valeurs du jeu.

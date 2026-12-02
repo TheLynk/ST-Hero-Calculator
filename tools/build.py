@@ -182,7 +182,7 @@ a=rd('atlas.json'); ua=rd('uiatlas.json'); gm=rd('game.json'); sj=rd('sheet.js')
 print('version de l\'outil',VER)
 sa=rd('scanatlas.json')
 tj=rd('sim.js').replace('/*SIMDATA*/null',rd('sim.json'))+'\n'+rd('team.js').replace('/*FACES*/null',rd('faces.json')).replace('/*TEAMATLAS*/null',rd('teamatlas.json'))
-fill=lambda s:s.replace('/*TEAMJS*/',tj).replace('/*SCANATLAS*/null',sa).replace('/*DATA*/null',d).replace('/*ATLAS*/null',a).replace('/*UIATLAS*/null',ua).replace('/*GAME*/null',gm).replace('/*VERSTR*/',VER).replace('/*CHANGELOG*/null',json.dumps(CL,ensure_ascii=False)).replace('/*SHEETJS*/',sj)
+fill=lambda s:s.replace('/*TEAMJS*/',tj).replace('/*SCANATLAS*/null',sa).replace('/*DATA*/null',d).replace('/*ATLAS*/null',a).replace('/*UIATLAS*/null',ua).replace('/*GAME*/null',gm).replace('/*VERSTR*/',VER).replace('/*CHANGELOG*/null',json.dumps(CL,ensure_ascii=False)).replace('/*SHEETJS*/',sj).replace('/*CORESRC*/',rd('core.js'))
 open(os.path.join(outdir,'index.html'),'w',encoding='utf-8').write(fill(t))
 e=t
 for fr_,en in EN:

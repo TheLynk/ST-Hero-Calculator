@@ -1,5 +1,16 @@
 # Changelog — ST Hero Calculator
 
+## v1.22.0 — 2026-12-02
+
+- Parallel computing: the page now spreads the best build search over several processor cores (Web Workers, up to 8, one core stays free). The result is the same as before, in less time on a PC with several cores.
+- The computing core is in a separate source file (tools/src/core.js): same code for the page, its Web Workers and the precompute.
+- Precompute with Node.js: precalcul.bat no longer uses a browser or Playwright. It runs tools/precompute.js on all cores (minus 1), with about 50 MB of memory per core. It needs Node.js (nodejs.org) and Python (to build the pages).
+- Best build: the « all attack » search is also done with the greedy skill choice, then the swaps. Example, level 100 Daimyo: 1,712,185 (instead of 1,682,340 in v1.21.2). Precomputed and stored builds are computed again.
+
+## v1.21.2 — 2026-12-02
+
+- Best build: after choosing the skills one by one, the tool also tries to swap each skill with each other one. Example, level 39 Daimyo (legendary, transcendence 1, seeds 80): Power Attack instead of Perfect Form, 574,823 instead of 550,744 (+4.4%). Precomputed and stored builds are computed again.
+
 ## v1.21.1 — 2026-12-02
 
 - Page settings: the copy now takes the whole page, with manual mode (items, qualities, elements, spirits, transcendence and starforge per item, skills) and the game values.

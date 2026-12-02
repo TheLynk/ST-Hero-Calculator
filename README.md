@@ -59,7 +59,8 @@ Pour que les utilisateurs reçoivent la mise à jour : poussez sur `main`, puis 
 | `tools/src/ocr.js`, `tools/mkocr.py` | Lecteur de texte et son script de création |
 | `tools/src/game.json`, `atlas.json`, `uiatlas.json` | Données et images extraites du jeu |
 | `tools/src/sim.js`, `tools/src/team.js` | Moteur de combat de quête et onglet « Équipe et quêtes » |
-| `tools/src/precomp.json`, `tools/precompute.py` | Builds pré-calculés et leur script. Sous Windows : `precalcul.bat [N]` (non publié sur GitHub) recalcule tout avec N navigateurs en parallèle (par défaut : cœurs − 1), puis crée `precomp.js` |
+| `tools/src/core.js` | Cœur du calcul (meilleur build, puissance). Même code pour la page, ses Web Workers (calcul sur plusieurs cœurs) et le pré-calcul Node.js |
+| `tools/src/precomp.json`, `tools/precompute.js` | Builds pré-calculés et leur script Node.js (`node tools/precompute.js tools/src/precomp.json [N]`). Sous Windows : `precalcul.bat [N]` (non publié sur GitHub) recalcule tout sur N cœurs (par défaut : cœurs − 1), puis crée `precomp.js`. Ancien script Playwright : `tools/precompute.py` |
 | `tools/src/teamatlas.json`, `tools/teamatlas.py` | Icônes des champions, compétences de chef et zones de quête, et leur script |
 | `tools/src/faces.json`, `tools/faces.py` | Visages de note de quête du jeu et leur script |
 | `tools/src/sim.json`, `tools/simdata.py` | Données de combat extraites du jeu (quêtes, modificateurs, champions) et leur script |
