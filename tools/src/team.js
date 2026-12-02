@@ -24,7 +24,8 @@ const ELN={fire:['Feu','Fire'],water:['Eau','Water'],air:['Air','Air'],earth:['T
 const GRADE=['D','C','B','A','S','SSS'];
 const TA=/*TEAMATLAS*/null; // icônes du jeu : champions, compétences de chef, zones, âme de titan
 const ta=(n,sz=32)=>{if(!TA) return '';const i=TA.i[n];if(i==null) return '';const c=TA.cols;return `<span class="ui" style="display:inline-block;flex:none;width:${sz}px;height:${sz}px;background-image:url(${TA.img});background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px" aria-hidden="true"></span>`};
-const areaIco=(f,sz)=>ta('icon_global_questarea_'+f+'_small',sz)||ta('FQ'+f,sz)||ta('fq'+f,sz)||ta('FQ'+f[0].toUpperCase()+f.slice(1),sz)||ta('icon_global_flashquest',sz);
+const AREA_ICO={lcog:'icon_quest_goldcity'}; // Tombeau doré : le jeu affiche la pyramide dorée (l'icône « lcog » du paquet UI est une grotte de glace)
+const areaIco=(f,sz)=>(AREA_ICO[f]&&ta(AREA_ICO[f],sz))||ta('icon_global_questarea_'+f+'_small',sz)||ta('FQ'+f,sz)||ta('fq'+f,sz)||ta('FQ'+f[0].toUpperCase()+f.slice(1),sz)||ta('icon_global_flashquest',sz);
 const FACES=/*FACES*/null; // visages de note du jeu (icon_shop_face_D…SSS)
 const face=(g,sz=28)=>`<span class="face">${FACES&&FACES[g]?`<img src="${FACES[g]}" width="${sz}" height="${sz}" alt="">`:''}<b class="grade g${g}">${GRADE[g]}</b></span>`;
 const gOf=d=>d<=0?5:d<0.15?4:d<0.4?3:d<0.6?2:d<1?1:0;

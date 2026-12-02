@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.19.1 — 2026-12-02
+
+- Quête éclair Golem d'or (Tombeau doré) : nouvelle icône, la pyramide dorée du jeu (avant : une grotte de glace).
+
 ## v1.19.0 — 2026-12-02
 
 - Équipe et quêtes : ajout de la Tour des Titans (données du jeu, 185 combats). Ses 6 paliers (Alpha, Bêta, Gamma, Delta, Epsilon, Terreur) remplacent les difficultés, avec un choix d'étage (1 à 30, avec les boss et le titan).

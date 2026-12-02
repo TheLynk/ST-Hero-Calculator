@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.19.1 — 2026-12-02
+
+- Gold Golem flash quest (Gilded Tomb): new icon, the game's golden pyramid (before: an ice cave).
+
 ## v1.19.0 — 2026-12-02
 
 - Team & quests: added the Tower of Titans (game data, 185 fights). Its 6 tiers (Alpha, Beta, Gamma, Delta, Epsilon, Terror) replace the difficulties, with a floor choice (1 to 30, with the bosses and the titan).

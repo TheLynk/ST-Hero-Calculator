@@ -1,6 +1,16 @@
 {
- "version": "1.19.0",
+ "version": "1.19.1",
  "entries": [
+  {
+   "v": "1.19.1",
+   "date": "2026-12-02",
+   "fr": [
+    "Quête éclair Golem d'or (Tombeau doré) : nouvelle icône, la pyramide dorée du jeu (avant : une grotte de glace)."
+   ],
+   "en": [
+    "Gold Golem flash quest (Gilded Tomb): new icon, the game's golden pyramid (before: an ice cave)."
+   ]
+  },
   {
    "v": "1.19.0",
    "date": "2026-12-02",
