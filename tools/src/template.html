@@ -648,7 +648,9 @@ const AM=(x,it)=>Math.min(x.tier,it&&it.tier||99)>=14?2:1.5;
 // transcendance '' = réglage global, '0' à '3' = palier de cet objet ; starforge '' = réglage global, '1' = oui, '0' = non
 function gearCtx(ctx,g){const t=g[4],s=g[5];return {...ctx,q:+g[3]||ctx.q,trans:t!=null&&t!==''?+t:ctx.trans,star:s==='1'?true:s==='0'?false:ctx.star}}
 function pickOf(ctx,g){const it=ITEM[g[0]];return makePick(gearCtx(ctx,g),g[0],it&&it.builtElem?null:(g[1]||null),it&&it.builtSpirit?null:(g[2]||null))}
+const EMPTY_IT={name:'',type:'',tier:0};
 function makePick(ctx,itemName,elemName,spiritName){
+  if(!itemName){const z={atk:0,def_:0,hp:0};return {it:EMPTY_IT,afx:null,e:{name:null,val:0,anyVal:0,st:z},s:{name:null,threat:0,sfx:null,st:z},val:0,anyVal:0,sfx:null,selfP:0,crit:0,eva:0,st:z,empty:1}} // emplacement vide (mode manuel)
   const {cls,q}=ctx, it=D.items.find(i=>i.name===itemName); if(!it) throw new Error('objet inconnu: '+itemName);
   const counts=el=>cls.element==='Any'||el===cls.element||(el==='Gold'&&ctx.goldWild);
   const add=(e,mult)=>{const o={atk:0,def_:0,hp:0};for(const k of['atk','def_','hp']) if(it[k]>0&&e[k]>0) o[k]=e[k]*mult;return o};
@@ -768,14 +770,14 @@ function renderManual(){
     const qa=QL.find(x=>+x[0]===+qN)||QL[4];
     const qSel=`<span class="mq">${ui(qa[1],26)}<select data-k="q" data-i="${i}" aria-label="Qualité">${QL.map(([v,,l])=>opt(v,l,+v===+qN)).join('')}</select></span>`;
     const list=D.items.filter(x=>types.includes(x.type)).sort((a,b)=>b.tier-a.tier||nm(a).localeCompare(nm(b)));
-    const eSel=it&&it.builtElem?`<select disabled><option>${esc(nm(ENCH[it.builtElem])||it.builtElem)} (intégré)</option></select>`
+    const eSel=!it?'<select disabled aria-label="Élément"><option>—</option></select>':it.builtElem?`<select disabled><option>${esc(nm(ENCH[it.builtElem])||it.builtElem)} (intégré)</option></select>`
       :`<select data-k="e" data-i="${i}" aria-label="Élément">${opt('','— Aucun élément —',!eN)}${elems.map(e=>opt(e.name,`${nm(e)} · T${e.tier} · ${ELFR[e.element]||e.element}`,e.name===eN)).join('')}</select>`;
-    const sSel=it&&it.builtSpirit?`<select disabled><option>${esc(nm(ENCH[it.builtSpirit])||it.builtSpirit)} (intégré)</option></select>`
+    const sSel=!it?'<select disabled aria-label="Esprit"><option>—</option></select>':it.builtSpirit?`<select disabled><option>${esc(nm(ENCH[it.builtSpirit])||it.builtSpirit)} (intégré)</option></select>`
       :`<select data-k="s" data-i="${i}" aria-label="Esprit">${opt('','— Aucun esprit —',!sN)}${spirits.map(e=>opt(e.name,`${nm(e)} · T${e.tier}`,e.name===sN)).join('')}</select>`;
     const tv=tN==null?'':String(tN),fv=fN==null?'':String(fN);
     const tSel=`<select data-k="tr" data-i="${i}" aria-label="Transcendance de l'objet ${i+1}" title="Transcendance de cet objet">${opt('',`Transc. : réglage (${ctx.trans})`,tv==='')}${['0','1','2','3'].map(v=>opt(v,v==='0'?'Transc. : aucune':'Transc. : palier '+v,tv===v)).join('')}</select>`;
     const fSel=`<select data-k="sf" data-i="${i}" aria-label="Starforge de l'objet ${i+1}" title="Starforge de cet objet">${opt('',`Starforge : réglage (${ctx.star?'oui':'non'})`,fv==='')}${opt('1','Starforge : oui',fv==='1')}${opt('0','Starforge : non',fv==='0')}</select>`;
-    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
+    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
   }).join('');
   const fams=ctx.fams;
   const inn=bestShown.R.inn;

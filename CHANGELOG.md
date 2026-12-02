@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.6 — 2026-12-02
+
+- Mode manuel : nouveau choix « — Aucun objet — » pour laisser un emplacement vide. L'emplacement vide ne donne aucune stat, aucun élément et aucun esprit.
+
 ## v1.17.5 — 2026-12-02
 
 - Mode manuel : une seule relique par héros. Quand un emplacement a déjà une relique, les autres reliques sont grisées dans les listes des autres emplacements. Les reliques ont la mention « relique » dans les listes.

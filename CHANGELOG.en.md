@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.6 — 2026-12-02
+
+- Manual mode: new « — No item — » choice to leave a slot empty. An empty slot gives no stats, no element and no spirit.
+
 ## v1.17.5 — 2026-12-02
 
 - Manual mode: only one relic per hero. When a slot already has a relic, the other relics are greyed out in the lists of the other slots. Relics show « relic » in the lists.
