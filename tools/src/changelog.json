@@ -1,6 +1,18 @@
 {
- "version": "1.14.3",
+ "version": "1.15.0",
  "entries": [
+  {
+   "v": "1.15.0",
+   "date": "2026-12-02",
+   "fr": [
+    "Onglet Champions : nouvelle case « Puissance » dans « Stats affichées dans le jeu ». L'outil montre l'écart entre sa puissance calculée et celle du jeu, dans le tableau et dans la liste des champions.",
+    "Simulateur de quêtes : si la puissance du jeu d'un champion est entrée, la colonne « Puissance » part de cette valeur (comme pour les héros)."
+   ],
+   "en": [
+    "Champions tab: new “Power” box in “Stats shown in the game”. The tool shows the gap between its computed power and the game power, in the table and in the champion list.",
+    "Quest simulator: if a champion's game power is entered, the “Power” column starts from this value (like for heroes)."
+   ]
+  },
   {
    "v": "1.14.3",
    "date": "2026-12-02",

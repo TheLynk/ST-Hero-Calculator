@@ -400,7 +400,7 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 3. Ashley + PassePartout + B1 + Aaron, sans boost (02/12/2026, v1.14.3) :
    - ✅ PassePartout 329 663 / 329 661 ; B1 241 845 / 241 845 ; Aaron 83 320 / 83 192 ; Ashley 71 240 / 71 232 (outil / jeu).
    - Notes : jeu Ashley S, les 3 héros A ; outil Ashley A (21 %), les 3 héros A. Écart de note faible (le jeu fait 50 combats).
-   - 🔶 Puissance d'Ashley hors quête (fiche du champion) : l'outil donne 63 140.
+   - ✅ Puissance d'Ashley hors quête (fiche du champion) : 63 140 dans l'outil, 63 132 dans le jeu (02/12/2026).
 
 ## Lecture des captures (import)
 

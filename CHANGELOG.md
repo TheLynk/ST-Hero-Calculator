@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.15.0 — 2026-12-02
+
+- Onglet Champions : nouvelle case « Puissance » dans « Stats affichées dans le jeu ». L'outil montre l'écart entre sa puissance calculée et celle du jeu, dans le tableau et dans la liste des champions.
+- Simulateur de quêtes : si la puissance du jeu d'un champion est entrée, la colonne « Puissance » part de cette valeur (comme pour les héros).
+
 ## v1.14.3 — 2026-12-02
 
 - Puissance d'Ashley : +15 % de crit, pour son coup critique garanti au 1er tour, comme le Samouraï et le Daimyo. Dans la quête (Jungle antique, boss) : 71 240 dans l'outil, 71 232 dans le jeu (avant : 65 608). Hors quête : 63 140 (avant : 58 376).
