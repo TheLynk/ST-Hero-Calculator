@@ -461,10 +461,11 @@ function evaluate(ctx,picks,skillFams){
   for(const f of fxs){for(const k in T) T[k]+=f[k]; if(f.cond.length) conds.push(...f.cond)}
   const types=new Set(picks.map(p=>p.it.type));
   let ia=0,id=0,ih=0,ie=0,ic=0;const disp=[];
+  const chB=[];for(const p of live) if(p.it.chestBon) chB.push(p.it.chestBon); // relique « Tragédie de Midas » : +50 % (anneau) / +25 % (amulette) de bonus aux objets des coffres de la cité d'or, elle-même comprise (code du jeu)
   for(const p of picks){
     if(off.has(p)){disp.push({atk:0,def:0,hp:0,off:1});continue}
     if(T.noWeapon&&p===picks[0]) continue;
-    let b=1+T.itemP/100+(p.selfP||0)/100+(quiv&&p.it.type==='Bow'?0.3:0), ba=0,bd=0,bh=0; const bm=p.it.builtElem?1+T.innateElP/100:1; // Sorceguerre : ×1,5 sur tout le bonus (vérifié en jeu)
+    let b=1+T.itemP/100+(p.selfP||0)/100+(quiv&&p.it.type==='Bow'?0.3:0)+chB.reduce((a,c)=>a+(p.it.chest&&p.it.chest.includes(c[0])?c[1]/100:0),0), ba=0,bd=0,bh=0; const bm=p.it.builtElem?1+T.innateElP/100:1; // Sorceguerre : ×1,5 sur tout le bonus (vérifié en jeu)
     for(const c of conds) if(c.types.includes(p.it.type)){
       if(c.itemP) b+=c.itemP/100;
       else if(c.stat==='Attack') ba+=c.v/100; else if(c.stat==='Defense') bd+=c.v/100; else if(c.stat==='Health') bh+=c.v/100;

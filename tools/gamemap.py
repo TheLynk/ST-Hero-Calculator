@@ -11,7 +11,11 @@ for u in GI:
     n=EN.get(u+'_name')
     if n and n.strip() not in items:
         e={'uid':u,'fr':FR.get(u+'_name',n)}
-        if str(GI[u].get('skill') or '').startswith('a_'): e['relic']=1
+        sk=str(GI[u].get('skill') or '')
+        if sk.startswith('a_'): e['relic']=1
+        if GI[u].get('chest'): e['chest']=GI[u]['chest']  # coffre d'origine (ex. goldcity3)
+        if sk in S and S[sk].get('chestSource') and float(S[sk].get('item') or 0):  # relique : +X % de bonus aux objets d'un coffre (Anneau de Midas)
+            e['chestBon']=[S[sk]['chestSource'],round(float(S[sk]['item'])*100)]
         if u in AT['items']: e['img']=AT['items'][u]
         items[n.strip()]=e
 skills={}

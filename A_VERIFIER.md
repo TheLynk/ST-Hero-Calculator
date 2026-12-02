@@ -415,7 +415,8 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
 **Écarts restants :**
 1. Aaron, R1 : TitansDB donne moins de PV et de DEF que le jeu. L'outil suit le jeu (captures vérifiées). Les stats de TitansDB ne sont donc pas toujours celles du jeu.
 2. Denam, Paola : TitansDB compte 5 d'élément de moins que l'outil. Pour Denam, l'outil suivait le jeu (105).
-3. 🔶 Logan : ATQ −9 %, PV −8 %. TitansDB indique « Crossbow Master » avec un instrument. À vérifier dans le jeu (compétences de Logan).
+3. ✅ Logan : corrigé en v1.17.1. L'écart venait de l'Anneau de Midas. Son effet de relique « Tragédie de Midas » donne +50 % de bonus aux objets des coffres de la cité d'or, l'anneau compris. Le jeu affiche 1 409 ATQ et 128 PV (capture du 02/12/2026). Logan : ATQ 22 518 / 22 525, PV 547 / 547.
+   - Note : sur la page Heroes, TitansDB ajoute les bonus des compétences aux stats des objets (Maintenance +10 % sur tous les objets de Paola et Beowulf).
 4. 🔶 Paola : ATQ +12,5 %, esquive 5 % contre 3 %. À vérifier avec une capture.
 5. 🔶 Beowulf, Joppo : PV +3 %. Albin : ATQ +2 %. À vérifier avec une capture.
 

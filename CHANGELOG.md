@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.1 — 2026-12-02
+
+- Anneau de Midas et Amulette de Midas : leur effet de relique « Tragédie de Midas » compte maintenant. Il donne +50 % (anneau) ou +25 % (amulette) de bonus aux objets des coffres de la mystérieuse cité d'or, l'objet lui-même compris (code du jeu). Anneau de Midas de Logan : 1 409 ATQ et 128 PV, comme le jeu (avant : 939 ATQ et 85 PV).
+
 ## v1.17.0 — 2026-12-02
 
 - Onglet Héros, presets : nouvelle zone « Importer depuis TitansDB ». Collez le texte « Hero data Export » de titansdb.com : l'outil crée ou met à jour un preset par héros (classe, niveau, graines, objets, qualité, élément, esprit, compétences, starforge et stats). Testé sur 22 héros.

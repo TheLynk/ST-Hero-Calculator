@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.1 — 2026-12-02
+
+- Ring of Midas and Amulet of Midas: their relic effect “Midas' Tragedy” now counts. It gives +50% (ring) or +25% (amulet) bonus to the items from the Lost City of Gold chests, the item itself included (game code). Logan's Ring of Midas: 1,409 ATK and 128 HP, like the game (before: 939 ATK and 85 HP).
+
 ## v1.17.0 — 2026-12-02
 
 - Hero tab, presets: new “Import from TitansDB” box. Paste the titansdb.com “Hero data Export” text: the tool creates or updates one preset per hero (class, level, seeds, items, quality, element, spirit, skills, starforge and stats). Tested on 22 heroes.
