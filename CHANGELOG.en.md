@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.18.0 — 2026-12-02
+
+- Team & quests tab: new « Quest » card at the top right, above the flash quest calendar. Areas are icons side by side, then the Normal / Boss choice, then the flash quest icons, then the 4 difficulties as buttons. The mini-boss and the elemental barrier are below the difficulties. The chosen quest name is in the card title. The left column now starts with the champion.
+
 ## v1.17.11 — 2026-12-02
 
 - Best gear: the search now tries the Ring (or Amulet) of Midas together with the Lost City of Gold items. Before, it missed this pair, because one change at a time does not improve it (e.g. level 39 Spellblade, legendary without transcendence: Platinum Bell + Ring of Midas 502,367 instead of 497,081). Precomputed and stored builds are computed again.

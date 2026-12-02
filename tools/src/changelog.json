@@ -1,6 +1,16 @@
 {
- "version": "1.17.11",
+ "version": "1.18.0",
  "entries": [
+  {
+   "v": "1.18.0",
+   "date": "2026-12-02",
+   "fr": [
+    "Onglet Équipe et quêtes : nouvelle carte « Quête » en haut à droite, au-dessus du calendrier des quêtes éclair. Les zones sont des icônes côte à côte, puis le choix Normal / Boss, puis les icônes des quêtes éclair, puis les 4 difficultés en boutons. Le mini-boss et la barrière élémentaire sont sous les difficultés. Le nom de la quête choisie est dans le titre de la carte. La colonne de gauche commence maintenant par le champion."
+   ],
+   "en": [
+    "Team & quests tab: new « Quest » card at the top right, above the flash quest calendar. Areas are icons side by side, then the Normal / Boss choice, then the flash quest icons, then the 4 difficulties as buttons. The mini-boss and the elemental barrier are below the difficulties. The chosen quest name is in the card title. The left column now starts with the champion."
+   ]
+  },
   {
    "v": "1.17.11",
    "date": "2026-12-02",

@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.18.0 — 2026-12-02
+
+- Onglet Équipe et quêtes : nouvelle carte « Quête » en haut à droite, au-dessus du calendrier des quêtes éclair. Les zones sont des icônes côte à côte, puis le choix Normal / Boss, puis les icônes des quêtes éclair, puis les 4 difficultés en boutons. Le mini-boss et la barrière élémentaire sont sous les difficultés. Le nom de la quête choisie est dans le titre de la carte. La colonne de gauche commence maintenant par le champion.
+
 ## v1.17.11 — 2026-12-02
 
 - Meilleur équipement : la recherche essaie maintenant l'Anneau (ou l'Amulette) de Midas avec les objets de la cité d'or en même temps. Avant, elle ratait cette paire, car un seul changement à la fois ne l'améliore pas (ex. Sorcelame niv. 39, légendaire sans transcendance : Cloche en platine + Anneau de Midas 502 367 au lieu de 497 081). Les builds pré-calculés et stockés sont recalculés.
