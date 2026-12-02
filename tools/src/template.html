@@ -97,7 +97,9 @@ header .lang{color:var(--acc);font-weight:600;text-decoration:none;border:1px so
 details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:32px;display:flex;align-items:center;gap:8px}
 .man select{min-height:36px;font-size:14px;padding:4px 6px}
 .mrow{display:grid;grid-template-columns:44px minmax(0,2fr) 150px minmax(0,1.2fr) minmax(0,1.2fr);gap:8px;align-items:center;margin:6px 0}
-@media(max-width:700px){.mrow{grid-template-columns:44px minmax(0,1fr)}.mrow select:nth-of-type(n+2),.mrow .mq{grid-column:2}}
+.tdb{margin-top:10px}.tdb textarea{width:100%;box-sizing:border-box;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font:12px ui-monospace,monospace;margin-top:6px}
+.mrow .mts{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:700px){.mrow{grid-template-columns:44px minmax(0,1fr)}.mrow select:nth-of-type(n+2),.mrow .mq,.mrow .mts{grid-column:2}.mrow .mts{grid-template-columns:1fr}}
 .mq{display:flex;align-items:center;gap:6px}.mq select{flex:1;min-width:0}
 .mskill{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0}
 .delta.neg{color:var(--acc2)}.delta.pos{color:#5cc28a}
@@ -231,6 +233,11 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
         <div class="mtools"><button type="button" id="pSave">Enregistrer</button><button type="button" id="pLoad">Charger</button><button type="button" id="pDel">Supprimer</button><button type="button" id="pExp">Exporter tous</button><label class="fbtn">Importer<input type="file" id="pImp" accept=".json,application/json" hidden></label></div>
         <div class="shot"><label class="fbtn acc" id="pShot">Créer depuis des captures<input type="file" id="pShotIn" accept="image/*" multiple hidden></label>
         <p class="note">Ajoutez une ou plusieurs captures du jeu : l'onglet Infos du héros et, en option, l'onglet Capacités et la carte de collection. Vous pouvez aussi les glisser ici ou les coller (Ctrl+V). Tout reste dans votre navigateur. Les graines, la transcendance et le starforge ne sont pas visibles : réglez-les à gauche.</p></div>
+        <details class="tdb" id="tdbBox"><summary>Importer depuis TitansDB (tous les héros)</summary>
+        <p class="note">Sur titansdb.com, ouvrez Account &gt; Heroes, cliquez sur « Hero data Export » et collez le texte ici. L'outil crée ou met à jour un preset par héros (même nom) : classe, niveau, graines, objets, qualité, élément, esprit, compétences et stats du jeu. Les valeurs du jeu d'un preset sont gardées si son équipement ne change pas. Sinon, l'outil prend les stats de TitansDB (elles peuvent différer un peu du jeu).</p>
+        <textarea id="tdbTxt" rows="5" spellcheck="false" aria-label="Texte exporté de TitansDB" placeholder="Rhianna&#9;Berserker/Jarl&#9;2&#9;None&#9;1774&#9;…"></textarea>
+        <div class="mtools"><button type="button" id="tdbGo" class="acc">Mettre à jour mes presets</button></div>
+        <p id="tdbMsg" class="note" role="status" aria-live="polite"></p></details>
         <h2 style="margin-top:12px">Valeurs du jeu (pour comparer)</h2>
         <div class="gvals"><label>%%power%% Puissance<input id="gPow" type="number" min="0"></label><label>%%hp%% PV<input id="gHp" type="number" min="0"></label><label>%%atk%% ATQ<input id="gAtk" type="number" min="0"></label><label>%%defense%% DEF<input id="gDef" type="number" min="0"></label><label>%%eva%% ESQ %<input id="gEva" type="number" min="0"></label><label>%%elall%% Élément<input id="gEl" type="number" min="0"></label></div>
         <p id="pMsg" class="note" role="status" aria-live="polite"></p>
@@ -635,6 +642,10 @@ function makeCtx(){
 // affinité : ×2 seulement si l'enchantement ET l'objet sont au palier 14 ou plus, sinon ×1,5
 // (vérifié : Poings en crocs de dragon T13 + Géhenne T14 → +164 DEF ; + Esprit de bahamut T14 → +163 DEF ; Grèves T12 + Géhenne T14 → +164)
 const AM=(x,it)=>Math.min(x.tier,it&&it.tier||99)>=14?2:1.5;
+// réglages d'un objet du mode manuel / d'un preset : [objet, élément, esprit, qualité, transcendance, starforge]
+// transcendance '' = réglage global, '0' à '3' = palier de cet objet ; starforge '' = réglage global, '1' = oui, '0' = non
+function gearCtx(ctx,g){const t=g[4],s=g[5];return {...ctx,q:+g[3]||ctx.q,trans:t!=null&&t!==''?+t:ctx.trans,star:s==='1'?true:s==='0'?false:ctx.star}}
+function pickOf(ctx,g){const it=ITEM[g[0]];return makePick(gearCtx(ctx,g),g[0],it&&it.builtElem?null:(g[1]||null),it&&it.builtSpirit?null:(g[2]||null))}
 function makePick(ctx,itemName,elemName,spiritName){
   const {cls,q}=ctx, it=D.items.find(i=>i.name===itemName); if(!it) throw new Error('objet inconnu: '+itemName);
   const counts=el=>cls.element==='Any'||el===cls.element||(el==='Gold'&&ctx.goldWild);
@@ -749,7 +760,7 @@ function renderManual(){
   const spirits=D.enchants.filter(e=>e.kind==='spirit').sort((a,b)=>b.tier-a.tier||a.name.localeCompare(b.name));
   const opt=(v,label,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(label)}</option>`;
   $('mGear').innerHTML=cls.slots.map((types,i)=>{
-    const [iN,eN,sN,qN]=man.g[i], it=ITEM[iN];
+    const [iN,eN,sN,qN,tN,fN]=man.g[i], it=ITEM[iN];
     const QL=[['1','q_common','Normale'],['1.25','q_uncommon','Supérieure'],['1.5','q_flawless','Impeccable'],['2','q_epic','Épique'],['3','q_legendary','Légendaire']];
     const qa=QL.find(x=>+x[0]===+qN)||QL[4];
     const qSel=`<span class="mq">${ui(qa[1],26)}<select data-k="q" data-i="${i}" aria-label="Qualité">${QL.map(([v,,l])=>opt(v,l,+v===+qN)).join('')}</select></span>`;
@@ -758,7 +769,10 @@ function renderManual(){
       :`<select data-k="e" data-i="${i}" aria-label="Élément">${opt('','— Aucun élément —',!eN)}${elems.map(e=>opt(e.name,`${nm(e)} · T${e.tier} · ${ELFR[e.element]||e.element}`,e.name===eN)).join('')}</select>`;
     const sSel=it&&it.builtSpirit?`<select disabled><option>${esc(nm(ENCH[it.builtSpirit])||it.builtSpirit)} (intégré)</option></select>`
       :`<select data-k="s" data-i="${i}" aria-label="Esprit">${opt('','— Aucun esprit —',!sN)}${spirits.map(e=>opt(e.name,`${nm(e)} · T${e.tier}`,e.name===sN)).join('')}</select>`;
-    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${list.map(x=>opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}`,x.name===iN)).join('')}</select>${qSel}${eSel}${sSel}</div>`;
+    const tv=tN==null?'':String(tN),fv=fN==null?'':String(fN);
+    const tSel=`<select data-k="tr" data-i="${i}" aria-label="Transcendance de l'objet ${i+1}" title="Transcendance de cet objet">${opt('',`Transc. : réglage (${ctx.trans})`,tv==='')}${['0','1','2','3'].map(v=>opt(v,v==='0'?'Transc. : aucune':'Transc. : palier '+v,tv===v)).join('')}</select>`;
+    const fSel=`<select data-k="sf" data-i="${i}" aria-label="Starforge de l'objet ${i+1}" title="Starforge de cet objet">${opt('',`Starforge : réglage (${ctx.star?'oui':'non'})`,fv==='')}${opt('1','Starforge : oui',fv==='1')}${opt('0','Starforge : non',fv==='0')}</select>`;
+    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${list.map(x=>opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}`,x.name===iN)).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
   }).join('');
   const fams=ctx.fams;
   const inn=bestShown.R.inn;
@@ -769,7 +783,7 @@ function renderManual(){
 function manualCompute(){
   const ctx=makeCtx();
   let picks;
-  try{picks=man.g.map(([i,e,s,q])=>{const it=ITEM[i];return makePick({...ctx,q:+q||ctx.q},i,it&&it.builtElem?null:(e||null),it&&it.builtSpirit?null:(s||null))})}catch(err){$('mDelta').textContent=String(err.message);return}
+  try{picks=man.g.map(g=>pickOf(ctx,g))}catch(err){$('mDelta').textContent=String(err.message);return}
   const fams=man.s.map(n=>FAMS.find(f=>f.tiers[0].name===n)).filter(Boolean);
   const uniq=[...new Set(fams)];
   const R=evaluate(ctx,picks,uniq);
@@ -819,12 +833,67 @@ $('pImp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f) r
   try{const j=JSON.parse(await f.text()),a=(j.presets||j);if(j.raw&&j.data&&typeof j.data==='object'){Object.keys(j.data).filter(k=>k.startsWith('sthc:')&&k!=='sthc:sheet'&&k!=='sthc:meta').forEach(k=>{try{localStorage.setItem(k,j.data[k])}catch(x){}});pmsg('Import réussi. La page se recharge…');setTimeout(()=>location.reload(),600);return}if(!Array.isArray(a)) throw 0;psave(a.slice(0,PMAX));if(j.champions&&typeof j.champions==='object'){try{localStorage.setItem('sthc:champstats',JSON.stringify(j.champions))}catch(x){}}pfill(0);pmsg(`${a.filter(Boolean).length} preset(s) importé(s)${j.champions?' + '+Object.keys(j.champions).length+' champion(s)':''}.`)}catch(err){pmsg('Fichier de presets invalide.')}
   e.target.value=''});
 GV_IDS.forEach(k=>$(k).addEventListener('input',()=>{if($('manual').open) manualCompute()}));
+// ===== Import TitansDB (« Hero data Export » : une ligne par héros, colonnes séparées par des tabulations) =====
+// colonnes : 0 nom, 4 PV, 5 ATQ, 6 DEF, 10 esquive %, 11 valeur d'élément, 21 détail séparé par « | » :
+// classe [2], objets [9-14] « Nom (stats) - Tn », qualités [15-20], éléments [21-26] « valeur / Tier n » + types [41-46], esprits [27-32],
+// compétences [33-36], niveau [37], graines [38-40], drapeaux par objet [47-52], niveau de la carte de collection [53]
+const TDB={seeds:[1,2,0],flag:'star'}; // graines : l'export donne PV, ATQ, DEF (index de [ATQ, DEF, PV] : 1, 2, 0) ; drapeau par objet = starforge
+const TDBQ={Normal:'1',Superior:'1.25',Flawless:'1.5',Epic:'2',Legendary:'3'};
+function tdbParse(txt){
+  const out=[],errs=[];
+  for(const line of String(txt).split(/\r?\n/)){if(!line.trim()) continue;
+    const c=line.split('\t');if(c.length<22){errs.push(line.slice(0,20));continue}
+    const p=c[21].split('|'),cls=D.classes.find(x=>x.name===p[2]);if(!cls){errs.push(c[0]+' ('+p[2]+')');continue}
+    const strip=x=>String(x||'').replace(/\s*\(.*$/,'').trim();
+    const g=[];
+    for(let k=0;k<6;k++){
+      const m=/^(.*?) \((?:[^()]*)\) - T(\d+)$/.exec(p[9+k]||'')||/^(.*?) - T(\d+)$/.exec(p[9+k]||'');let n=m?m[1].trim():strip(p[9+k]);
+      let it=ITEM[n]||D.items.find(x=>x.name.startsWith(n)&&cls.slots[k]&&cls.slots[k].includes(x.type));if(it) n=it.name;
+      const et=/Tier (\d+)/.exec(p[21+k]||''),eEl=p[41+k];
+      const en=et&&eEl&&!(it&&it.builtElem)?(D.enchants.find(x=>x.kind==='element'&&x.element===eEl&&x.tier===+et[1])||{}).name||'':'';
+      const sp=it&&it.builtSpirit?'':strip(p[27+k]);
+      const fl=p[47+k]==='Yes';
+      g.push([n,en,sp&&D.enchants.some(x=>x.name===sp)?sp:'',TDBQ[p[15+k]]||'1',TDB.flag==='trans'?(fl?'3':'0'):'0',TDB.flag==='star'?(fl?'1':'0'):'0']);
+    }
+    // compétence : par son nom, sinon par les nombres de son effet (le jeu a renommé certaines compétences, ex. Mana Shield = Magic Shield)
+    const nums=x=>(String(x).match(/\d+(?:\.\d+)?/g)||[]).map(Number).sort((a,b)=>a-b).join(',');
+    const sk=[33,34,35,36].map(i=>{const n=strip(p[i]);let f=FAMS.find(f=>f.tiers.some(t=>t.name===n));
+      if(!f&&/\(/.test(p[i]||'')){const v=nums(/\((.*)\)/.exec(p[i])[1]);if(v) f=FAMS.find(f=>f.tiers.some(t=>nums(t.effect)===v))}
+      return f?f.tiers[0].name:''});
+    const sd=[38,39,40].map(i=>+p[i]||0);
+    out.push({name:c[0].trim(),cls:cls.name,lvl:+p[37]||+c[2]||1,seeds:{sAtk:sd[TDB.seeds[0]],sDef:sd[TDB.seeds[1]],sHp:sd[TDB.seeds[2]]},card:+p[53]||1,
+      game:{gHp:c[4],gAtk:c[5],gDef:c[6],gEva:c[10],gEl:c[11]},man:{g,s:sk,edited:true}});
+  }
+  return {out,errs};
+}
+function tdbApply(list){
+  const a=plist();let upd=0,add=0,full=0;
+  for(const h of list){
+    let i=a.findIndex(p=>p&&p.name===h.name);const old=i>=0?a[i]:null;
+    if(i<0){i=a.findIndex(p=>!p);if(i<0){full++;continue}add++}else upd++;
+    // valeurs du jeu : celles du preset sont gardées si l'équipement n'a pas changé (les stats de TitansDB peuvent différer un peu du jeu)
+    const sameGear=old&&old.man&&old.man.g&&old.man.g.length===h.man.g.length&&old.man.g.every((g,k)=>g[0]===h.man.g[k][0]&&String(g[3])===String(h.man.g[k][3])&&(g[1]||'')===h.man.g[k][1]&&(g[2]||'')===h.man.g[k][2]);
+    const oldG=old&&old.game&&(old.game.gHp||old.game.gAtk);
+    a[i]={name:h.name,cls:h.cls,saved:Date.now(),
+      set:{...(old&&old.set||{}),obj:old&&old.set&&old.set.obj||'power',lvl:String(h.lvl),qual:'3',trans:'0',enchTier:'16',sAtk:String(h.seeds.sAtk),sDef:String(h.seeds.sDef),sHp:String(h.seeds.sHp),cardLv:String(h.card)},
+      chk:{...(old&&old.chk||{}),star:false},
+      game:sameGear&&oldG?old.game:{...h.game,gPow:''},man:h.man,src:'titansdb'};
+  }
+  psave(a);pfill();return {upd,add,full};
+}
+$('tdbGo').addEventListener('click',()=>{const {out,errs}=tdbParse($('tdbTxt').value);
+  if(!out.length){$('tdbMsg').textContent='Aucun héros reconnu. Collez tout le texte de « Hero data Export ».';return}
+  const r=tdbApply(out);
+  $('tdbMsg').textContent=`${out.length} héros lus : ${r.upd} preset(s) mis à jour, ${r.add} créé(s).`+(r.full?` ${r.full} héros sans place (41 presets au maximum).`:'')+(errs.length?` Lignes ignorées : ${errs.join(', ')}.`:'')+' Entrez la puissance du jeu des héros changés pour comparer.';
+  window.dispatchEvent(new Event('sthc-presets'))});
+window.STC_tdb={tdbParse,TDB};
 pfill(0);
 $('manual').addEventListener('toggle',renderManual);
 $('manual').addEventListener('change',e=>{const s=e.target.closest('select[data-k]');if(!s) return;const i=+s.dataset.i,k=s.dataset.k;
   man.edited=true;
   if(k==='it'){man.g[i][0]=s.value;renderManual();return}
   if(k==='q'){man.g[i][3]=s.value;renderManual();return}
+  if(k==='tr'||k==='sf'){while(man.g[i].length<6) man.g[i].push('');man.g[i][k==='tr'?4:5]=s.value;manualCompute();return}
   if(k==='e') man.g[i][1]=s.value; else if(k==='s') man.g[i][2]=s.value; else if(k==='sk'){man.s[i]=s.value;renderManual();return}
   manualCompute()});
 $('mCopy').addEventListener('click',()=>{man=null;renderManual()});

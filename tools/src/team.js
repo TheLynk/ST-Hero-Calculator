@@ -57,7 +57,7 @@ function fighterFromPreset(p){
   try{
     SET_IDS.forEach(k=>{if(p.set&&p.set[k]!=null) $(k).value=p.set[k]});SET_CHK.forEach(k=>{if(p.chk&&p.chk[k]!=null) $(k).checked=p.chk[k]});$('cls').value=D.classes.indexOf(c);
     ctx=makeCtx();
-    picks=p.man.g.map(([i,e,s,q])=>{const it=ITEM[i];return makePick({...ctx,q:+q||ctx.q},i,it&&it.builtElem?null:(e||null),it&&it.builtSpirit?null:(s||null))});
+    picks=p.man.g.map(g=>pickOf(ctx,g));
     const fams=[...new Set(p.man.s.map(n=>FAMS.find(f=>f.tiers[0].name===n)).filter(Boolean))];
     R=evaluate(ctx,picks,fams);
   }catch(err){R=null}

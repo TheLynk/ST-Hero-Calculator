@@ -1,5 +1,11 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.0 — 2026-12-02
+
+- Onglet Héros, presets : nouvelle zone « Importer depuis TitansDB ». Collez le texte « Hero data Export » de titansdb.com : l'outil crée ou met à jour un preset par héros (classe, niveau, graines, objets, qualité, élément, esprit, compétences, starforge et stats). Testé sur 22 héros.
+- Mode manuel et presets : transcendance (aucune, palier 1 à 3) et starforge (oui ou non) réglables pour chaque objet. Par défaut, un objet suit les réglages de gauche.
+- Import TitansDB : une compétence renommée par le jeu est retrouvée par les nombres de son effet (ex. Mana Shield = Magic Shield).
+
 ## v1.16.1 — 2026-12-02
 
 - En-tête : l'outil indique ses deux sources de données. Exemple : « Shop Titans Data Spreadsheet (client v26.11.0 · …) + fichiers du jeu (v26.12.0) ».

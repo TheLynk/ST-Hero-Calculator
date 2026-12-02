@@ -406,6 +406,19 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
    - ✅ Les 11 champions (sauvegarde du 02/12/2026, v1.15.2, rang 11, graines 80/80/80) : écart de puissance entre 0,00 % et +0,02 %.
    - 🔶 Sia (Cyberdragon X commun + esprit de Tarasque) : stats calculées un peu hautes (PV 765 / 758, ATK 12 130 / 12 095, DEF 14 872 / 14 807). Les autres champions sont à ±1 point.
 
+### Test 22 — Import TitansDB (v1.17.0, 02/12/2026)
+
+**Format lu :** « Hero data Export » de titansdb.com (22 héros). Le drapeau Oui/Non de chaque objet est le starforge : vérifié par les stats (écart total 222 % sans, 64 % avec). Les graines sont dans l'ordre PV, ATQ, DEF (vérifié sur R1 et PassePartout). L'export ne donne pas la transcendance.
+
+**Résultat (outil / stats de TitansDB) :** 15 héros à moins de 1 % sur PV, ATQ et DEF.
+
+**Écarts restants :**
+1. Aaron, R1 : TitansDB donne moins de PV et de DEF que le jeu. L'outil suit le jeu (captures vérifiées). Les stats de TitansDB ne sont donc pas toujours celles du jeu.
+2. Denam, Paola : TitansDB compte 5 d'élément de moins que l'outil. Pour Denam, l'outil suivait le jeu (105).
+3. 🔶 Logan : ATQ −9 %, PV −8 %. TitansDB indique « Crossbow Master » avec un instrument. À vérifier dans le jeu (compétences de Logan).
+4. 🔶 Paola : ATQ +12,5 %, esquive 5 % contre 3 %. À vérifier avec une capture.
+5. 🔶 Beowulf, Joppo : PV +3 %. Albin : ATQ +2 %. À vérifier avec une capture.
+
 ## Lecture des captures (import)
 
 | # | Test | Quoi envoyer |

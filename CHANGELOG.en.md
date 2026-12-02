@@ -1,5 +1,11 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.0 — 2026-12-02
+
+- Hero tab, presets: new “Import from TitansDB” box. Paste the titansdb.com “Hero data Export” text: the tool creates or updates one preset per hero (class, level, seeds, items, quality, element, spirit, skills, starforge and stats). Tested on 22 heroes.
+- Manual mode and presets: transcendence (none, level 1 to 3) and starforge (yes or no) can be set for each item. By default, an item follows the settings on the left.
+- TitansDB import: a skill renamed by the game is found from the numbers of its effect (e.g. Mana Shield = Magic Shield).
+
 ## v1.16.1 — 2026-12-02
 
 - Header: the tool shows its two data sources. Example: “Shop Titans Data Spreadsheet (client v26.11.0 · …) + game files (v26.12.0)”.
