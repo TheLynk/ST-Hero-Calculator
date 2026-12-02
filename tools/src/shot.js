@@ -22,7 +22,7 @@ async function ocrGet(onp){
 }
 const SH={};
 function imgData(src){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);ok(x.getImageData(0,0,c.width,c.height))};im.onerror=ko;im.src=src})}
-async function shAtlases(){if(SH.items) return;[SH.items,SH.ui,SH.ench,SH.cls]=await Promise.all([imgData(AT.itemsImg),imgData(UA.uiImg),imgData(SA.img),imgData(AT.classesImg)]);SH.tpl={}}
+async function shAtlases(){if(SH.items) return;[SH.items,SH.ui,SH.ench,SH.cls]=await Promise.all([imgData(AT.itemsImgGame||AT.itemsImg),imgData(UA.uiImg),imgData(SA.img),imgData(AT.classesImgGame||AT.classesImg)]);SH.tpl={}}
 // échantillonnage bilinéaire d'une ImageData
 function pxl(I,x,y,o){const W=I.width,H=I.height,d=I.data;x=Math.max(0,Math.min(W-1.001,x));y=Math.max(0,Math.min(H-1.001,y));
   const x0=x|0,y0=y|0,fx=x-x0,fy=y-y0,i=(y0*W+x0)*4,j=i+W*4;

@@ -1,5 +1,11 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.3 — 2026-12-02
+
+- Icons: fixed wrong item icons in the downloaded version (e.g. Avatar, Aura Reactor). The Google Sheet data kept in the browser had the icon positions of an old game version. The tool now refreshes the game images and data each time it opens, with no new download.
+- This fix also enables the Ring and Amulet of Midas effect (v1.17.1) for data already downloaded.
+- Screenshot import: reading still compares with the game icons (not the Fan Kit ones), to keep the same accuracy.
+
 ## v1.17.2 — 2026-12-02
 
 - Item and class icons: the tool now uses the images of Kabam's official Fan Kit (1,667 images). The 151 icons missing from the Fan Kit stay the ones taken from the game files. Fan Kit images are sharper and fill the box better.

@@ -909,7 +909,7 @@ const sget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nu
 const sset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 const bar=document.getElementById('dataBar');
 const fmtDate=t=>t?new Date(t).toLocaleString(LANG_UI==='fr'?'fr-FR':'en-US',{dateStyle:'short',timeStyle:'short'}):'—';
-let current=EMB||sget(STORE);
+let current=EMB||(d=>d?enrich(d,GM):d)(sget(STORE)); // données du Sheet en cache : images et données du jeu remises à jour à chaque ouverture (sinon icônes décalées après une mise à jour du jeu)
 function showBar(state,info){
   const T=TXT[LANG_UI], m=sget(META)||{};
   let h='';

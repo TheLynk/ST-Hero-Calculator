@@ -1,5 +1,11 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.3 — 2026-12-02
+
+- Icônes : corrigé des icônes d'objets fausses dans la version téléchargée (ex. Avatar, Réacteur d'aura). Les données du Google Sheet gardées dans le navigateur avaient les positions d'icônes d'une ancienne version du jeu. L'outil remet maintenant à jour les images et les données du jeu à chaque ouverture, sans nouveau téléchargement.
+- Ce correctif active aussi l'effet de l'Anneau et de l'Amulette de Midas (v1.17.1) pour les données déjà téléchargées.
+- Import par captures : la lecture compare toujours avec les icônes du jeu (et non celles du Fan Kit), pour garder la même précision.
+
 ## v1.17.2 — 2026-12-02
 
 - Icônes des objets et des classes : l'outil utilise maintenant les images du Fan Kit officiel de Kabam (1 667 images). Les 151 icônes absentes du Fan Kit restent celles tirées des fichiers du jeu. Les images du Fan Kit sont plus nettes et remplissent mieux la case.

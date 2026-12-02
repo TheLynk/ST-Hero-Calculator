@@ -1,6 +1,20 @@
 {
- "version": "1.17.2",
+ "version": "1.17.3",
  "entries": [
+  {
+   "v": "1.17.3",
+   "date": "2026-12-02",
+   "fr": [
+    "Icônes : corrigé des icônes d'objets fausses dans la version téléchargée (ex. Avatar, Réacteur d'aura). Les données du Google Sheet gardées dans le navigateur avaient les positions d'icônes d'une ancienne version du jeu. L'outil remet maintenant à jour les images et les données du jeu à chaque ouverture, sans nouveau téléchargement.",
+    "Ce correctif active aussi l'effet de l'Anneau et de l'Amulette de Midas (v1.17.1) pour les données déjà téléchargées.",
+    "Import par captures : la lecture compare toujours avec les icônes du jeu (et non celles du Fan Kit), pour garder la même précision."
+   ],
+   "en": [
+    "Icons: fixed wrong item icons in the downloaded version (e.g. Avatar, Aura Reactor). The Google Sheet data kept in the browser had the icon positions of an old game version. The tool now refreshes the game images and data each time it opens, with no new download.",
+    "This fix also enables the Ring and Amulet of Midas effect (v1.17.1) for data already downloaded.",
+    "Screenshot import: reading still compares with the game icons (not the Fan Kit ones), to keep the same accuracy."
+   ]
+  },
   {
    "v": "1.17.2",
    "date": "2026-12-02",
