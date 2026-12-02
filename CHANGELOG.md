@@ -1,5 +1,17 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.16.0 — 2026-12-02
+
+- Données du jeu mises à jour avec la version 26.12.0 (fichiers lus sans lancer le jeu).
+- Quêtes éclair Poussière Parangon et Sceau de transcendance : nouvelles valeurs du jeu (PV du monstre, dégâts, défense cible, barrière plus faibles).
+- Nouveau chant d'aura « Présence du monde souterrain » (+8 % ATK, +2 % esquive) : son effet est prêt pour le simulateur et le meilleur équipement des champions. Il apparaît dans les listes quand le Google Sheet l'ajoute.
+- 22 nouveaux objets reconnus (noms français et icônes), dont « Abaddon inférieur » et les objets de Noël. Ils apparaissent dans les listes quand le Google Sheet les ajoute.
+- Code du jeu relu : le combat et la puissance n'ont pas changé. Le jeu calcule maintenant la barrière élémentaire une seule fois, avant le combat. L'outil le fait déjà depuis la v1.14.1.
+
+## v1.15.3 — 2026-12-02
+
+- Onglet Champions : texte d'aide des graines mis à jour. La version 26.12.0 du jeu est sortie : les champions apparaissent maintenant dans la liste des graines ouverte depuis l'inventaire. Vous pouvez y lire le compteur de graines de chaque champion.
+
 ## v1.15.2 — 2026-12-02
 
 - Puissance des champions : les bonus de la compétence de chef ne comptent que pour les classes visées, comme le jeu. Donovan (« Pierre philosophale ») : l'ATQ compte (lanceur de sorts), mais pas les PV (combattants), l'esquive ni le crit (voleurs). Donovan : 42 479 (jeu 42 478 ; avant : 45 931). Seul Donovan a ces restrictions.

@@ -403,6 +403,8 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
    - ✅ Puissance d'Ashley hors quête (fiche du champion) : 63 140 dans l'outil, 63 132 dans le jeu (02/12/2026).
    - ✅ Puissance de Donovan (fiche du champion, v1.15.2) : 42 479 dans l'outil, 42 478 dans le jeu (02/12/2026). Bonus du chef limités aux classes visées.
    - ✅ Puissance d'Argon (fiche du champion) : 66 980 dans l'outil, 66 969 dans le jeu (02/12/2026).
+   - ✅ Les 11 champions (sauvegarde du 02/12/2026, v1.15.2, rang 11, graines 80/80/80) : écart de puissance entre 0,00 % et +0,02 %.
+   - 🔶 Sia (Cyberdragon X commun + esprit de Tarasque) : stats calculées un peu hautes (PV 765 / 758, ATK 12 130 / 12 095, DEF 14 872 / 14 807). Les autres champions sont à ±1 point.
 
 ## Lecture des captures (import)
 

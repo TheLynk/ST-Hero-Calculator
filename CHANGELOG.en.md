@@ -1,5 +1,17 @@
 # Changelog — ST Hero Calculator
 
+## v1.16.0 — 2026-12-02
+
+- Game data updated to version 26.12.0 (files read without running the game).
+- Paragon Dust and Transcendence Seal flash quests: new game values (lower monster HP, damage, target defense and barrier).
+- New aurasong “Underworld Presence” (+8% ATK, +2% evasion): its effect is ready for the simulator and the champion best gear. It appears in the lists when the Google Sheet adds it.
+- 22 new items recognized (French names and icons), including “Lesser Abaddon” and the Christmas items. They appear in the lists when the Google Sheet adds them.
+- Game code checked again: combat and power did not change. The game now computes the elemental barrier once, before the fight. The tool already does so since v1.14.1.
+
+## v1.15.3 — 2026-12-02
+
+- Champions tab: seed help text updated. Game version 26.12.0 is out: champions now appear in the seed list opened from the inventory. You can read each champion's seed counter there.
+
 ## v1.15.2 — 2026-12-02
 
 - Champion power: leader skill bonuses only count for the target classes, like the game. Donovan (“Philosopher's Stone”): ATK counts (spellcaster), but not HP (fighters), evasion or crit (rogues). Donovan: 42,479 (game 42,478; before: 45,931). Only Donovan has these restrictions.
