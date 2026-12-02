@@ -678,7 +678,7 @@ function evalBuild(gear,skillNames){
 // ---------- résultats stockés ----------
 // PRE : meilleurs builds pré-calculés pour les réglages courants (recalculés quand les données changent)
 const PRE=/*PRECOMP*/{version:'',builds:{}};
-const FORMULA='f17'; // à changer quand une formule de calcul change (invalide les builds stockés)
+const FORMULA='f18'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const DATA_VERSION=DV+'-'+FORMULA;
 function settingsKey(ctx){
   return JSON.stringify([ctx.cls.name,ctx.obj,ctx.lvl,ctx.q,ctx.trans,ctx.star,ctx.eT,ctx.goldWild,$('srcCraft').checked,$('srcChest').checked,$('srcPrem').checked,ctx.base,ctx.card,+$('cardLv').value]);
@@ -713,6 +713,11 @@ function optimiseBuild(ctx){
     opts.map(o=>o.reduce((a,b)=>(b.val*1e6+b.st.atk+b.st.def_>a.val*1e6+a.st.atk+a.st.def_?b:a))),
     opts.map(o=>o.reduce((a,b)=>(b.s.threat*1e6+b.val*1e3+b.st.def_>a.s.threat*1e6+a.val*1e3+a.st.def_?b:a)))
   ];
+  // départs « tout attaque » (ATQ + critique) et « tout défense » : un build mixte reste souvent bloqué d'un côté
+  // (ex. Daimyo niv. 100 : build défense 1 068 647 alors qu'un build attaque/critique dépasse 1 200 000 dans le jeu)
+  const atkH=o=>o.st.atk*(1+(o.crit||0)*4)+o.val*20, defH=o=>o.st.def_+o.st.hp*10+(o.eva||0)*2e4+o.val*20;
+  const atkStart=opts.map(o=>o.reduce((a,b)=>atkH(b)>atkH(a)?b:a)), defStart=opts.map(o=>o.reduce((a,b)=>defH(b)>defH(a)?b:a));
+  starts.push(defStart);
   const spNames=[...new Set(opts.flat().map(o=>o.s.name))];
   const rank=n=>{const o=opts.flat().filter(x=>x.s.name===n);return o.length};
   for(const n of spNames.filter(n=>n&&/Leviathan|Tomb|Kraken|Chimera|Behemoth|Eagle|Carbuncle|Krampus|Mammoth|Titan|Bahamut|Griffin|Ouroboros/.test(n)))
@@ -727,7 +732,7 @@ function optimiseBuild(ctx){
   }
   let best=null;
   const quick=starts.map(s=>optimise(ctx,opts,s,false,1)).sort((a,b)=>b.score-a.score);
-  for(const q of quick.slice(0,2).map(x=>x.picks).concat(chestStarts)){const r=optimise(ctx,opts,q,true);if(!best||r.score>best.score)best=r}
+  for(const q of quick.slice(0,2).map(x=>x.picks).concat([atkStart],chestStarts)){const r=optimise(ctx,opts,q,true);if(!best||r.score>best.score)best=r}
   return best;
 }
 // build stocké (pré-calculé ou déjà calculé) ou calculé maintenant, puis stocké ; renvoie le build compact {g,s}

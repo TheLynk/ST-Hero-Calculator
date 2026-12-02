@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.19.2 — 2026-12-02
+
+- Best gear: the search also starts from an « all attack » build (ATK and crit) and an « all defense » build. Before, it sometimes got stuck on a defense build. Example, level 100 Daimyo: 1,712,185 (attack, crit, Marksman) instead of 1,068,647 (defense). Precomputed and stored builds are computed again.
+
 ## v1.19.1 — 2026-12-02
 
 - Gold Golem flash quest (Gilded Tomb): new icon, the game's golden pyramid (before: an ice cave).

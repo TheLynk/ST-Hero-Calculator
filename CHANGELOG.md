@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.19.2 — 2026-12-02
+
+- Meilleur équipement : la recherche part aussi d'un build « tout attaque » (ATQ et critique) et d'un build « tout défense ». Avant, elle restait parfois bloquée sur un build défense. Exemple, Daimyo niveau 100 : 1 712 185 (attaque, critique, Tireur d'élite) au lieu de 1 068 647 (défense). Les builds pré-calculés et stockés sont recalculés.
+
 ## v1.19.1 — 2026-12-02
 
 - Quête éclair Golem d'or (Tombeau doré) : nouvelle icône, la pyramide dorée du jeu (avant : une grotte de glace).
