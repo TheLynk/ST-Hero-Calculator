@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.2 — 2026-12-02
+
+- Icônes des objets et des classes : l'outil utilise maintenant les images du Fan Kit officiel de Kabam (1 667 images). Les 151 icônes absentes du Fan Kit restent celles tirées des fichiers du jeu. Les images du Fan Kit sont plus nettes et remplissent mieux la case.
+
 ## v1.17.1 — 2026-12-02
 
 - Anneau de Midas et Amulette de Midas : leur effet de relique « Tragédie de Midas » compte maintenant. Il donne +50 % (anneau) ou +25 % (amulette) de bonus aux objets des coffres de la mystérieuse cité d'or, l'objet lui-même compris (code du jeu). Anneau de Midas de Logan : 1 409 ATQ et 128 PV, comme le jeu (avant : 939 ATQ et 85 PV).

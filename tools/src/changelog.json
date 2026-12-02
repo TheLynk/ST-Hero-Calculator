@@ -1,6 +1,16 @@
 {
- "version": "1.17.1",
+ "version": "1.17.2",
  "entries": [
+  {
+   "v": "1.17.2",
+   "date": "2026-12-02",
+   "fr": [
+    "Icônes des objets et des classes : l'outil utilise maintenant les images du Fan Kit officiel de Kabam (1 667 images). Les 151 icônes absentes du Fan Kit restent celles tirées des fichiers du jeu. Les images du Fan Kit sont plus nettes et remplissent mieux la case."
+   ],
+   "en": [
+    "Item and class icons: the tool now uses the images of Kabam's official Fan Kit (1,667 images). The 151 icons missing from the Fan Kit stay the ones taken from the game files. Fan Kit images are sharper and fill the box better."
+   ]
+  },
   {
    "v": "1.17.1",
    "date": "2026-12-02",

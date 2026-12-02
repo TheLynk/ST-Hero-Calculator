@@ -20,6 +20,16 @@ Calculateur pour **Shop Titans** : il trouve le meilleur équipement (objets, é
 - **Meilleur équipement des champions** (onglet Champions) : meilleur familier et meilleur chant d'aura (avec élément et esprit) pour chaque champion, selon 3 objectifs : Puissance, Briseur de barrière (élément max) ou Rapide (chant d'aura qui réduit le temps de quête).
 - Version de l'outil dans l'en-tête (clic = journal des modifications). Voir `CHANGELOG.md` / `CHANGELOG.en.md`.
 
+## Images
+
+- Icônes des objets et des classes : [Fan Kit de Shop Titans](https://playshoptitans.com) fourni par Kabam Montreal pour les projets de fans. Règle du Fan Kit : pas de redistribution des images seules, pas de monétisation sans accord de Kabam Montreal.
+- Les icônes absentes du Fan Kit viennent des fichiers du jeu. Création de l'atlas : `python3 tools/atlas.py <tables du jeu> <miniatures> tools/src/atlas.json "<dossier du Fan Kit>"`.
+
+## Idées (pas encore faites)
+
+- ❌ **Lecture de la mémoire (RAM) de Shop Titans en temps réel** : abandonnée. Les conditions d'utilisation de Kabam (17/10/2023, section 8, « Data Mining ») interdisent de lire ou de collecter les informations créées ou stockées par le jeu. La section « Cheat » interdit aussi les logiciels tiers non autorisés qui facilitent le jeu. Risque : suspension ou suppression du compte.
+- **Inventaire TitansDB** : import de l'inventaire depuis titansdb.com, comme pour les héros.
+
 ## Utilisation
 
 1. Téléchargez le zip dans **Releases**, puis décompressez-le.

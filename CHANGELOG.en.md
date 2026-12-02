@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.2 — 2026-12-02
+
+- Item and class icons: the tool now uses the images of Kabam's official Fan Kit (1,667 images). The 151 icons missing from the Fan Kit stay the ones taken from the game files. Fan Kit images are sharper and fill the box better.
+
 ## v1.17.1 — 2026-12-02
 
 - Ring of Midas and Amulet of Midas: their relic effect “Midas' Tragedy” now counts. It gives +50% (ring) or +25% (amulet) bonus to the items from the Lost City of Gold chests, the item itself included (game code). Logan's Ring of Midas: 1,409 ATK and 128 HP, like the game (before: 939 ATK and 85 HP).
