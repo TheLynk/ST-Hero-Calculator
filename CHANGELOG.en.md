@@ -1,5 +1,10 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.4 — 2026-12-02
+
+- Best gear: only one relic per hero, like in the game. Before, the tool could suggest two relics (e.g. Lone Wolf and Ring of Midas). Precomputed and stored builds are computed again.
+- Manual mode: a warning shows if the hero wears more than one relic.
+
 ## v1.17.3 — 2026-12-02
 
 - Icons: fixed wrong item icons in the downloaded version (e.g. Avatar, Aura Reactor). The Google Sheet data kept in the browser had the icon positions of an old game version. The tool now refreshes the game images and data each time it opens, with no new download.

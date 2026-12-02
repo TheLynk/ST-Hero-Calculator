@@ -63,6 +63,7 @@ EN=[
 ("(t?'Rang '+t.tier:'Rang —')","(t?'Rank '+t.tier:'Rank —')"),
 ("[['pw','Puissance',fr(R.power)],['hp','PV',fr(R.hp)],['atk','ATQ',fr(R.atk)],['def','DEF',fr(R.def)],['eva','ESQ',Math.round(R.eva)+' %'],['el','ÉLÉMENT',R.el]]","[['pw','Power',fr(R.power)],['hp','HP',fr(R.hp)],['atk','ATK',fr(R.atk)],['def','DEF',fr(R.def)],['eva','EVA',Math.round(R.eva)+'%'],['el','ELEMENT',R.el]]"),
 ("<div><span>Crit</span><b>${R.crit.toFixed(0)} % · ×${R.cm.toFixed(2)}</b></div><div><span>Menace</span>","<div><span>Crit</span><b>${R.crit.toFixed(0)}% · ×${R.cm.toFixed(2)}</b></div><div><span>Threat</span>"),
+("'Attention : une seule relique possible par héros dans le jeu. '","'Warning: only one relic per hero in the game. '"),
 ("`${uniq.length<fams.length?'Compétence en double ignorée. ':''}Écart avec le meilleur build : ${d>=0?'+':''}${d.toFixed(1).replace('.',',')} % (${isP?'puissance':'menace'} ${fr(a)} contre ${fr(b)})`",
  "`${uniq.length<fams.length?'Duplicate skill ignored. ':''}Difference with the best build: ${d>=0?'+':''}${d.toFixed(1)}% (${isP?'power':'threat'} ${fr(a)} vs ${fr(b)})`"),
 ("const LANG_UI='fr';","const LANG_UI='en';"),

@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.4 — 2026-12-02
+
+- Meilleur équipement : une seule relique par héros, comme dans le jeu. Avant, l'outil pouvait proposer deux reliques (ex. Loup solitaire et Anneau de Midas). Les builds pré-calculés et stockés sont recalculés.
+- Mode manuel : un avertissement s'affiche si le héros porte plus d'une relique.
+
 ## v1.17.3 — 2026-12-02
 
 - Icônes : corrigé des icônes d'objets fausses dans la version téléchargée (ex. Avatar, Réacteur d'aura). Les données du Google Sheet gardées dans le navigateur avaient les positions d'icônes d'une ancienne version du jeu. L'outil remet maintenant à jour les images et les données du jeu à chaque ouverture, sans nouveau téléchargement.

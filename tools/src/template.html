@@ -488,7 +488,8 @@ function evaluate(ctx,picks,skillFams){
   // puissance (ST Central) : voir powerOf
   const pp={n:cls.name,inn,atkPw,defPw,hp,crit,cm,eva,threat,aMod:1+T.atkP/100+cAtk};
   const {power,ap,dp,nEva}=powerOf(pp);
-  const score=ctx.obj==='threat'? threat*1e9+power : power;
+  const nRel=picks.reduce((a,p)=>a+(p.it.relic?1:0),0); // une seule relique par héros (code du jeu : GetCurrentArtifact)
+  const score=(ctx.obj==='threat'? threat*1e9+power : power)-(nRel>1?(nRel-1)*1e15:0);
   return {score,power,pp,critSet,evaSet,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
 }
 
@@ -673,7 +674,7 @@ function evalBuild(gear,skillNames){
 // ---------- résultats stockés ----------
 // PRE : meilleurs builds pré-calculés pour les réglages courants (recalculés quand les données changent)
 const PRE=/*PRECOMP*/{version:'',builds:{}};
-const FORMULA='f14'; // à changer quand une formule de calcul change (invalide les builds stockés)
+const FORMULA='f15'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const DATA_VERSION=DV+'-'+FORMULA;
 function settingsKey(ctx){
   return JSON.stringify([ctx.cls.name,ctx.obj,ctx.lvl,ctx.q,ctx.trans,ctx.star,ctx.eT,ctx.goldWild,$('srcCraft').checked,$('srcChest').checked,$('srcPrem').checked,ctx.base,ctx.card,+$('cardLv').value]);
@@ -794,7 +795,7 @@ function manualCompute(){
     .map(([c,k,v])=>`<div class="${c}"><span>${sic[c]}${k}</span><b>${v}</b></div>`).join('')+`<div><span>Crit</span><b>${R.crit.toFixed(0)} % · ×${R.cm.toFixed(2)}</b></div><div><span>Menace</span><b>${fr(R.threat)}</b></div>`;
   const best=bestShown.R, isP=ctx.obj==='power', a=isP?R.power:R.threat, b=isP?best.power:best.threat, d=b?((a-b)/b*100):0;
   $('mDelta').className='delta '+(d<-0.05?'neg':d>0.05?'pos':'');
-  $('mDelta').textContent=`${uniq.length<fams.length?'Compétence en double ignorée. ':''}Écart avec le meilleur build : ${d>=0?'+':''}${d.toFixed(1).replace('.',',')} % (${isP?'puissance':'menace'} ${fr(a)} contre ${fr(b)})`;
+  $('mDelta').textContent=`${picks.filter(p=>p.it.relic).length>1?'Attention : une seule relique possible par héros dans le jeu. ':''}${uniq.length<fams.length?'Compétence en double ignorée. ':''}Écart avec le meilleur build : ${d>=0?'+':''}${d.toFixed(1).replace('.',',')} % (${isP?'puissance':'menace'} ${fr(a)} contre ${fr(b)})`;
 // comparaison avec les valeurs du jeu
   const gv={pw:'gPow',hp:'gHp',atk:'gAtk',def:'gDef',eva:'gEva',el:'gEl'}, mv={pw:R.power,hp:R.hp,atk:R.atk,def:R.def,eva:R.evaShow??R.eva,el:R.el};
   document.querySelectorAll('#mSheet > div').forEach(d=>{const k=[...d.classList][0];if(!gv[k]) return;const g=+$(gv[k]).value;if(!g) return;

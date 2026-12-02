@@ -1,6 +1,18 @@
 {
- "version": "1.17.3",
+ "version": "1.17.4",
  "entries": [
+  {
+   "v": "1.17.4",
+   "date": "2026-12-02",
+   "fr": [
+    "Meilleur équipement : une seule relique par héros, comme dans le jeu. Avant, l'outil pouvait proposer deux reliques (ex. Loup solitaire et Anneau de Midas). Les builds pré-calculés et stockés sont recalculés.",
+    "Mode manuel : un avertissement s'affiche si le héros porte plus d'une relique."
+   ],
+   "en": [
+    "Best gear: only one relic per hero, like in the game. Before, the tool could suggest two relics (e.g. Lone Wolf and Ring of Midas). Precomputed and stored builds are computed again.",
+    "Manual mode: a warning shows if the hero wears more than one relic."
+   ]
+  },
   {
    "v": "1.17.3",
    "date": "2026-12-02",
