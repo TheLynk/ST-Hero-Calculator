@@ -1,6 +1,36 @@
 {
- "version": "1.22.0",
+ "version": "1.22.3",
  "entries": [
+  {
+   "v": "1.22.3",
+   "date": "2026-12-02",
+   "fr": [
+    "precalcul.bat : correction d'un blocage. Après la ligne « builds 168 », le calcul ne se fermait pas (un cœur de calcul restait ouvert). L'étape 2/2 (construction des pages et de precomp.js) ne démarrait donc jamais. Le calcul se ferme maintenant tout seul."
+   ],
+   "en": [
+    "precalcul.bat: fixed a hang. After the « builds 168 » line, the computation did not close (one computing core stayed open). So step 2/2 (building the pages and precomp.js) never started. The computation now closes by itself."
+   ]
+  },
+  {
+   "v": "1.22.2",
+   "date": "2026-12-02",
+   "fr": [
+    "precalcul.bat : l'affichage des versions est corrigé. Il mélangeait la version du jeu utilisée par le Google Sheet (v26.11.0) avec la version du jeu. Il montre maintenant 3 lignes séparées : la version du pré-calcul, la version du Google Sheet (avec la version du jeu qui a servi à le remplir) et la version des fichiers du jeu (v26.12.0)."
+   ],
+   "en": [
+    "precalcul.bat: the version display is fixed. It mixed the game version used by the Google Sheet (v26.11.0) with the game version. It now shows 3 separate lines: the precompute version, the Google Sheet version (with the game version used to fill it) and the game files version (v26.12.0)."
+   ]
+  },
+  {
+   "v": "1.22.1",
+   "date": "2026-12-02",
+   "fr": [
+    "Recherche du meilleur build environ 2 fois plus rapide, avec les mêmes résultats (vérifié sur 12 classes et réglages) : les règles d'éligibilité des compétences sont gardées en mémoire, et les esprits « dominés » (stats, menace et effets tous plus faibles qu'un autre esprit sur le même objet) ne sont plus essayés. La page et le pré-calcul (precalcul.bat) en profitent. Les builds déjà pré-calculés en v1.22.0 restent valides."
+   ],
+   "en": [
+    "Best build search about 2 times faster, with the same results (checked on 12 classes and settings): the skill eligibility rules are kept in memory, and « dominated » spirits (stats, threat and effects all lower than another spirit on the same item) are no longer tried. The page and the precompute (precalcul.bat) benefit from it. Builds already precomputed in v1.22.0 stay valid."
+   ]
+  },
   {
    "v": "1.22.0",
    "date": "2026-12-02",

@@ -1,5 +1,17 @@
 # Changelog — ST Hero Calculator
 
+## v1.22.3 — 2026-12-02
+
+- precalcul.bat: fixed a hang. After the « builds 168 » line, the computation did not close (one computing core stayed open). So step 2/2 (building the pages and precomp.js) never started. The computation now closes by itself.
+
+## v1.22.2 — 2026-12-02
+
+- precalcul.bat: the version display is fixed. It mixed the game version used by the Google Sheet (v26.11.0) with the game version. It now shows 3 separate lines: the precompute version, the Google Sheet version (with the game version used to fill it) and the game files version (v26.12.0).
+
+## v1.22.1 — 2026-12-02
+
+- Best build search about 2 times faster, with the same results (checked on 12 classes and settings): the skill eligibility rules are kept in memory, and « dominated » spirits (stats, threat and effects all lower than another spirit on the same item) are no longer tried. The page and the precompute (precalcul.bat) benefit from it. Builds already precomputed in v1.22.0 stay valid.
+
 ## v1.22.0 — 2026-12-02
 
 - Parallel computing: the page now spreads the best build search over several processor cores (Web Workers, up to 8, one core stays free). The result is the same as before, in less time on a PC with several cores.

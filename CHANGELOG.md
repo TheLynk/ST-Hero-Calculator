@@ -1,5 +1,17 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.22.3 — 2026-12-02
+
+- precalcul.bat : correction d'un blocage. Après la ligne « builds 168 », le calcul ne se fermait pas (un cœur de calcul restait ouvert). L'étape 2/2 (construction des pages et de precomp.js) ne démarrait donc jamais. Le calcul se ferme maintenant tout seul.
+
+## v1.22.2 — 2026-12-02
+
+- precalcul.bat : l'affichage des versions est corrigé. Il mélangeait la version du jeu utilisée par le Google Sheet (v26.11.0) avec la version du jeu. Il montre maintenant 3 lignes séparées : la version du pré-calcul, la version du Google Sheet (avec la version du jeu qui a servi à le remplir) et la version des fichiers du jeu (v26.12.0).
+
+## v1.22.1 — 2026-12-02
+
+- Recherche du meilleur build environ 2 fois plus rapide, avec les mêmes résultats (vérifié sur 12 classes et réglages) : les règles d'éligibilité des compétences sont gardées en mémoire, et les esprits « dominés » (stats, menace et effets tous plus faibles qu'un autre esprit sur le même objet) ne sont plus essayés. La page et le pré-calcul (precalcul.bat) en profitent. Les builds déjà pré-calculés en v1.22.0 restent valides.
+
 ## v1.22.0 — 2026-12-02
 
 - Calcul en parallèle : la page répartit maintenant la recherche du meilleur build sur plusieurs cœurs du processeur (Web Workers, jusqu'à 8, un cœur reste libre). Le résultat est le même qu'avant, en moins de temps sur un PC à plusieurs cœurs.

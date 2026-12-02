@@ -46,7 +46,10 @@ if(!isMainThread){ // ----- travailleur : un cœur -----
     D=cx.enrich(cx.extractSheet(T,GM),GM);
   }
   const DV=cx.dataVersion(D),FORMULA=cx.stcCore(JSON.parse(JSON.stringify(D))).FORMULA,version=DV+'-'+FORMULA;
-  console.log('Version des données :',version,'·',D.sheetVersion||'');
+  const sv=D.sheetVersion||'',vOf=k=>(sv.match(new RegExp(k+': v([\\d.]+)'))||[])[1]||'?';
+  console.log('Version du pré-calcul :',version,'(données + formule de calcul)');
+  console.log('Google Sheet          : v'+vOf('spreadsheet')+' (rempli avec le jeu v'+vOf('client')+')');
+  console.log('Fichiers du jeu       : v'+(GM.ver||'?')+' (icônes et noms lus dans le jeu)');
   const ONLY=(process.env.ONLY||'').split(',').filter(Boolean);
   const tasks=[];
   for(const c of D.classes){if(ONLY.length&&!ONLY.includes(c.name)) continue;for(const obj of ['power','threat']) for(const lvl of (c.promoted?[50,100]:[40,50])) tasks.push({cls:c.name,obj,lvl})}
@@ -57,10 +60,11 @@ if(!isMainThread){ // ----- travailleur : un cœur -----
   const todo=tasks.filter(t=>!doneT.has([t.cls,t.obj,t.lvl].join('|')));
   console.log(`${tasks.length} builds, ${todo.length} à calculer, ${N} cœur(s)`);
   const t0=Date.now();let n=0;const Dj=JSON.stringify(D);
+  let W=[];
   await new Promise((ok,ko)=>{
     if(!todo.length) return ok();
     let left=todo.length,next=0;
-    const W=Array.from({length:Math.min(N,todo.length)},()=>{const w=new Worker(__filename,{workerData:{D:Dj}});
+    W=Array.from({length:Math.min(N,todo.length)},()=>{const w=new Worker(__filename,{workerData:{D:Dj}});
       const feed=()=>{if(next<todo.length) w.postMessage(todo[next++]);else w.terminate()};
       w.on('message',m=>{if(m.build){m.build._t=[m.t.cls,m.t.obj,m.t.lvl];builds[m.key]=m.build}
         n++;const s=(Date.now()-t0)/1000;console.log(`[${n}/${todo.length}] ${m.t.cls} ${m.t.obj} ${m.t.lvl} · ${Math.round(s)} s`);
@@ -72,4 +76,6 @@ if(!isMainThread){ // ----- travailleur : un cœur -----
   fs.writeFileSync(out,JSON.stringify({version,builds:clean}));
   try{fs.unlinkSync(part)}catch(e){}
   console.log('builds',Object.keys(clean).length,'·',Math.round((Date.now()-t0)/1000),'s →',out);
+  await Promise.all(W.map(w=>w.terminate())); // ferme le dernier travailleur, sinon Node ne se termine jamais
+  process.exit(0);
 })().catch(e=>{console.error('ERREUR :',e.message);process.exit(1)});

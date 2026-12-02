@@ -59,7 +59,10 @@ function parseEffect(txt){
   }
   return fx;
 }
-function eligible(s,cls){
+// résultats gardés en mémoire (appelé des millions de fois pendant la recherche)
+const ELIG=new Map();
+function eligible(s,cls){let m=ELIG.get(s);if(!m){m=new Map();ELIG.set(s,m)}let r=m.get(cls);if(r===undefined){r=eligible0(s,cls);m.set(cls,r)}return r}
+function eligible0(s,cls){
   return s.classes.split(',').map(t=>t.trim()).some(t=>{
     if(t==='All Classes') return true;
     if(t==='All Promoted Classes') return cls.promoted;
@@ -70,11 +73,14 @@ function eligible(s,cls){
 }
 D.skills.forEach(s=>s.fx=parseEffect(s.effect));
 const FAMS=[];{let cur=null;for(const s of D.skills){if(s.tier===1||!cur||cur.type!==s.type){cur={type:s.type,tiers:[]};FAMS.push(cur)}cur.tiers.push(s)}}
-function bestTier(fam,cls,el){let r=null;for(const s of fam.tiers) if(eligible(s,cls)&&(s.req||0)<=el) r=s;return r}
+const BT=new Map();
+function bestTier(fam,cls,el){const k=el+'|'+cls.name;let m=BT.get(fam);if(!m){m=new Map();BT.set(fam,m)}let r=m.get(k);if(r===undefined){r=null;for(const s of fam.tiers) if(eligible(s,cls)&&(s.req||0)<=el) r=s;m.set(k,r)}return r}
 
 /* ---------- modèle de stats et puissance ---------- */
 function dblFx(f){const o={...f,cond:f.cond.map(c=>({...c,v:c.v&&c.v*2,itemP:c.itemP&&c.itemP*2}))};for(const k in o) if(typeof o[k]==='number'&&k!=='critSet'&&k!=='evaSet') o[k]*=2;return o}
-function evaluate(ctx,picks,skillFams){
+const TK=['xp','xpToAtk','noWeapon','atkP','defP','hpP','atk','def','hp','crit','critD','eva','itemP','threat','thrToAtk','shark','dino','bossA','bossD','atkPerEl','shieldToAtk','innateElP'];
+// fast : seulement le score (recherche du meilleur build) ; sans fast : tout le détail (affichage)
+function evaluate(ctx,picks,skillFams,fast){
   const {cls}=ctx;
   // carquois : désactivé (aucun bonus) sans arc, arbalète ou fusil ; avec un arc, +30 % de bonus d'objet sur l'arc (q_quiverbowbonus)
   const ranged=picks.some(p=>p.it.type==='Bow'||p.it.type==='Crossbow'||p.it.type==='Gun');
@@ -90,7 +96,7 @@ function evaluate(ctx,picks,skillFams){
   const T={xp:0,xpToAtk:0,noWeapon:0,atkP:0,defP:0,hpP:0,atk:0,def:0,hp:0,crit:0,critD:0,eva:0,itemP:0,threat:0,thrToAtk:0,shark:0,dino:0,bossA:0,bossD:0,atkPerEl:0,shieldToAtk:0,innateElP:0};
   let anyEl=0;for(const p of live) anyEl+=p.anyVal;
   const conds=[];
-  for(const f of fxs){for(const k in T) T[k]+=f[k]; if(f.cond.length) conds.push(...f.cond)}
+  for(const f of fxs){for(let i=0;i<TK.length;i++){const k=TK[i];T[k]+=f[k]} if(f.cond.length) conds.push(...f.cond)}
   const types=new Set(picks.map(p=>p.it.type));
   let ia=0,id=0,ih=0,ie=0,ic=0;const disp=[];
   const chB=[];for(const p of live) if(p.it.chestBon) chB.push(p.it.chestBon); // relique « Tragédie de Midas » : +50 % (anneau) / +25 % (amulette) de bonus aux objets des coffres de la cité d'or, elle-même comprise (code du jeu)
@@ -104,7 +110,7 @@ function evaluate(ctx,picks,skillFams){
     }
     if(CONDMODE==='mult'){ba=(b)*(ba);bd=b*bd;bh=b*bh}
     if(CONDMODE==='global'){ba=0;bd=0;bh=0}
-    disp.push({atk:p.st.atk*(b+ba)*bm,def:p.st.def_*(b+bd)*bm,hp:p.st.hp*(b+bh)*bm});
+    if(!fast) disp.push({atk:p.st.atk*(b+ba)*bm,def:p.st.def_*(b+bd)*bm,hp:p.st.hp*(b+bh)*bm});
     ia+=p.st.atk*(b+ba)*bm+(T.shieldToAtk&&p.it.type==='Shield'?p.st.def_*(b+bd)*bm:0); id+=p.st.def_*(b+bd)*bm; ih+=p.st.hp*(b+bh)*bm; ie+=p.eva; ic+=p.crit;
   }
   if(CONDMODE==='global') for(const c of conds) if(!c.itemP&&c.types.some(x=>types.has(x))) T[STATK[c.stat]]+=c.v;
@@ -122,6 +128,7 @@ function evaluate(ctx,picks,skillFams){
   const {power,ap,dp,nEva}=powerOf(pp);
   const nRel=picks.reduce((a,p)=>a+(p.it.relic?1:0),0); // une seule relique par héros (code du jeu : GetCurrentArtifact)
   const score=(ctx.obj==='threat'? threat*1e9+power : power)-(nRel>1?(nRel-1)*1e15:0);
+  if(fast) return {score};
   return {score,power,pp,critSet,evaSet,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
 }
 
@@ -161,6 +168,21 @@ function powerOf(P,Q){
 }
 
 /* ---------- options par emplacement ---------- */
+// b domine a : même objet et même élément ; stats, menace, valeur d'élément et chaque effet de l'esprit ≥ ; au moins une valeur > (sinon on garde le premier)
+function fxVec(f){if(!f) return null;if(f.cond&&f.cond.length) return null;if((f.critSet??-1)>=0||(f.evaSet??-1)>=0) return null;return f}
+function dominates(b,a){
+  if(b.val<a.val||b.anyVal<a.anyVal||(b.s.threat||0)<(a.s.threat||0)||(b.selfP||0)<(a.selfP||0)) return false;
+  for(const k of ['atk','def_','hp']) if(b.st[k]<a.st[k]-1e-9) return false;
+  const fa=a.sfx,fb=b.sfx;
+  if(fa||fb){const va=fa?fxVec(fa):{},vb=fb?fxVec(fb):{};if(!va||!vb) return false; // effets conditionnels : pas de comparaison
+    for(const k in va) if(typeof va[k]==='number'&&k!=='critSet'&&k!=='evaSet'&&(typeof vb[k]!=='number'||vb[k]<va[k]-1e-9)) return false;
+    for(const k in vb) if(typeof vb[k]==='number'&&k!=='critSet'&&k!=='evaSet'&&vb[k]<0) return false}
+  // strictement meilleur sur au moins un point, ou identique (le premier de la liste reste)
+  let strict=b.val>a.val||b.anyVal>a.anyVal||(b.s.threat||0)>(a.s.threat||0)||(b.selfP||0)>(a.selfP||0)||['atk','def_','hp'].some(k=>b.st[k]>a.st[k]+1e-9);
+  if(!strict&&fb){const va=fa||{};for(const k in fb) if(typeof fb[k]==='number'&&k!=='critSet'&&k!=='evaSet'&&fb[k]>(typeof va[k]==='number'?va[k]:0)+1e-9){strict=true;break}}
+  if(!strict) return a.s.name>b.s.name; // égalité parfaite : on garde un seul des deux (ordre des noms)
+  return true;
+}
 function buildOptions(ctx){
   const {cls,q,maxT,eT}=ctx;
   const counts=el=>cls.element==='Any'||el===cls.element||(el==='Gold'&&ctx.goldWild);
@@ -195,9 +217,11 @@ function buildOptions(ctx){
       else for(const s of spirits){const plus=it.spiritAff===s.skill;sch.push({name:s.name,plus,threat:plus?s.threatPlus:s.threat,sfx:plus?s.fxP:s.fxB,st:add(it,s,plus?2:1)})}
       if(!sch.length) sch.push({name:null,threat:0,sfx:null,st:{atk:0,def_:0,hp:0}});
       const base=itemBase(it,ctx);
-      for(const e of ech) for(const s of sch){
+      for(const e of ech){
         // mêmes règles que le mode manuel (affinité ×2/×1,5, limite élément + esprit, esprit intégré)
-        opts.push(makePick(ctx,it.name,it.builtElem?null:e.name,it.builtSpirit?null:s.name));
+        const L=sch.map(sp=>makePick(ctx,it.name,it.builtElem?null:e.name,it.builtSpirit?null:sp.name));
+        // un esprit « dominé » (stats, menace et effets tous ≤ à ceux d'un autre esprit sur le même objet et le même élément) ne peut pas donner un meilleur build : il est retiré
+        for(const a of L) if(!L.some(b=>b!==a&&dominates(b,a))) opts.push(a);
       }
     }
     return opts;
@@ -210,7 +234,7 @@ function chooseSkills(ctx,picks,greedy){
   for(let k=0;k<ctx.nSlots;k++){
     let best=null;
     for(const f of ctx.fams){ if(chosen.includes(f)) continue;
-      const r=evaluate(ctx,picks,[...chosen,f]);
+      const r=evaluate(ctx,picks,[...chosen,f],true);
       if(!best||r.score>best.r.score) best={f,r};
     }
     if(best) chosen.push(best.f);
@@ -218,15 +242,15 @@ function chooseSkills(ctx,picks,greedy){
   if(greedy) return chosen;
   // échanges 1 contre 1 : le choix glouton peut rater une meilleure combinaison
   // (ex. Daimyo niv. 39 : Attaque puissante au lieu de Forme parfaite, +4,4 %)
-  let cur=evaluate(ctx,picks,chosen).score;
+  let cur=evaluate(ctx,picks,chosen,true).score;
   for(let pass=0;pass<4;pass++){let imp=false;
     for(let i=0;i<chosen.length;i++) for(const f of ctx.fams){ if(chosen.includes(f)) continue;
-      const t=chosen.slice();t[i]=f;const sc=evaluate(ctx,picks,t).score;if(sc>cur+1e-9){cur=sc;chosen[i]=f;imp=true} }
+      const t=chosen.slice();t[i]=f;const sc=evaluate(ctx,picks,t,true).score;if(sc>cur+1e-9){cur=sc;chosen[i]=f;imp=true} }
     if(!imp) break}
   return chosen;
 }
 function optimise(ctx,opts,start,pairs,maxR=8,greedy=false){
-  let picks=start.slice(), skills=chooseSkills(ctx,picks,greedy), cur=evaluate(ctx,picks,skills).score;
+  let picks=start.slice(), skills=chooseSkills(ctx,picks,greedy), cur=evaluate(ctx,picks,skills,true).score;
   const K=12;
   for(let round=0;round<maxR;round++){
     let improved=false;
@@ -234,7 +258,7 @@ function optimise(ctx,opts,start,pairs,maxR=8,greedy=false){
     const tops=[];
     for(let i=0;i<opts.length;i++){
       let bi=picks[i]; const sc=[];
-      for(const o of opts[i]){ picks[i]=o; const s=evaluate(ctx,picks,skills).score; sc.push([s,o]); if(s>cur+1e-9){cur=s;bi=o;improved=true} }
+      for(const o of opts[i]){ picks[i]=o; const s=evaluate(ctx,picks,skills,true).score; sc.push([s,o]); if(s>cur+1e-9){cur=s;bi=o;improved=true} }
       picks[i]=bi;
       sc.sort((a,b)=>b[0]-a[0]); tops.push([...new Set(sc.slice(0,K).map(x=>x[1]))]);
     }
@@ -242,15 +266,15 @@ function optimise(ctx,opts,start,pairs,maxR=8,greedy=false){
     if(!improved&&pairs){
       for(let i=0;i<opts.length;i++) for(let j=i+1;j<opts.length;j++){
         const pi=picks[i],pj=picks[j]; let bi=pi,bj=pj;
-        for(const a of tops[i]) for(const b of tops[j]){ picks[i]=a;picks[j]=b; const s=evaluate(ctx,picks,skills).score; if(s>cur+1e-9){cur=s;bi=a;bj=b;improved=true} }
+        for(const a of tops[i]) for(const b of tops[j]){ picks[i]=a;picks[j]=b; const s=evaluate(ctx,picks,skills,true).score; if(s>cur+1e-9){cur=s;bi=a;bj=b;improved=true} }
         picks[i]=bi;picks[j]=bj;
       }
     }
-    const ns=chooseSkills(ctx,picks,greedy), sc=evaluate(ctx,picks,ns).score;
+    const ns=chooseSkills(ctx,picks,greedy), sc=evaluate(ctx,picks,ns,true).score;
     if(sc>cur+1e-9){skills=ns;cur=sc;improved=true}
     if(!improved) break;
   }
-  if(greedy){const ns=chooseSkills(ctx,picks),sc=evaluate(ctx,picks,ns).score;if(sc>cur){skills=ns;cur=sc}}
+  if(greedy){const ns=chooseSkills(ctx,picks),sc=evaluate(ctx,picks,ns,true).score;if(sc>cur){skills=ns;cur=sc}}
   return {picks,skills,score:cur};
 }
 
