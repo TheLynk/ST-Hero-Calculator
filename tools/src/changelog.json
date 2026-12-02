@@ -1,6 +1,16 @@
 {
- "version": "1.20.0",
+ "version": "1.21.0",
  "entries": [
+  {
+   "v": "1.21.0",
+   "date": "2026-12-02",
+   "fr": [
+    "Onglet Héros : nouveaux boutons « Copier les réglages » et « Coller les réglages », en bas de la colonne de gauche. Ils copient dans le presse-papiers, puis recollent, les réglages de la page : classe, objectif, niveau, qualité, transcendance, starforge, tier des enchantements, graines, carte, bonus et sources. Si le navigateur refuse l'accès au presse-papiers, une case de texte s'ouvre pour copier ou coller à la main."
+   ],
+   "en": [
+    "Hero tab: new « Copy settings » and « Paste settings » buttons, at the bottom of the left column. They copy to the clipboard, then paste back, the page settings: class, goal, level, quality, transcendence, starforge, enchantment tier, seeds, card, bonuses and sources. If the browser refuses clipboard access, a text box opens to copy or paste by hand."
+   ]
+  },
   {
    "v": "1.20.0",
    "date": "2026-12-02",

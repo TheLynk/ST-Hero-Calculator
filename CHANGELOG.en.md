@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.21.0 — 2026-12-02
+
+- Hero tab: new « Copy settings » and « Paste settings » buttons, at the bottom of the left column. They copy to the clipboard, then paste back, the page settings: class, goal, level, quality, transcendence, starforge, enchantment tier, seeds, card, bonuses and sources. If the browser refuses clipboard access, a text box opens to copy or paste by hand.
+
 ## v1.20.0 — 2026-12-02
 
 - The precomputed best builds are now in a separate file, precomp.js, to keep next to index.html. If it is missing, the tool computes the builds on the device. The pages are lighter (about 90 KB less each).

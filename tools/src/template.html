@@ -194,6 +194,10 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
   <p class="note lab" style="margin:8px 0 0">%%paragon%% 5e emplacement de compétence : automatique pour une classe évoluée au niveau 100 (Paragon 50).</p>
   <div id="busy"></div>
   <div id="src" class="note"></div>
+  <h2 style="margin-top:18px">Réglages de la page</h2>
+  <div class="mtools"><button type="button" id="cfgCopy">Copier les réglages</button><button type="button" id="cfgPaste">Coller les réglages</button></div>
+  <textarea id="cfgTxt" rows="3" hidden aria-label="Réglages à coller" placeholder="Collez ici les réglages (Ctrl+V), puis cliquez de nouveau sur « Coller les réglages »."></textarea>
+  <p class="note" id="cfgMsg" role="status" aria-live="polite"></p>
 </aside>
 
 <section class="right">
@@ -846,6 +850,22 @@ $('pLoad').addEventListener('click',()=>{
   curBase=c.promoted?D.classes.find(x=>x.evo===c):c; evolved=!!c.promoted; setClass();
   pmsg(`Preset ${i+1} chargé : ${p.name}.`);
 });
+// ===== Réglages de la page : copie / collage par le presse-papiers (classe, objectif, niveau, qualité, transcendance, enchantements, graines, carte, bonus, sources) =====
+const cfgMsg=t=>{$('cfgMsg').textContent=t};
+function cfgGet(){const ctx=makeCtx(),o={tool:'ST Hero Calculator',kind:'settings',version:'/*VERSTR*/',cls:ctx.cls.name,set:{},chk:{}};SET_IDS.forEach(k=>o.set[k]=$(k).value);SET_CHK.forEach(k=>o.chk[k]=$(k).checked);return JSON.stringify(o)}
+function cfgApply(txt){let o;try{o=JSON.parse(String(txt).trim())}catch(e){cfgMsg('Texte invalide : ce ne sont pas des réglages de l’outil.');return false}
+  if(!o||o.kind!=='settings'||!o.set){cfgMsg('Texte invalide : ce ne sont pas des réglages de l’outil.');return false}
+  const c=D.classes.find(x=>x.name===o.cls);if(!c){cfgMsg('Classe inconnue dans ces données : '+o.cls);return false}
+  SET_IDS.forEach(k=>{if(o.set[k]!=null) $(k).value=o.set[k]});SET_CHK.forEach(k=>{if(o.chk&&o.chk[k]!=null) $(k).checked=o.chk[k]});
+  ['obj','qual'].forEach(k=>$(k).dispatchEvent(new Event('input')));
+  curBase=c.promoted?D.classes.find(x=>x.evo===c):c;evolved=!!c.promoted;setClass();cfgMsg('Réglages collés : '+nm(c)+'.');return true}
+$('cfgCopy').addEventListener('click',async()=>{const t=cfgGet();
+  try{await navigator.clipboard.writeText(t);cfgMsg('Réglages copiés dans le presse-papiers.')}
+  catch(e){const a=$('cfgTxt');a.hidden=false;a.value=t;a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}cfgMsg(ok?'Réglages copiés dans le presse-papiers.':'Copie automatique refusée : copiez le texte ci-dessus (Ctrl+C).')}});
+$('cfgPaste').addEventListener('click',async()=>{const a=$('cfgTxt');
+  if(!a.hidden&&a.value.trim()){if(cfgApply(a.value)){a.value='';a.hidden=true}return}
+  try{const t=await navigator.clipboard.readText();if(cfgApply(t)){a.value='';a.hidden=true}}
+  catch(e){a.hidden=false;a.value='';a.focus();cfgMsg('Lecture du presse-papiers refusée : collez les réglages dans la case (Ctrl+V), puis cliquez de nouveau sur « Coller les réglages ».')}});
 $('pDel').addEventListener('click',()=>{const i=+$('pSlot').value,a=plist();if(!a[i]){pmsg('Cet emplacement est déjà vide.');return}
   const n=a[i].name;a[i]=null;psave(a);pfill(i);pmsg(`Preset ${i+1} supprimé : ${n}.`)});
 $('pExp').addEventListener('click',()=>{const a=plist();const blob=new Blob([JSON.stringify({tool:'ST Hero Calculator',version:'/*VERSTR*/',presets:a,champions:sget0('sthc:champstats')||{}},null,1)],{type:'application/json'});

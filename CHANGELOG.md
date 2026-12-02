@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.21.0 — 2026-12-02
+
+- Onglet Héros : nouveaux boutons « Copier les réglages » et « Coller les réglages », en bas de la colonne de gauche. Ils copient dans le presse-papiers, puis recollent, les réglages de la page : classe, objectif, niveau, qualité, transcendance, starforge, tier des enchantements, graines, carte, bonus et sources. Si le navigateur refuse l'accès au presse-papiers, une case de texte s'ouvre pour copier ou coller à la main.
+
 ## v1.20.0 — 2026-12-02
 
 - Les meilleurs builds pré-calculés sont maintenant dans un fichier à part, precomp.js, à garder à côté de index.html. S'il manque, l'outil calcule les builds sur l'appareil. Les pages sont plus légères (environ 90 Ko de moins chacune).
