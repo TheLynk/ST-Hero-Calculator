@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.15.2 — 2026-12-02
+
+- Puissance des champions : les bonus de la compétence de chef ne comptent que pour les classes visées, comme le jeu. Donovan (« Pierre philosophale ») : l'ATQ compte (lanceur de sorts), mais pas les PV (combattants), l'esquive ni le crit (voleurs). Donovan : 42 479 (jeu 42 478 ; avant : 45 931). Seul Donovan a ces restrictions.
+
 ## v1.15.1 — 2026-12-02
 
 - Onglet Champions : l'écart avec le jeu montre maintenant la différence en valeur et 2 décimales sous 1 %. Exemple : « +11 (+0,02 %) » au lieu de « +0,0 % ».

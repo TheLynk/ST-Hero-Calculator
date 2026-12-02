@@ -1,6 +1,16 @@
 {
- "version": "1.15.1",
+ "version": "1.15.2",
  "entries": [
+  {
+   "v": "1.15.2",
+   "date": "2026-12-02",
+   "fr": [
+    "Puissance des champions : les bonus de la compétence de chef ne comptent que pour les classes visées, comme le jeu. Donovan (« Pierre philosophale ») : l'ATQ compte (lanceur de sorts), mais pas les PV (combattants), l'esquive ni le crit (voleurs). Donovan : 42 479 (jeu 42 478 ; avant : 45 931). Seul Donovan a ces restrictions."
+   ],
+   "en": [
+    "Champion power: leader skill bonuses only count for the target classes, like the game. Donovan (“Philosopher's Stone”): ATK counts (spellcaster), but not HP (fighters), evasion or crit (rogues). Donovan: 42,479 (game 42,478; before: 45,931). Only Donovan has these restrictions."
+   ]
+  },
   {
    "v": "1.15.1",
    "date": "2026-12-02",

@@ -164,6 +164,6 @@ function run(q,mods,party,opts={}){
 }
 // note d'un héros (QuestUtils.GetQuestRating) : selon son risque de mort
 function grade(d){if(d<=0)return 5;if(d<cn('quest_rating_A_death_chance_threshold',0.15))return 4;if(d<cn('quest_rating_B_death_chance_threshold',0.4))return 3;if(d<cn('quest_rating_C_death_chance_threshold',0.6))return 2;if(d<1)return 1;return 0}
-return {SD,run,defMult,buildMods,fight,rng};
+return {SD,run,defMult,buildMods,fight,rng,inCls};
 })();
 window.STSIM=SIM;

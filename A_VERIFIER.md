@@ -401,6 +401,8 @@ La puissance d'un champion suit la formule des héros, avec sa compétence de ch
    - ✅ PassePartout 329 663 / 329 661 ; B1 241 845 / 241 845 ; Aaron 83 320 / 83 192 ; Ashley 71 240 / 71 232 (outil / jeu).
    - Notes : jeu Ashley S, les 3 héros A ; outil Ashley A (21 %), les 3 héros A. Écart de note faible (le jeu fait 50 combats).
    - ✅ Puissance d'Ashley hors quête (fiche du champion) : 63 140 dans l'outil, 63 132 dans le jeu (02/12/2026).
+   - ✅ Puissance de Donovan (fiche du champion, v1.15.2) : 42 479 dans l'outil, 42 478 dans le jeu (02/12/2026). Bonus du chef limités aux classes visées.
+   - ✅ Puissance d'Argon (fiche du champion) : 66 980 dans l'outil, 66 969 dans le jeu (02/12/2026).
 
 ## Lecture des captures (import)
 

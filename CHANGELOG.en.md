@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.15.2 — 2026-12-02
+
+- Champion power: leader skill bonuses only count for the target classes, like the game. Donovan (“Philosopher's Stone”): ATK counts (spellcaster), but not HP (fighters), evasion or crit (rogues). Donovan: 42,479 (game 42,478; before: 45,931). Only Donovan has these restrictions.
+
 ## v1.15.1 — 2026-12-02
 
 - Champions tab: the gap with the game now shows the difference in value and 2 decimals below 1%. Example: “+11 (+0.02%)” instead of “+0.0%”.

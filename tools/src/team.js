@@ -241,7 +241,11 @@ function seedFit(u){const v=cfg(u),g={atk:+v.tCAtk||0,def:+v.tCDef||0,hp:+v.tCHp
 // Ashley : critique garanti au 1er tour (Quest.IsNextAttackCritical) → crit +15 % dans la puissance, comme Samouraï / Daimyo ; vérifié : 71 240 dans la quête, jeu 71 232
 // puissance du champion (Hero.get_Power) : sa compétence de chef et son chant d'aura comptés comme modificateurs de quête ;
 // effet à durée (chef de Rudo) compté × durée / (durée + 5) (Quest.GetModifiersForPowerCalculation) ; vérifié sur Rudo : 40 028 contre 40 022
-function champPower(u,s,aMod,threatAdd){const c=SD.champs[u],m=SD.mods[c.sk[s.sk-1]]||{},a=aMod||{},du=+m.duration||0,f=du?du/(du+5):1,g=k=>(+m[k]||0)*f+(+a[k]||0);
+// restrictions de classe des modificateurs (atkClass, hpClass, evasionClass, criticalClass) : comme pour les héros (Quest.ApplyModifier) ;
+// vérifié sur Donovan (ATQ pour les lanceurs de sorts seulement ; PV, esquive et crit pas pour lui) : 42 479, jeu 42 478
+function champPower(u,s,aMod,threatAdd){const c=SD.champs[u],m=SD.mods[c.sk[s.sk-1]]||{},a=aMod||{},du=+m.duration||0,f=du?du/(du+5):1,me={family:famOf(c.cls),gcls:c.cls},
+  ok=(x,k)=>{const l=x[{atk:'atkClass',hp:'hpClass',evasion:'evasionClass',critical:'criticalClass'}[k]];return !l||S.inCls(l,me)},
+  g=k=>(ok(m,k)?(+m[k]||0)*f:0)+(ok(a,k)?(+a[k]||0):0);
   const atk=s.atk*(1+g('atk')),def=s.def*(1+g('def')),hp=s.hp*(1+g('hp')),e=Math.min(0.75,s.eva+g('evasion')),cr=s.crit+g('critical')+(u==='ashley'?0.15:0),cm=s.cm+g('critMult'),th=(c.aggro||0)+(threatAdd||0);
   const ap=atk*(1+cr*(cm-1))*0.8,dp=th*hp/(1-e)*0.025+th*def*0.008+hp/(1-e)*5+def*1.2;return Math.round(ap+dp)}
 const auraModI=n=>{const g=n&&GM&&GM.items&&GM.items[n];const id=g&&g.uid;return id&&SD.mods[id]&&SD.mods[id].isAurastone?SD.mods[id]:null};
