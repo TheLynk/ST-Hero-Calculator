@@ -18,7 +18,7 @@ if %errorlevel%==0 (
 )
 
 rem 2) Verifie les fichiers de la release
-for %%F in (index.html en.html ocr.js LISEZMOI.txt README.txt CHANGELOG.md CHANGELOG.en.md) do (
+for %%F in (index.html en.html ocr.js precomp.js LISEZMOI.txt README.txt CHANGELOG.md CHANGELOG.en.md) do (
   if not exist "%%F" ( echo ERREUR : fichier manquant : %%F & pause & exit /b 1 )
 )
 
@@ -33,6 +33,7 @@ mkdir "%TMP_DIR%"
 copy /y index.html "%TMP_DIR%" >nul
 copy /y en.html "%TMP_DIR%" >nul
 copy /y ocr.js "%TMP_DIR%" >nul
+copy /y precomp.js "%TMP_DIR%" >nul
 copy /y LISEZMOI.txt "%TMP_DIR%" >nul
 copy /y README.txt "%TMP_DIR%" >nul
 copy /y CHANGELOG.md "%TMP_DIR%" >nul

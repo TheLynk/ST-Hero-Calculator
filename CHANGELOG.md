@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.20.0 — 2026-12-02
+
+- Les meilleurs builds pré-calculés sont maintenant dans un fichier à part, precomp.js, à garder à côté de index.html. S'il manque, l'outil calcule les builds sur l'appareil. Les pages sont plus légères (environ 90 Ko de moins chacune).
+- Nouveau script Windows precalcul.bat (non publié sur GitHub) : il recalcule tous les builds avec plusieurs navigateurs en parallèle (par défaut : nombre de cœurs − 1), puis crée precomp.js. Il installe Playwright si besoin et reprend où il s'est arrêté.
+
 ## v1.19.2 — 2026-12-02
 
 - Meilleur équipement : la recherche part aussi d'un build « tout attaque » (ATQ et critique) et d'un build « tout défense ». Avant, elle restait parfois bloquée sur un build défense. Exemple, Daimyo niveau 100 : 1 712 185 (attaque, critique, Tireur d'élite) au lieu de 1 068 647 (défense). Les builds pré-calculés et stockés sont recalculés.

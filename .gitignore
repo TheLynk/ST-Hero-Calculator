@@ -11,3 +11,8 @@ release/
 *.xlsx
 __pycache__/
 *.pyc
+
+# Pre-calcul local (Windows) : script et fichiers temporaires
+precalcul.bat
+tools/src/precomp.json.part*
+tools/src/precomp.old.json

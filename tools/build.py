@@ -1,6 +1,6 @@
 # construit index.html (français) et en.html (anglais) à partir du modèle
 # usage : build.py <src_dir> <out_dir> <data.json|none>
-#   src_dir : template.html, sheet.js, game.json, atlas.json, uiatlas.json, precomp.json (facultatif)
+#   src_dir : template.html, sheet.js, game.json, atlas.json, uiatlas.json, precomp.json (facultatif → precomp.js à côté des pages)
 #   data    : données intégrées (page publiée) ou « none » (version téléchargeable : données lues depuis le Google Sheet)
 import sys,json,os,re
 src,outdir,data=sys.argv[1:4]
@@ -174,7 +174,7 @@ a=rd('atlas.json'); ua=rd('uiatlas.json'); gm=rd('game.json'); sj=rd('sheet.js')
 print('version de l\'outil',VER)
 sa=rd('scanatlas.json')
 tj=rd('sim.js').replace('/*SIMDATA*/null',rd('sim.json'))+'\n'+rd('team.js').replace('/*FACES*/null',rd('faces.json')).replace('/*TEAMATLAS*/null',rd('teamatlas.json'))
-fill=lambda s:s.replace('/*TEAMJS*/',tj).replace('/*SCANATLAS*/null',sa).replace('/*DATA*/null',d).replace('/*ATLAS*/null',a).replace('/*UIATLAS*/null',ua).replace('/*GAME*/null',gm).replace('/*VERSTR*/',VER).replace('/*CHANGELOG*/null',json.dumps(CL,ensure_ascii=False)).replace('/*SHEETJS*/',sj).replace("/*PRECOMP*/{version:'',builds:{}}",json.dumps(P,separators=(',',':')))
+fill=lambda s:s.replace('/*TEAMJS*/',tj).replace('/*SCANATLAS*/null',sa).replace('/*DATA*/null',d).replace('/*ATLAS*/null',a).replace('/*UIATLAS*/null',ua).replace('/*GAME*/null',gm).replace('/*VERSTR*/',VER).replace('/*CHANGELOG*/null',json.dumps(CL,ensure_ascii=False)).replace('/*SHEETJS*/',sj)
 open(os.path.join(outdir,'index.html'),'w',encoding='utf-8').write(fill(t))
 e=t
 for fr_,en in EN:
@@ -186,6 +186,8 @@ import re
 for i,l in enumerate(e.split('\n')):
     s=re.sub(r'//.*|/\*.*?\*/','',l)
     pass
+# builds pré-calculés : fichier à part (precomp.js), chargé par la page ; absent = calcul sur l'appareil
+open(os.path.join(outdir,'precomp.js'),'w',encoding='utf-8').write('/* ST Hero Calculator - meilleurs builds pré-calculés (tools/precompute.py) */\nwindow.STHC_PRE='+json.dumps(P,separators=(',',':'))+';\n')
 # journaux des modifications (Markdown)
 for lang,fn,title in (('fr','CHANGELOG.md','Journal des modifications'),('en','CHANGELOG.en.md','Changelog')):
     md=f'# {title} — ST Hero Calculator\n'

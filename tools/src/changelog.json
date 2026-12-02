@@ -1,6 +1,18 @@
 {
- "version": "1.19.2",
+ "version": "1.20.0",
  "entries": [
+  {
+   "v": "1.20.0",
+   "date": "2026-12-02",
+   "fr": [
+    "Les meilleurs builds pré-calculés sont maintenant dans un fichier à part, precomp.js, à garder à côté de index.html. S'il manque, l'outil calcule les builds sur l'appareil. Les pages sont plus légères (environ 90 Ko de moins chacune).",
+    "Nouveau script Windows precalcul.bat (non publié sur GitHub) : il recalcule tous les builds avec plusieurs navigateurs en parallèle (par défaut : nombre de cœurs − 1), puis crée precomp.js. Il installe Playwright si besoin et reprend où il s'est arrêté."
+   ],
+   "en": [
+    "The precomputed best builds are now in a separate file, precomp.js, to keep next to index.html. If it is missing, the tool computes the builds on the device. The pages are lighter (about 90 KB less each).",
+    "New Windows script precalcul.bat (not published on GitHub): it computes all builds again with several browsers in parallel (default: number of cores − 1), then creates precomp.js. It installs Playwright if needed and resumes where it stopped."
+   ]
+  },
   {
    "v": "1.19.2",
    "date": "2026-12-02",

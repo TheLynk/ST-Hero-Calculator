@@ -51,6 +51,7 @@ Pour que les utilisateurs reçoivent la mise à jour : poussez sur `main`, puis 
 | `index.html`, `en.html` | Pages prêtes à l'emploi |
 | `A_VERIFIER.md` | Règles de calcul à tester et à vérifier dans le jeu |
 | `ocr.js` | Lecteur de texte (Tesseract.js + modèle anglais), chargé à la demande |
+| `precomp.js` | Meilleurs builds pré-calculés (réglages par défaut, toutes les classes). Absent : l'outil calcule sur l'appareil |
 | `tools/src/template.html` | Modèle de la page (version française) |
 | `tools/src/sheet.js` | Téléchargement et lecture du Google Sheet |
 | `tools/src/shot.js` | Lecture des captures (icônes et texte) |
@@ -58,6 +59,7 @@ Pour que les utilisateurs reçoivent la mise à jour : poussez sur `main`, puis 
 | `tools/src/ocr.js`, `tools/mkocr.py` | Lecteur de texte et son script de création |
 | `tools/src/game.json`, `atlas.json`, `uiatlas.json` | Données et images extraites du jeu |
 | `tools/src/sim.js`, `tools/src/team.js` | Moteur de combat de quête et onglet « Équipe et quêtes » |
+| `tools/src/precomp.json`, `tools/precompute.py` | Builds pré-calculés et leur script. Sous Windows : `precalcul.bat [N]` (non publié sur GitHub) recalcule tout avec N navigateurs en parallèle (par défaut : cœurs − 1), puis crée `precomp.js` |
 | `tools/src/teamatlas.json`, `tools/teamatlas.py` | Icônes des champions, compétences de chef et zones de quête, et leur script |
 | `tools/src/faces.json`, `tools/faces.py` | Visages de note de quête du jeu et leur script |
 | `tools/src/sim.json`, `tools/simdata.py` | Données de combat extraites du jeu (quêtes, modificateurs, champions) et leur script |

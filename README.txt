@@ -13,5 +13,6 @@ Preset from screenshots: in "Manual mode", click "Create from screenshots"
 (or drop / paste images). Use the hero Info tab; optionally the Abilities tab
 and the collection card. Keep ocr.js next to the pages: it is the text reader
 (Tesseract.js, Apache-2.0). Nothing is sent online. Check the orange fields.
+Also keep precomp.js next to the pages: it holds the precomputed best builds.
 
 Unofficial tool, not affiliated with Kabam.

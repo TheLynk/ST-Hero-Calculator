@@ -270,6 +270,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
   </div>
 </section>
 </main>
+<script src="precomp.js"></script>
 <script>
 const GM=/*GAME*/null;
 const LANG_UI='fr';
@@ -677,7 +678,7 @@ function evalBuild(gear,skillNames){
 }
 // ---------- résultats stockés ----------
 // PRE : meilleurs builds pré-calculés pour les réglages courants (recalculés quand les données changent)
-const PRE=/*PRECOMP*/{version:'',builds:{}};
+const PRE=window.STHC_PRE||{version:'',builds:{}}; // precomp.js (fichier à part) ; absent → calcul sur l'appareil
 const FORMULA='f18'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const DATA_VERSION=DV+'-'+FORMULA;
 function settingsKey(ctx){
