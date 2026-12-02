@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.15.1 — 2026-12-02
+
+- Champions tab: the gap with the game now shows the difference in value and 2 decimals below 1%. Example: “+11 (+0.02%)” instead of “+0.0%”.
+
 ## v1.15.0 — 2026-12-02
 
 - Champions tab: new “Power” box in “Stats shown in the game”. The tool shows the gap between its computed power and the game power, in the table and in the champion list.

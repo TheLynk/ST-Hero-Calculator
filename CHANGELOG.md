@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.15.1 — 2026-12-02
+
+- Onglet Champions : l'écart avec le jeu montre maintenant la différence en valeur et 2 décimales sous 1 %. Exemple : « +11 (+0,02 %) » au lieu de « +0,0 % ».
+
 ## v1.15.0 — 2026-12-02
 
 - Onglet Champions : nouvelle case « Puissance » dans « Stats affichées dans le jeu ». L'outil montre l'écart entre sa puissance calculée et celle du jeu, dans le tableau et dans la liste des champions.

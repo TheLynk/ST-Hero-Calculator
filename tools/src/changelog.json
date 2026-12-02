@@ -1,6 +1,16 @@
 {
- "version": "1.15.0",
+ "version": "1.15.1",
  "entries": [
+  {
+   "v": "1.15.1",
+   "date": "2026-12-02",
+   "fr": [
+    "Onglet Champions : l'écart avec le jeu montre maintenant la différence en valeur et 2 décimales sous 1 %. Exemple : « +11 (+0,02 %) » au lieu de « +0,0 % »."
+   ],
+   "en": [
+    "Champions tab: the gap with the game now shows the difference in value and 2 decimals below 1%. Example: “+11 (+0.02%)” instead of “+0.0%”."
+   ]
+  },
   {
    "v": "1.15.0",
    "date": "2026-12-02",
