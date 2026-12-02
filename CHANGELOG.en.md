@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.17.5 — 2026-12-02
+
+- Manual mode: only one relic per hero. When a slot already has a relic, the other relics are greyed out in the lists of the other slots. Relics show « relic » in the lists.
+
 ## v1.17.4 — 2026-12-02
 
 - Best gear: only one relic per hero, like in the game. Before, the tool could suggest two relics (e.g. Lone Wolf and Ring of Midas). Precomputed and stored builds are computed again.

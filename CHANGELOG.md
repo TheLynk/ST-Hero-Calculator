@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.17.5 — 2026-12-02
+
+- Mode manuel : une seule relique par héros. Quand un emplacement a déjà une relique, les autres reliques sont grisées dans les listes des autres emplacements. Les reliques ont la mention « relique » dans les listes.
+
 ## v1.17.4 — 2026-12-02
 
 - Meilleur équipement : une seule relique par héros, comme dans le jeu. Avant, l'outil pouvait proposer deux reliques (ex. Loup solitaire et Anneau de Midas). Les builds pré-calculés et stockés sont recalculés.

@@ -763,6 +763,7 @@ function renderManual(){
   const opt=(v,label,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(label)}</option>`;
   $('mGear').innerHTML=cls.slots.map((types,i)=>{
     const [iN,eN,sN,qN,tN,fN]=man.g[i], it=ITEM[iN];
+    const othRel=man.g.some((g,j)=>j!==i&&ITEM[g[0]]&&ITEM[g[0]].relic); // une seule relique par héros : les autres reliques sont grisées
     const QL=[['1','q_common','Normale'],['1.25','q_uncommon','Supérieure'],['1.5','q_flawless','Impeccable'],['2','q_epic','Épique'],['3','q_legendary','Légendaire']];
     const qa=QL.find(x=>+x[0]===+qN)||QL[4];
     const qSel=`<span class="mq">${ui(qa[1],26)}<select data-k="q" data-i="${i}" aria-label="Qualité">${QL.map(([v,,l])=>opt(v,l,+v===+qN)).join('')}</select></span>`;
@@ -774,7 +775,7 @@ function renderManual(){
     const tv=tN==null?'':String(tN),fv=fN==null?'':String(fN);
     const tSel=`<select data-k="tr" data-i="${i}" aria-label="Transcendance de l'objet ${i+1}" title="Transcendance de cet objet">${opt('',`Transc. : réglage (${ctx.trans})`,tv==='')}${['0','1','2','3'].map(v=>opt(v,v==='0'?'Transc. : aucune':'Transc. : palier '+v,tv===v)).join('')}</select>`;
     const fSel=`<select data-k="sf" data-i="${i}" aria-label="Starforge de l'objet ${i+1}" title="Starforge de cet objet">${opt('',`Starforge : réglage (${ctx.star?'oui':'non'})`,fv==='')}${opt('1','Starforge : oui',fv==='1')}${opt('0','Starforge : non',fv==='0')}</select>`;
-    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${list.map(x=>opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}`,x.name===iN)).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
+    return `<div class="mrow">${icoItem(it,40)}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
   }).join('');
   const fams=ctx.fams;
   const inn=bestShown.R.inn;
