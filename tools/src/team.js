@@ -167,6 +167,7 @@ function initTeam(){
   <div class="ti"><span id="tChampI"></span><select id="tChamp" aria-label="${TT.champ}">${champOpts}</select></div>
   <div id="tCSum"></div><button type="button" class="fbtn" id="tCEdit" style="margin-top:8px">${TT.editC}</button>
   <label style="margin-top:8px" id="tBoostL">${TT.booster}</label><input type="hidden" id="tBoost" value=""><div class="seg bseg" id="tBoostSeg" role="group" aria-labelledby="tBoostL">${['si_atk1','si_atk2','si_atk3'].filter(u=>SD.mods[u]).map((u,i)=>{const t=esc(L(SD.mods[u].n)||u)+' : '+modTxt(SD.mods[u]).replace(/<[^>]+>/g,'');return `<button type="button" data-v="${u}" title="${t}" aria-label="${t}" aria-pressed="false">${ta('atkbooster'+(i+1),34)}</button>`}).join('')}</div>
+  <div id="tLantW" hidden><label style="margin-top:8px" id="tLantL">${EN?'Lantern (Tomb)':'Lanterne (Tombe)'}</label><input type="hidden" id="tLant" value=""><div class="seg bseg" id="tLantSeg" role="group" aria-labelledby="tLantL">${['si_tombcurse1','si_tombcurse2','si_tombcurse3'].filter(u=>SD.mods[u]).map(u=>{const m=SD.mods[u],t=esc(L(m.n)||u)+' : '+(EN?'Tomb curse ':'malédiction de la Tombe ')+'−'+Math.round(m.tombCurse*100)+' %';return `<button type="button" data-v="${u}" title="${t}" aria-label="${t}" aria-pressed="false">${ta(u.slice(3),34)}</button>`}).join('')}</div></div>
   <h2 style="margin-top:18px">${TT.heroes}</h2><p class="note" id="tParty"></p><div id="tSlots"></div>
   <div class="row2"><div><label for="tN">${TT.sims}</label><select id="tN"><option>200</option><option selected>1000</option><option>5000</option></select></div><div style="display:flex;align-items:flex-end"><button type="button" class="fbtn acc" id="tRun" style="width:100%">${TT.run}</button></div></div>
   <div class="mtools" style="margin-top:8px"><button type="button" id="tBestT">${TT.bestTeam}</button><button type="button" id="tBestC">${TT.bestChamp}</button><button type="button" id="tBestA" class="acc">${TT.bestAll}</button></div>
@@ -193,7 +194,7 @@ function initTeam(){
   sel('tBarV').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;$t('tBar').value=b.dataset.v;upd()});
   sel('tQC').addEventListener('click',e=>{const b=e.target.closest('.qpick button');if(b){$t('tArea').value=b.dataset.f;fillDiff();upd();return}const d=e.target.closest('#tDiffB button');if(d){$t('tDiff').value=d.dataset.v;if($t('tArea').value==='titantower') fillFloors();syncQ();upd()}});
   // bonus de quête : 3 boutons-icônes ; un 2e clic sur le bouton actif retire le bonus
-  sel('tBoostSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;const v=sel('tBoost').value===b.dataset.v?'':b.dataset.v;sel('tBoost').value=v;sel('tBoostSeg').querySelectorAll('button').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});upd()});['tDiff','tMini','tBar','tBoost'].forEach(k=>sel(k).addEventListener('change',upd));
+  sel('tBoostSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;const v=sel('tBoost').value===b.dataset.v?'':b.dataset.v;sel('tBoost').value=v;sel('tBoostSeg').querySelectorAll('button').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});upd()});sel('tLantSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;const v=sel('tLant').value===b.dataset.v?'':b.dataset.v;sel('tLant').value=v;sel('tLantSeg').querySelectorAll('button').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});upd()});['tDiff','tMini','tBar','tBoost'].forEach(k=>sel(k).addEventListener('change',upd));
   sel('tKind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b) return;sel('tKind').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()});
   sel('tChamp').addEventListener('input',()=>{tSum();upd()});sel('tCEdit').addEventListener('click',()=>{edU=sel('tChamp').value||edU;goTab('champs')});
   sel('tRun').addEventListener('click',()=>go());sel('tBestT').addEventListener('click',bestTeam);sel('tBestC').addEventListener('click',bestChamp);sel('tBestA').addEventListener('click',bestAll);
@@ -227,13 +228,16 @@ function fqInit(){const box=$t('tFq');
   box.addEventListener('click',e=>{const b=e.target.closest('.fqgo');if(!b) return;$t('tArea').value=b.dataset.f;fillDiff();upd()});
   draw();clearInterval(window.__fqT);window.__fqT=setInterval(()=>{if(!tm.hidden) draw()},1000);}
 function curQuest(){const f=$t('tArea').value,d=+$t('tDiff').value,b=+$t('tKind').querySelector('.on').dataset.v;const L0=byFam[f]||[];
-  if(f==='titantower'){const lv=+$t('tFloor').value,q=L0.find(q=>q.d===d&&q.lv===lv)||L0.find(q=>q.d===d);return q&&q.tomb?tombQ(q,Math.max(0,+$t('tDepth').value||0)):q}
+  if(f==='titantower'){const lv=+$t('tFloor').value,q=L0.find(q=>q.d===d&&q.lv===lv)||L0.find(q=>q.d===d);return q&&q.tomb?tombQ(q,Math.max(0,+$t('tDepth').value||0),lantRed()):q}
   return L0.find(q=>q.d===d&&q.b===b)||L0.find(q=>q.d===d)||L0[0]}
 // Tombe des Titans (sous-sols) : la malédiction renforce le boss selon la profondeur (courbes du jeu, linéaires par morceaux, prolongées au-delà du dernier point)
 function curveT(raw,x){const P=String(raw||'').split(';').map(t=>t.split(',').map(Number)).filter(p=>p.length===2&&!isNaN(p[0]));if(!P.length) return 0;if(P.length===1) return P[0][1];
   let i=0;while(i<P.length-2&&x>P[i+1][0]) i++;const [x0,y0]=P[i],[x1,y1]=P[i+1];return y0+(y1-y0)*(x-x0)/(x1-x0)}
-function tombCurse(depth){const c=SD.cons;return {hp:curveT(c.tomb_curse_hp_percentage,depth),atk:curveT(c.tomb_curse_atk_percentage,depth),def:curveT(c.tomb_curse_def_percentage,depth)}}
-function tombQ(q,depth){const t=tombCurse(depth),m=(v,p)=>Math.floor(v*(1+p/100));return {...q,u:q.u+'@'+depth,depth,hp:m(q.hp,t.hp),td:m(q.td,t.def),dmg:m(q.dmg,t.atk),aoe:m(q.aoe,t.atk)}}
+// malédiction de la Tombe : % par stat selon la profondeur ; une lanterne (bonus de quête) la réduit :
+// jeu (UserQuestEvent.CalculateTombCursePercentagePerStat) : arrondi(courbe − courbe × réduction, 2 décimales)
+function tombCurse(depth,red=0){const c=SD.cons,f=k=>{const v=curveT(c[k],depth);return Math.round((v-v*red)*100)/100};return {hp:f('tomb_curse_hp_percentage'),atk:f('tomb_curse_atk_percentage'),def:f('tomb_curse_def_percentage')}}
+function lantRed(){const v=$t('tLant')&&$t('tLant').value;return v&&SD.mods[v]?+SD.mods[v].tombCurse||0:0}
+function tombQ(q,depth,red=0){const t=tombCurse(depth,red),m=(v,p)=>Math.floor(v*(1+p/100));return {...q,u:q.u+'@'+depth+(red?'L'+red:''),depth,lant:red,hp:m(q.hp,t.hp),td:m(q.td,t.def),dmg:m(q.dmg,t.atk),aoe:m(q.aoe,t.atk)}}
 const towerTombOK=d=>String(SD.cons.tomb_active_tiers||'epsilon,terror').split(',').includes(['alpha','beta','gamma','delta','epsilon','terror'][d])
 function fillDiff(){const f=$t('tArea').value,L0=byFam[f]||[],ds=[...new Set(L0.map(q=>q.d))].sort((a,b)=>a-b),tw=f==='titantower';
   const dName=d=>tw?(L(SD.txt.tower[d])||d):(L(SD.txt.diff[d])||('T'+(d+1)));
@@ -426,7 +430,8 @@ function slotPow(){const pre=plist();let tot=0,n=0;tm.querySelectorAll('.tslot s
   const e=$t('tPowTot');if(e) e.innerHTML=n>1?`${TT.powTot} : ${ui('power',16)}<b>${fmt(tot)}</b>`:''}
 function partySize(){const q=curQuest();return Math.max(1,(q?q.p:4)-($t('tChamp').value?1:0))}
 function upd(){const q=curQuest();if(!q) return;$t('tAreaI').innerHTML=q.tomb?(ta('icon_global_questarea_titantomb_small',36)||areaIco(q.f,36)):areaIco(q.f,36);
-  {const c=$t('tCurse');if(c){if(q.tomb){const t=tombCurse(q.depth||0),r=x=>'+'+(Math.round(x*10)/10).toString().replace('.',EN?'.':',')+' %';c.innerHTML=`${ta('icon_tomb_modifier_powerful',18)} ${EN?'Tomb curse (bosses)':'Malédiction de la Tombe (boss)'} : ${EN?'HP':'PV'} ${r(t.hp)} · DEF ${r(t.def)} · ${EN?'ATK':'ATQ'} ${r(t.atk)}`}else c.textContent=''}}
+  {const c=$t('tCurse');if(c){if(q.tomb){const t=tombCurse(q.depth||0,q.lant||0),r=x=>'+'+(Math.round(x*10)/10).toString().replace('.',EN?'.':',')+' %';c.innerHTML=`${ta('icon_tomb_modifier_powerful',18)} ${EN?'Tomb curse (bosses)':'Malédiction de la Tombe (boss)'} : ${EN?'HP':'PV'} ${r(t.hp)} · DEF ${r(t.def)} · ${EN?'ATK':'ATQ'} ${r(t.atk)}${q.lant?` (${EN?'lantern':'lanterne'} −${Math.round(q.lant*100)} %)`:''}`}else c.textContent=''}
+   const lw=$t('tLantW');if(lw) lw.hidden=!q.tomb}
   // barrière : un seul élément possible → simple texte avec l'icône ; plusieurs (quêtes Extrêmes des zones) → le jeu en tire un, le joueur le choisit ici
   const bel=q.el||[],bv=$t('tBar').value;$t('tBar').innerHTML=bel.length?bel.map(e=>`<option value="${e}">${esc(L(ELN[e])||e)}</option>`).join(''):`<option value="">${TT.none}</option>`;$t('tBar').disabled=!bel.length;if(bel.includes(bv)) $t('tBar').value=bv;
   const bIco=e=>ta('icon_global_barrier_'+e,24)||ui('icon_global_element_'+e,24);

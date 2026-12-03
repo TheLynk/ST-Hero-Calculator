@@ -26,14 +26,14 @@ for u,q in Q.items():
     if tower: # Tour des Titans : palier (Alpha…Terreur) = d, étage = lv (1–30), Tombe (sous-sols) = lv 31
         tier=u.rsplit('_',1)[1];quests[-1].update({'d':TIERS.index(tier),'lv':q['difficultyLvl']+1,'ti':1 if q.get('isTitan') else 0,'tomb':1 if '_tomb_' in u else 0})
         if q['element']=='rand': quests[-1]['el']=['fire','water','air','earth','light','dark']
-MK=['time','rest','xp','atk','def','hp','hpAbs','shieldHp','evasion','critical','critMult','aggro','regen','atkClass','hpClass','evasionClass','criticalClass','classes','barrierPowerMult','bossMult','FlashQuestModMult','randomAttackBonus','hpConsumption','atkFromAdvMult','hpReceived','mHp','mDmg','mDmgPerRound','mCrit','mCritMult','mAoe','mAoeOdds','mEva','duration','isAurastone','modifierProvider']
+MK=['tombCurse','time','rest','xp','atk','def','hp','hpAbs','shieldHp','evasion','critical','critMult','aggro','regen','atkClass','hpClass','evasionClass','criticalClass','classes','barrierPowerMult','bossMult','FlashQuestModMult','randomAttackBonus','hpConsumption','atkFromAdvMult','hpReceived','mHp','mDmg','mDmgPerRound','mCrit','mCritMult','mAoe','mAoeOdds','mEva','duration','isAurastone','modifierProvider']
 mods={}
 for u,m in M.items():
-    if not(u.endswith(tuple('12345')) and 'leader' in u or u.endswith('aura') or u.startswith('si_atk') or m.get('isMiniBoss')): continue
+    if not(u.endswith(tuple('12345')) and 'leader' in u or u.endswith('aura') or u.startswith('si_atk') or u.startswith('si_tombcurse') or m.get('isMiniBoss')): continue
     mods[u]={k:m[k] for k in MK if k in m and m[k] not in (None,0,'0','1' if k in('barrierPowerMult','bossMult','FlashQuestModMult') else '§',False,'')}
     for k,v in mods[u].items():
         if isinstance(v,str) and k not in ('atkClass','hpClass','evasionClass','criticalClass','classes','modifierProvider'): mods[u][k]=float(v)
-    k2=('atkbooster'+u[-1]+'_name') if u.startswith('si_atk') else ('hero_skill_'+u+'_name') if 'leader' in u else (u+'_name') if TE.get(u+'_name') else ('miniboss_'+u)
+    k2=('atkbooster'+u[-1]+'_name') if u.startswith('si_atk') else (u[3:]+'_name') if u.startswith('si_tombcurse') else ('hero_skill_'+u+'_name') if 'leader' in u else (u+'_name') if TE.get(u+'_name') else ('miniboss_'+u)
     n=nm(k2) if TE.get(k2) else None
     if n: mods[u]['n']=n
 champs={}

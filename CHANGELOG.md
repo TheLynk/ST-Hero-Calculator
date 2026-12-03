@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.25.0 — 2026-12-03
+
+- Tombe des Titans (sous-sol) : nouveaux bonus de quête « Lanterne Bénie » (−30 %), « Super Lanterne Bénie » (−50 %) et « Méga Lanterne Bénie » (−90 %). Ils affaiblissent la malédiction de la Tombe (PV, DEF et ATQ des boss), comme dans le jeu : % = arrondi(malédiction × (1 − réduction), 2 décimales). Ils s'affichent seulement pour la Tombe.
+
 ## v1.24.1 — 2026-12-03
 
 - Objets récents : la date du jour vient maintenant d'une horloge en ligne (Cloudflare, puis timeapi.io), en UTC. Changer l'horloge de l'ordinateur ne fait plus apparaître les objets à venir. Hors ligne, l'outil prend la date de construction de la page. precalcul.bat fait de même et affiche la date utilisée.

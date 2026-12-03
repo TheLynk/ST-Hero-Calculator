@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.25.0 — 2026-12-03
+
+- Tomb of Titans (basement): new quest boosters « Blessed Lantern » (−30%), « Super Blessed Lantern » (−50%) and « Mega Blessed Lantern » (−90%). They weaken the Tomb curse (boss HP, DEF and ATK), as in the game: % = round(curse × (1 − reduction), 2 decimals). They show only for the Tomb.
+
 ## v1.24.1 — 2026-12-03
 
 - Recent items: today's date now comes from an online clock (Cloudflare, then timeapi.io), in UTC. Changing the computer clock no longer shows upcoming items. Offline, the tool uses the page build date. precalcul.bat does the same and shows the date it uses.
