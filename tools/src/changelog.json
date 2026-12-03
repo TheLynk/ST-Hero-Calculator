@@ -1,6 +1,24 @@
 {
- "version": "1.25.2",
+ "version": "1.26.0",
  "entries": [
+  {
+   "v": "1.26.0",
+   "date": "2026-12-03",
+   "fr": [
+    "Équipe et quêtes : nouveau « Roster polyvalent (niveau de marchand) ». Entrez votre niveau de marchand : l'outil lit dans le jeu le nombre d'emplacements de héros (ex. niv. 50 = 16, niv. 100 = 32) et propose les héros à recruter.",
+    "Il construit des équipes l'une après l'autre, pour réussir le plus de quêtes possible et faire la même quête plusieurs fois en parallèle : l'équipe 1 reçoit le meilleur champion de chaque quête, l'équipe 2 le 2e, etc. (un champion ne fait qu'une quête à la fois).",
+    "Quêtes : zones choisies, toutes les zones, ou toutes les zones + quêtes éclair, à la difficulté choisie (normal et boss). Héros : vos presets d'abord (une fois chacun), puis les builds théoriques (une classe peut revenir plusieurs fois). Champions : ceux réglés dans l'onglet Champions.",
+    "Résultat : héros à recruter, équipes, et victoire de chaque équipe pour chaque quête.",
+    "precalcul.bat calcule aussi les builds de l'équipe théorique avec ses réglages par défaut (niveau 50) : la recherche théorique et le roster démarrent tout de suite."
+   ],
+   "en": [
+    "Team & quests: new « Versatile roster (merchant level) ». Enter your merchant level: the tool reads the number of hero slots from the game (e.g. lv 50 = 16, lv 100 = 32) and suggests the heroes to recruit.",
+    "It builds teams one after another, to succeed in as many quests as possible and run the same quest several times in parallel: team 1 gets the best champion for each quest, team 2 the second one, etc. (a champion does only one quest at a time).",
+    "Quests: chosen areas, all areas, or all areas + flash quests, at the chosen difficulty (normal and boss). Heroes: your presets first (once each), then the theoretical builds (a class can come back several times). Champions: the ones set in the Champions tab.",
+    "Result: heroes to recruit, teams, and the win rate of each team for each quest.",
+    "precalcul.bat also computes the theoretical team builds with their default settings (level 50): the theoretical search and the roster start at once."
+   ]
+  },
   {
    "v": "1.25.2",
    "date": "2026-12-03",

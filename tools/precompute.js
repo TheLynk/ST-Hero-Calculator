@@ -16,11 +16,13 @@ function load(){ // charge sheet.js et core.js dans un contexte isolé
 }
 // réglages par défaut de la page (onglet Héros)
 const DEF={bAtk:'',bDef:'',bHp:'',sAtk:80,sDef:80,sHp:80,cardLv:3,trans:3,star:true,qual:3,enchTier:16,src:{craft:true,chest:true,premium:true}};
+// réglages par défaut de l'équipe théorique et du roster polyvalent (onglet Équipe et quêtes) : niveau 50, légendaire, T14, 40 graines, sans transcendance ni starforge, carte niv. 1
+const DEFT={bAtk:'',bDef:'',bHp:'',sAtk:40,sDef:40,sHp:40,cardLv:1,trans:0,star:false,qual:3,enchTier:14,src:{craft:true,chest:true,premium:true}};
 
 if(!isMainThread){ // ----- travailleur : un cœur -----
   const cx=load(),C=cx.stcCore(JSON.parse(workerData.D));
   parentPort.on('message',t=>{
-    const ctx=C.makeCtxFrom({...DEF,cls:t.cls,lvl:t.lvl,obj:t.obj}),B=C.optimiseBuild(ctx);
+    const ctx=C.makeCtxFrom({...(t.theo?DEFT:DEF),cls:t.cls,lvl:t.lvl,obj:t.obj}),B=C.optimiseBuild(ctx);
     parentPort.postMessage({t,key:C.settingsKeyOf(ctx),build:B?C.packBuild(B):null});
   });
   return;
@@ -57,11 +59,12 @@ if(!isMainThread){ // ----- travailleur : un cœur -----
   const ONLY=(process.env.ONLY||'').split(',').filter(Boolean);
   const tasks=[];
   for(const c of D.classes){if(ONLY.length&&!ONLY.includes(c.name)) continue;for(const obj of ['power','threat']) for(const lvl of (c.promoted?[50,100]:[40,50])) tasks.push({cls:c.name,obj,lvl})}
+  for(const c of D.classes){if(ONLY.length&&!ONLY.includes(c.name)) continue;if(c.slots&&c.slots.length) tasks.push({cls:c.name,obj:'power',lvl:50,theo:1})} // équipe théorique / roster
   // reprise : résultats déjà calculés pour la même version
   const part=out+'.part';let builds={};
   try{const P=JSON.parse(fs.readFileSync(part,'utf8'));if(P.version===version){builds=P.builds;console.log('Reprise :',Object.keys(builds).length,'builds déjà calculés')}}catch(e){}
   const doneT=new Set(Object.values(builds).map(b=>b._t&&b._t.join('|')).filter(Boolean));
-  const todo=tasks.filter(t=>!doneT.has([t.cls,t.obj,t.lvl].join('|')));
+  const todo=tasks.filter(t=>!doneT.has([t.cls,t.obj,t.lvl,t.theo?'T':''].join('|')));
   console.log(`${tasks.length} builds, ${todo.length} à calculer, ${N} cœur(s)`);
   const t0=Date.now();let n=0;const Dj=JSON.stringify(D);
   let W=[];
@@ -70,7 +73,7 @@ if(!isMainThread){ // ----- travailleur : un cœur -----
     let left=todo.length,next=0;
     W=Array.from({length:Math.min(N,todo.length)},()=>{const w=new Worker(__filename,{workerData:{D:Dj}});
       const feed=()=>{if(next<todo.length) w.postMessage(todo[next++]);else w.terminate()};
-      w.on('message',m=>{if(m.build){m.build._t=[m.t.cls,m.t.obj,m.t.lvl];builds[m.key]=m.build}
+      w.on('message',m=>{if(m.build){m.build._t=[m.t.cls,m.t.obj,m.t.lvl,m.t.theo?'T':''];builds[m.key]=m.build}
         n++;const s=(Date.now()-t0)/1000;console.log(`[${n}/${todo.length}] ${m.t.cls} ${m.t.obj} ${m.t.lvl} · ${Math.round(s)} s`);
         fs.writeFileSync(part,JSON.stringify({version,builds}));
         if(--left===0) ok(); else feed()});

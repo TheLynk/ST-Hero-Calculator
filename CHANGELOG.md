@@ -1,5 +1,13 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.26.0 — 2026-12-03
+
+- Équipe et quêtes : nouveau « Roster polyvalent (niveau de marchand) ». Entrez votre niveau de marchand : l'outil lit dans le jeu le nombre d'emplacements de héros (ex. niv. 50 = 16, niv. 100 = 32) et propose les héros à recruter.
+- Il construit des équipes l'une après l'autre, pour réussir le plus de quêtes possible et faire la même quête plusieurs fois en parallèle : l'équipe 1 reçoit le meilleur champion de chaque quête, l'équipe 2 le 2e, etc. (un champion ne fait qu'une quête à la fois).
+- Quêtes : zones choisies, toutes les zones, ou toutes les zones + quêtes éclair, à la difficulté choisie (normal et boss). Héros : vos presets d'abord (une fois chacun), puis les builds théoriques (une classe peut revenir plusieurs fois). Champions : ceux réglés dans l'onglet Champions.
+- Résultat : héros à recruter, équipes, et victoire de chaque équipe pour chaque quête.
+- precalcul.bat calcule aussi les builds de l'équipe théorique avec ses réglages par défaut (niveau 50) : la recherche théorique et le roster démarrent tout de suite.
+
 ## v1.25.2 — 2026-12-03
 
 - Meilleure équipe théorique : la recherche garde à chaque étape les équipes partielles les mieux classées ET celles qui retirent le plus de PV au monstre. Avant, une équipe partielle de tanks (qui survit) pouvait écarter une équipe de gros frappeurs, plus rapide une fois complète.

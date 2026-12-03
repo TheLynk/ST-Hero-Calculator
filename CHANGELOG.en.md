@@ -1,5 +1,13 @@
 # Changelog — ST Hero Calculator
 
+## v1.26.0 — 2026-12-03
+
+- Team & quests: new « Versatile roster (merchant level) ». Enter your merchant level: the tool reads the number of hero slots from the game (e.g. lv 50 = 16, lv 100 = 32) and suggests the heroes to recruit.
+- It builds teams one after another, to succeed in as many quests as possible and run the same quest several times in parallel: team 1 gets the best champion for each quest, team 2 the second one, etc. (a champion does only one quest at a time).
+- Quests: chosen areas, all areas, or all areas + flash quests, at the chosen difficulty (normal and boss). Heroes: your presets first (once each), then the theoretical builds (a class can come back several times). Champions: the ones set in the Champions tab.
+- Result: heroes to recruit, teams, and the win rate of each team for each quest.
+- precalcul.bat also computes the theoretical team builds with their default settings (level 50): the theoretical search and the roster start at once.
+
 ## v1.25.2 — 2026-12-03
 
 - Best theoretical team: at each step, the search keeps the best-ranked partial teams AND the ones that remove the most monster HP. Before, a partial team of tanks (which survives) could push out a team of heavy hitters, faster once complete.
