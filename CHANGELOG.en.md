@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.2 — 2026-12-03
+
+- Versatile roster, saving in « My heroes »: the roster takes the first slots (1, 2, 3…). Your other presets move right after it, in the same order, without being erased. If there is not enough room, the tool saves fewer roster heroes rather than erasing your presets.
+
 ## v1.27.1 — 2026-12-03
 
 - Versatile roster: the « Save this roster in « My heroes » » button is now right below the « Heroes to recruit » list.

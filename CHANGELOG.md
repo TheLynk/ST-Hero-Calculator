@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.2 — 2026-12-03
+
+- Roster polyvalent, enregistrement dans « Mes héros » : le roster prend les premiers emplacements (1, 2, 3…). Vos autres presets sont décalés juste après, dans le même ordre, sans être effacés. S'il manque de la place, l'outil enregistre moins de héros du roster plutôt que d'effacer vos presets.
+
 ## v1.27.1 — 2026-12-03
 
 - Roster polyvalent : le bouton « Enregistrer ce roster dans « Mes héros » » est maintenant juste sous la liste « Héros à recruter ».

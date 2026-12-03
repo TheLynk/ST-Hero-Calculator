@@ -1,6 +1,16 @@
 {
- "version": "1.27.1",
+ "version": "1.27.2",
  "entries": [
+  {
+   "v": "1.27.2",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent, enregistrement dans « Mes héros » : le roster prend les premiers emplacements (1, 2, 3…). Vos autres presets sont décalés juste après, dans le même ordre, sans être effacés. S'il manque de la place, l'outil enregistre moins de héros du roster plutôt que d'effacer vos presets."
+   ],
+   "en": [
+    "Versatile roster, saving in « My heroes »: the roster takes the first slots (1, 2, 3…). Your other presets move right after it, in the same order, without being erased. If there is not enough room, the tool saves fewer roster heroes rather than erasing your presets."
+   ]
+  },
   {
    "v": "1.27.1",
    "date": "2026-12-03",
