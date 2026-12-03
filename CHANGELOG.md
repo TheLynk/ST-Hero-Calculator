@@ -1,5 +1,10 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.26.1 — 2026-12-03
+
+- Roster polyvalent : nouveau réglage « Priorité ». « Quêtes les plus dures d'abord » donne à chaque quête un poids selon la force du monstre (racine de PV × dégâts) : les équipes visent d'abord les quêtes de fin de jeu (ex. Roi du Bling, Effigie Apostate).
+- Roster polyvalent : l'outil liste les quêtes qu'aucune équipe ne gagne, avec un conseil.
+
 ## v1.26.0 — 2026-12-03
 
 - Équipe et quêtes : nouveau « Roster polyvalent (niveau de marchand) ». Entrez votre niveau de marchand : l'outil lit dans le jeu le nombre d'emplacements de héros (ex. niv. 50 = 16, niv. 100 = 32) et propose les héros à recruter.

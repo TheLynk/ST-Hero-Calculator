@@ -1,6 +1,18 @@
 {
- "version": "1.26.0",
+ "version": "1.26.1",
  "entries": [
+  {
+   "v": "1.26.1",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent : nouveau réglage « Priorité ». « Quêtes les plus dures d'abord » donne à chaque quête un poids selon la force du monstre (racine de PV × dégâts) : les équipes visent d'abord les quêtes de fin de jeu (ex. Roi du Bling, Effigie Apostate).",
+    "Roster polyvalent : l'outil liste les quêtes qu'aucune équipe ne gagne, avec un conseil."
+   ],
+   "en": [
+    "Versatile roster: new « Priority » setting. « Hardest quests first » weights each quest by the monster strength (square root of HP × damage): teams aim first at late-game quests (e.g. Bling King, Apostate Effigy).",
+    "Versatile roster: the tool lists the quests that no team wins, with a tip."
+   ]
+  },
   {
    "v": "1.26.0",
    "date": "2026-12-03",

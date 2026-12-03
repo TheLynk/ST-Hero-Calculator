@@ -184,6 +184,7 @@ function initTeam(){
    <div class="row2"><div><label for="roQ">${EN?'Quests':'Quêtes'}</label><select id="roQ"><option value="sel">${EN?'Chosen areas':'Zones choisies'}</option><option value="zones">${EN?'All areas':'Toutes les zones'}</option><option value="all" selected>${EN?'All areas + flash quests':'Toutes les zones + quêtes éclair'}</option></select></div>
    <div><label for="roD">${TT.diff}</label><select id="roD">${(SD.txt.diff||[]).map((t,i)=>`<option value="${i}"${i===3?' selected':''}>${esc(L(t))}</option>`).join('')}</select></div></div>
    <div id="roZ" class="rozones" hidden>${reg.filter(f=>f!=='titantower').concat(oth.filter(f=>f!=='titantower')).map(f=>`<label class="chk"><input type="checkbox" data-f="${f}" checked> ${esc(areaName(f))}</label>`).join('')}</div>
+   <label for="roP">${EN?'Priority':'Priorité'}</label><select id="roP"><option value="avg">${EN?'Versatility (all quests count the same)':'Polyvalence (toutes les quêtes comptent pareil)'}</option><option value="hard">${EN?'Hardest quests first (late game, e.g. Paragon farming)':'Quêtes les plus dures d’abord (fin de jeu, ex. farm Parangon)'}</option></select>
    <label class="chk"><input type="checkbox" id="roPre" checked> ${EN?'Use my heroes (presets) first':'Utiliser d’abord mes héros (presets)'}</label>
    <div class="mtools"><button type="button" id="roRun" class="acc">${EN?'Compute the roster':'Calculer le roster'}</button></div><p class="note" id="roMsg" role="status"></p></details>
   </aside>
@@ -576,15 +577,18 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
   const cs=(u,bel)=>{const h=CH[u];let e=0;if(bel){if(h.elem===bel) e=h.el;else if(h.elem==='Any'||h.elem==='all') e=h.el*0.5}return e*1e7+(h.gpw||h.pw||0)};
   const rank=Q.map(c=>U.slice().sort((a,b)=>cs(b,c.bel)-cs(a,c.bel)));
   const K=Math.max(...Q.map(c=>c.q.p-1));let T=Math.floor(N/K);if(T<1) T=1;
-  const W=QN.length,n1=8,n2=100,B=5;
+  // priorité « quêtes dures » : poids de chaque quête selon sa force (PV × dégâts du monstre, racine carrée) ; la plus dure pèse 1
+  const prio=$t('roP').value,qf=q=>Math.sqrt((q.hp||1)*(q.dmg||1)),qmax=Math.max(...QN.map(x=>qf(x.q)));
+  QN.forEach(x=>x.wq=prio==='hard'?qf(x.q)/qmax:1);Q.forEach(c=>c.w*=QN[c.qi].wq);
+  const W=QN.reduce((a,x)=>a+x.wq,0),n1=8,n2=100,B=5;
   const evalT=(mem,j,n)=>{let s=0;const per=QN.map(()=>({win:0,dth:0}));
     for(let ci=0;ci<Q.length;ci++){const c=Q[ci],u=rank[ci][j],party=[];let mods=[];
       if(u){const ch={...CH[u]};party.push(ch);mods=[ch.leader,ch.aura].filter(Boolean)}
       for(const i of mem.slice(0,u?c.q.p-1:c.q.p)) party.push({...P[i].f});
       const r=S.run(c.q,mods,party,{mini:false,bel:c.bel,n,seed:12345}),md=Math.max(0,...r.death);
-      s+=c.w*(r.win+(1-r.win)*0.25*r.prog-0.3*md);per[c.qi].win+=c.w*r.win;per[c.qi].dth+=c.w*md}
-    return {s:s/W,per,win:per.reduce((a,x)=>a+x.win,0)/W,dth:per.reduce((a,x)=>a+x.dth,0)/W}};
-  const ck=simKey('roster',[N,Q.map(c=>[c.q.u,c.bel]),P.map(x=>x.f),U.map(u=>CH[u]),K,T,n1,n2,B]);let teams=simGet(ck);const cached=!!teams;
+      s+=c.w*(r.win+(1-r.win)*0.25*r.prog-0.3*md);const e=c.w/QN[c.qi].wq;per[c.qi].win+=e*r.win;per[c.qi].dth+=e*md}
+    return {s:s/W,per,win:per.reduce((a,x)=>a+x.win,0)/QN.length,dth:per.reduce((a,x)=>a+x.dth,0)/QN.length}};
+  const ck=simKey('roster',[prio,N,Q.map(c=>[c.q.u,c.bel,c.w]),P.map(x=>x.f),U.map(u=>CH[u]),K,T,n1,n2,B]);let teams=simGet(ck);const cached=!!teams;
   if(!teams){teams=[];const used=new Set();
     for(let j=0;j<T;j++){let beam=[[]],best=null;
       for(let step=0;step<K;step++){const cand=[],seen=new Set();
@@ -605,6 +609,8 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
   <div class="scroll"><table><thead><tr><th>#</th><th>${EN?'Heroes (in order of importance)':'Héros (par ordre d’importance)'}</th><th>${TT.champ}</th><th class="n">${TT.win}</th><th class="n">${TT.death}</th></tr></thead><tbody>${teams.map((x,j)=>`<tr><td>${j+1}</td><td>${x.t.map(i=>`<span class="cell">${ico(P[i])} ${esc(P[i].lab)}</span>`).join(' ')}</td><td>${j<U.length?champOf(j):(EN?'none':'aucun')}</td><td class="n">${pc0(x.r.win)}</td><td class="n">${pc0(x.r.dth)}</td></tr>`).join('')}</tbody></table></div>
   <h3>${EN?'By quest':'Par quête'}</h3><p class="note">${EN?'Win rate of each team in parallel (team 1 gets the best champion for the quest, team 2 the second one…).':'Victoire de chaque équipe en parallèle (l’équipe 1 reçoit le meilleur champion de la quête, l’équipe 2 le 2e…).'}</p>
   <div class="scroll"><table><thead><tr><th>${TT.quest}</th>${teams.map((x,j)=>`<th class="n">${j+1}</th>`).join('')}<th class="n">${EN?'≥ 90 %':'≥ 90 %'}</th></tr></thead><tbody>${QN.map((qq,qi)=>{const w=teams.map(x=>x.r.per[qi].win);return `<tr><td>${esc(qq.lab)}</td>${w.map(v=>`<td class="n ${v>=0.9?'g5':v>=0.5?'g3':'g1'}">${pc0(v)}</td>`).join('')}<td class="n"><b>${w.filter(v=>v>=0.9).length}/${teams.length}</b></td></tr>`}).join('')}</tbody></table></div>`;
+  {const bad=QN.filter((qq,qi)=>teams.every(x=>x.r.per[qi].win<0.1)).map(x=>x.lab);
+   if(bad.length) box.insertAdjacentHTML('beforeend',`<p class="note"><b class="g1">${EN?'No team wins':'Aucune équipe ne gagne'} :</b> ${bad.map(esc).join(', ')}. ${EN?'Raise the hero level or quality of the theoretical team, or choose the priority « hardest quests first ».':'Montez le niveau ou la qualité des héros de l’équipe théorique, ou choisissez la priorité « quêtes les plus dures d’abord ».'}</p>`)}
   msg.textContent='';}
 async function bestTheo(){const msg=$t('thMsg'),box=$t('tExtra'),q0=curQuest();if(!q0) return;
   const o={lvl:Math.max(1,Math.min(100,+$t('thLvl').value||50)),q:+($t('thQ').querySelector('.on')||{dataset:{v:3}}).dataset.v,t:+$t('thT').value,sd:Math.max(0,Math.min(80,+$t('thS').value||0)),tr:+$t('thTr').value,src:$t('thSrc').checked};

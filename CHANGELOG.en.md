@@ -1,5 +1,10 @@
 # Changelog — ST Hero Calculator
 
+## v1.26.1 — 2026-12-03
+
+- Versatile roster: new « Priority » setting. « Hardest quests first » weights each quest by the monster strength (square root of HP × damage): teams aim first at late-game quests (e.g. Bling King, Apostate Effigy).
+- Versatile roster: the tool lists the quests that no team wins, with a tip.
+
 ## v1.26.0 — 2026-12-03
 
 - Team & quests: new « Versatile roster (merchant level) ». Enter your merchant level: the tool reads the number of hero slots from the game (e.g. lv 50 = 16, lv 100 = 32) and suggests the heroes to recruit.
