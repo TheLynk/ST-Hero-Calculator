@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.17 — 2026-12-03
+
+- Icône de l'outil (le blason des héros du jeu) dans l'onglet du navigateur et devant le titre « ST Hero Calculator ».
+
 ## v1.27.16 — 2026-12-03
 
 - Roster polyvalent : icônes du jeu devant les autres réglages (niveau de marchand, emplacements, quêtes, difficulté, Cité d'or, Tour des Titans, Tombe, priorité, bonus de quête, mes héros).

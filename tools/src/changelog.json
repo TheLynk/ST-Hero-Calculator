@@ -1,6 +1,16 @@
 {
- "version": "1.27.16",
+ "version": "1.27.17",
  "entries": [
+  {
+   "v": "1.27.17",
+   "date": "2026-12-03",
+   "fr": [
+    "Icône de l'outil (le blason des héros du jeu) dans l'onglet du navigateur et devant le titre « ST Hero Calculator »."
+   ],
+   "en": [
+    "Tool icon (the game's hero crest) in the browser tab and in front of the « ST Hero Calculator » title."
+   ]
+  },
   {
    "v": "1.27.16",
    "date": "2026-12-03",

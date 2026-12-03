@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.17 — 2026-12-03
+
+- Tool icon (the game's hero crest) in the browser tab and in front of the « ST Hero Calculator » title.
+
 ## v1.27.16 — 2026-12-03
 
 - Versatile roster: game icons in front of the other settings (merchant level, slots, quests, difficulty, Golden City, Titan Tower, Tomb, priority, quest booster, my heroes).
