@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.26.8 — 2026-12-03
+
+- Équipe et quêtes : un seul bonus de quête à la fois, comme dans le jeu. Choisir une lanterne retire le bonus d'ATQ, et l'inverse.
+
 ## v1.26.7 — 2026-12-03
 
 - Roster polyvalent : les quêtes de la Cité d'or affichent leur difficulté T1 à T13, sans « Normal » (ce mot n'existe pas pour la Cité d'or dans le jeu).

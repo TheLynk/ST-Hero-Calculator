@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.26.8 — 2026-12-03
+
+- Team & quests: only one quest booster at a time, as in the game. Choosing a lantern removes the ATK booster, and the other way round.
+
 ## v1.26.7 — 2026-12-03
 
 - Versatile roster: Golden City quests show their difficulty T1 to T13, without « Normal » (this word does not exist for the Golden City in the game).

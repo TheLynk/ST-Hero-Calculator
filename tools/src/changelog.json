@@ -1,6 +1,16 @@
 {
- "version": "1.26.7",
+ "version": "1.26.8",
  "entries": [
+  {
+   "v": "1.26.8",
+   "date": "2026-12-03",
+   "fr": [
+    "Équipe et quêtes : un seul bonus de quête à la fois, comme dans le jeu. Choisir une lanterne retire le bonus d'ATQ, et l'inverse."
+   ],
+   "en": [
+    "Team & quests: only one quest booster at a time, as in the game. Choosing a lantern removes the ATK booster, and the other way round."
+   ]
+  },
   {
    "v": "1.26.7",
    "date": "2026-12-03",
