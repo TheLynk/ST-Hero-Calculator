@@ -1,5 +1,19 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.26.5 — 2026-12-03
+
+- Roster polyvalent : il a maintenant ses propres réglages de builds (niveau, classes promues / de base / les deux, qualité, tier des enchantements, graines, transcendance, objets de coffre et de pack). Avant, il prenait ceux de l'équipe théorique. Les classes de base ne vont pas au-delà du niveau 50.
+
+## v1.26.4 — 2026-12-03
+
+- Roster polyvalent : les héros de chaque équipe sont numérotés, avec les quêtes où ils servent (ex. « quêtes à 5 places »). Le champion prend une place : dans une quête à P places, l'équipe envoie son champion + ses P − 1 premiers héros.
+- Roster polyvalent, tableau par quête : chaque case montre le champion de l'équipe pour cette quête ; au survol, le champion et les héros envoyés.
+
+## v1.26.3 — 2026-12-03
+
+- Roster polyvalent : la Cité d'or peut compter ses 13 difficultés (normal et boss, case cochée par défaut).
+- Roster polyvalent : la Tour des Titans peut être ajoutée (les 30 étages du palier choisi, d'Alpha à Terreur ; étages boss avec barrière d'un élément au hasard), ainsi que la Tombe à la profondeur choisie.
+
 ## v1.26.2 — 2026-12-03
 
 - Roster polyvalent : nouveau réglage « Bonus de quête » (Bonus, Super bonus ou Méga bonus d'ATQ). Il s'applique à toutes les quêtes et à toutes les équipes du calcul, comme dans le jeu.

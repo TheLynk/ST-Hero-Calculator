@@ -1,5 +1,19 @@
 # Changelog — ST Hero Calculator
 
+## v1.26.5 — 2026-12-03
+
+- Versatile roster: it now has its own build settings (level, promoted / base / both classes, quality, enchantment tier, seeds, transcendence, chest and pack items). Before, it used the theoretical team ones. Base classes do not go above level 50.
+
+## v1.26.4 — 2026-12-03
+
+- Versatile roster: the heroes of each team are numbered, with the quests where they are used (e.g. « quests with 5 slots »). The champion takes one slot: in a quest with P slots, the team sends its champion + its first P − 1 heroes.
+- Versatile roster, table by quest: each cell shows the team champion for this quest; on hover, the champion and the heroes sent.
+
+## v1.26.3 — 2026-12-03
+
+- Versatile roster: the Golden City can count its 13 difficulties (normal and boss, box checked by default).
+- Versatile roster: the Titan Tower can be added (the 30 floors of the chosen tier, from Alpha to Terror; boss floors with a random element barrier), and the Tomb at the chosen depth.
+
 ## v1.26.2 — 2026-12-03
 
 - Versatile roster: new « Quest booster » setting (ATK Booster, Super or Mega). It applies to every quest and every team of the computation, as in the game.
