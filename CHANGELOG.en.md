@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.26.2 — 2026-12-03
+
+- Versatile roster: new « Quest booster » setting (ATK Booster, Super or Mega). It applies to every quest and every team of the computation, as in the game.
+
 ## v1.26.1 — 2026-12-03
 
 - Versatile roster: new « Priority » setting. « Hardest quests first » weights each quest by the monster strength (square root of HP × damage): teams aim first at late-game quests (e.g. Bling King, Apostate Effigy).

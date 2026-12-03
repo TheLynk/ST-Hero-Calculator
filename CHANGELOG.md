@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.26.2 — 2026-12-03
+
+- Roster polyvalent : nouveau réglage « Bonus de quête » (Bonus, Super bonus ou Méga bonus d'ATQ). Il s'applique à toutes les quêtes et à toutes les équipes du calcul, comme dans le jeu.
+
 ## v1.26.1 — 2026-12-03
 
 - Roster polyvalent : nouveau réglage « Priorité ». « Quêtes les plus dures d'abord » donne à chaque quête un poids selon la force du monstre (racine de PV × dégâts) : les équipes visent d'abord les quêtes de fin de jeu (ex. Roi du Bling, Effigie Apostate).

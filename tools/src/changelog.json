@@ -1,6 +1,16 @@
 {
- "version": "1.26.1",
+ "version": "1.26.2",
  "entries": [
+  {
+   "v": "1.26.2",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent : nouveau réglage « Bonus de quête » (Bonus, Super bonus ou Méga bonus d'ATQ). Il s'applique à toutes les quêtes et à toutes les équipes du calcul, comme dans le jeu."
+   ],
+   "en": [
+    "Versatile roster: new « Quest booster » setting (ATK Booster, Super or Mega). It applies to every quest and every team of the computation, as in the game."
+   ]
+  },
   {
    "v": "1.26.1",
    "date": "2026-12-03",

@@ -185,6 +185,7 @@ function initTeam(){
    <div><label for="roD">${TT.diff}</label><select id="roD">${(SD.txt.diff||[]).map((t,i)=>`<option value="${i}"${i===3?' selected':''}>${esc(L(t))}</option>`).join('')}</select></div></div>
    <div id="roZ" class="rozones" hidden>${reg.filter(f=>f!=='titantower').concat(oth.filter(f=>f!=='titantower')).map(f=>`<label class="chk"><input type="checkbox" data-f="${f}" checked> ${esc(areaName(f))}</label>`).join('')}</div>
    <label for="roP">${EN?'Priority':'Priorité'}</label><select id="roP"><option value="avg">${EN?'Versatility (all quests count the same)':'Polyvalence (toutes les quêtes comptent pareil)'}</option><option value="hard">${EN?'Hardest quests first (late game, e.g. Paragon farming)':'Quêtes les plus dures d’abord (fin de jeu, ex. farm Parangon)'}</option></select>
+   <label for="roB">${TT.booster}</label><select id="roB"><option value="">${TT.none}</option>${['si_atk1','si_atk2','si_atk3'].filter(u=>SD.mods[u]).map(u=>`<option value="${u}">${esc(L(SD.mods[u].n)||u)} : ${esc(modTxt(SD.mods[u]).replace(/<[^>]+>/g,''))}</option>`).join('')}</select>
    <label class="chk"><input type="checkbox" id="roPre" checked> ${EN?'Use my heroes (presets) first':'Utiliser d’abord mes héros (presets)'}</label>
    <div class="mtools"><button type="button" id="roRun" class="acc">${EN?'Compute the roster':'Calculer le roster'}</button></div><p class="note" id="roMsg" role="status"></p></details>
   </aside>
@@ -578,17 +579,18 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
   const rank=Q.map(c=>U.slice().sort((a,b)=>cs(b,c.bel)-cs(a,c.bel)));
   const K=Math.max(...Q.map(c=>c.q.p-1));let T=Math.floor(N/K);if(T<1) T=1;
   // priorité « quêtes dures » : poids de chaque quête selon sa force (PV × dégâts du monstre, racine carrée) ; la plus dure pèse 1
+  const boost=SD.mods[$t('roB').value]||null; // bonus de quête (ATQ) appliqué à toutes les quêtes, comme dans le jeu
   const prio=$t('roP').value,qf=q=>Math.sqrt((q.hp||1)*(q.dmg||1)),qmax=Math.max(...QN.map(x=>qf(x.q)));
   QN.forEach(x=>x.wq=prio==='hard'?qf(x.q)/qmax:1);Q.forEach(c=>c.w*=QN[c.qi].wq);
   const W=QN.reduce((a,x)=>a+x.wq,0),n1=8,n2=100,B=5;
   const evalT=(mem,j,n)=>{let s=0;const per=QN.map(()=>({win:0,dth:0}));
     for(let ci=0;ci<Q.length;ci++){const c=Q[ci],u=rank[ci][j],party=[];let mods=[];
-      if(u){const ch={...CH[u]};party.push(ch);mods=[ch.leader,ch.aura].filter(Boolean)}
+      if(u){const ch={...CH[u]};party.push(ch);mods=[ch.leader,ch.aura].filter(Boolean)}if(boost) mods=mods.concat(boost);
       for(const i of mem.slice(0,u?c.q.p-1:c.q.p)) party.push({...P[i].f});
       const r=S.run(c.q,mods,party,{mini:false,bel:c.bel,n,seed:12345}),md=Math.max(0,...r.death);
       s+=c.w*(r.win+(1-r.win)*0.25*r.prog-0.3*md);const e=c.w/QN[c.qi].wq;per[c.qi].win+=e*r.win;per[c.qi].dth+=e*md}
     return {s:s/W,per,win:per.reduce((a,x)=>a+x.win,0)/QN.length,dth:per.reduce((a,x)=>a+x.dth,0)/QN.length}};
-  const ck=simKey('roster',[prio,N,Q.map(c=>[c.q.u,c.bel,c.w]),P.map(x=>x.f),U.map(u=>CH[u]),K,T,n1,n2,B]);let teams=simGet(ck);const cached=!!teams;
+  const ck=simKey('roster',[boost,prio,N,Q.map(c=>[c.q.u,c.bel,c.w]),P.map(x=>x.f),U.map(u=>CH[u]),K,T,n1,n2,B]);let teams=simGet(ck);const cached=!!teams;
   if(!teams){teams=[];const used=new Set();
     for(let j=0;j<T;j++){let beam=[[]],best=null;
       for(let step=0;step<K;step++){const cand=[],seen=new Set();
@@ -604,7 +606,7 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
   const ico=x=>x.ic?icoClass(x.ic,24):'';const pc0=v=>Math.round(v*100)+' %';
   const champOf=j=>{const m=new Map();rank.forEach(r=>{const u=r[j];if(u) m.set(u,(m.get(u)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u])=>ta('icon_global_'+u,22)+' '+esc(L(SD.champs[u].n))).join(', ')||'—'};
   const free=N-teams.length*K;
-  box.innerHTML=`<h2>${T0}</h2>${cached?cacheNote('roster'):''}<p class="note">${EN?'Merchant level':'Niveau de marchand'} ${lvM} → <b>${N}</b> ${EN?'hero slots':'emplacements de héros'} · <b>${teams.length}</b> ${EN?'teams of':'équipes de'} ${K} ${EN?'heroes':'héros'}${free>0?` · ${free} ${EN?'free slot(s)':'emplacement(s) libre(s)'}`:''} · ${QN.length} ${EN?'quests':'quêtes'} · ${n2} ${TT.sims.toLowerCase()}${allDef?` · ${EN?'champions: default values (none set in the Champions tab)':'champions : valeurs par défaut (aucun réglé dans l’onglet Champions)'}`:''}</p>
+  box.innerHTML=`<h2>${T0}</h2>${cached?cacheNote('roster'):''}<p class="note">${EN?'Merchant level':'Niveau de marchand'} ${lvM} → <b>${N}</b> ${EN?'hero slots':'emplacements de héros'} · <b>${teams.length}</b> ${EN?'teams of':'équipes de'} ${K} ${EN?'heroes':'héros'}${free>0?` · ${free} ${EN?'free slot(s)':'emplacement(s) libre(s)'}`:''} · ${QN.length} ${EN?'quests':'quêtes'} · ${n2} ${TT.sims.toLowerCase()}${boost?` · ${TT.booster} : ${esc(L(boost.n)||'')}`:''}${allDef?` · ${EN?'champions: default values (none set in the Champions tab)':'champions : valeurs par défaut (aucun réglé dans l’onglet Champions)'}`:''}</p>
   <h3>${EN?'Heroes to recruit':'Héros à recruter'}</h3><p>${[...cnt.entries()].sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<span class="cell" style="margin-right:12px">${ico(v)} <b>${esc(k)}</b> ×${v.n}${v.pre?` <span class="alt">(${EN?'preset':'preset'})</span>`:''}</span>`).join('')}</p>
   <div class="scroll"><table><thead><tr><th>#</th><th>${EN?'Heroes (in order of importance)':'Héros (par ordre d’importance)'}</th><th>${TT.champ}</th><th class="n">${TT.win}</th><th class="n">${TT.death}</th></tr></thead><tbody>${teams.map((x,j)=>`<tr><td>${j+1}</td><td>${x.t.map(i=>`<span class="cell">${ico(P[i])} ${esc(P[i].lab)}</span>`).join(' ')}</td><td>${j<U.length?champOf(j):(EN?'none':'aucun')}</td><td class="n">${pc0(x.r.win)}</td><td class="n">${pc0(x.r.dth)}</td></tr>`).join('')}</tbody></table></div>
   <h3>${EN?'By quest':'Par quête'}</h3><p class="note">${EN?'Win rate of each team in parallel (team 1 gets the best champion for the quest, team 2 the second one…).':'Victoire de chaque équipe en parallèle (l’équipe 1 reçoit le meilleur champion de la quête, l’équipe 2 le 2e…).'}</p>
