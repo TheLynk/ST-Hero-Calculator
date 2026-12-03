@@ -1,6 +1,16 @@
 {
- "version": "1.27.15",
+ "version": "1.27.16",
  "entries": [
+  {
+   "v": "1.27.16",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent : icônes du jeu devant les autres réglages (niveau de marchand, emplacements, quêtes, difficulté, Cité d'or, Tour des Titans, Tombe, priorité, bonus de quête, mes héros)."
+   ],
+   "en": [
+    "Versatile roster: game icons in front of the other settings (merchant level, slots, quests, difficulty, Golden City, Titan Tower, Tomb, priority, quest booster, my heroes)."
+   ]
+  },
   {
    "v": "1.27.15",
    "date": "2026-12-03",

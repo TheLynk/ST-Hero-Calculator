@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.16 — 2026-12-03
+
+- Roster polyvalent : icônes du jeu devant les autres réglages (niveau de marchand, emplacements, quêtes, difficulté, Cité d'or, Tour des Titans, Tombe, priorité, bonus de quête, mes héros).
+
 ## v1.27.15 — 2026-12-03
 
 - Équipe et quêtes, « Équipe théorique » et « Roster polyvalent » : icônes du jeu devant les réglages (niveau, classes, tier des enchantements, graines, transcendance, objets de coffre, starforge, une seule fois chaque classe).

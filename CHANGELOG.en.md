@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.16 — 2026-12-03
+
+- Versatile roster: game icons in front of the other settings (merchant level, slots, quests, difficulty, Golden City, Titan Tower, Tomb, priority, quest booster, my heroes).
+
 ## v1.27.15 — 2026-12-03
 
 - Team & quests, « Theoretical team » and « Versatile roster »: game icons in front of the settings (level, classes, enchantment tier, seeds, transcendence, chest items, starforge, each class only once).
