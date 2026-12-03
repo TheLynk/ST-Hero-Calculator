@@ -1,6 +1,26 @@
 {
- "version": "1.27.4",
+ "version": "1.27.6",
  "entries": [
+  {
+   "v": "1.27.6",
+   "date": "2026-12-03",
+   "fr": [
+    "Correction d'affichage au lancement : la page restait visible pendant la lecture de l'horloge en ligne, avec des textes « %%icône%% » non remplacés. Elle s'affiche maintenant une fois prête."
+   ],
+   "en": [
+    "Display fix at start: the page was visible while the online clock was read, with « %%icon%% » texts not replaced yet. It now shows once ready."
+   ]
+  },
+  {
+   "v": "1.27.5",
+   "date": "2026-12-03",
+   "fr": [
+    "Héros, « Mes héros (presets) » : au-dessus de la liste, l'icône de chaque classe enregistrée (de base ou évoluée) avec son nombre de presets."
+   ],
+   "en": [
+    "Hero, « My heroes (presets) »: above the list, the icon of each saved class (base or promoted) with its number of presets."
+   ]
+  },
   {
    "v": "1.27.4",
    "date": "2026-12-03",

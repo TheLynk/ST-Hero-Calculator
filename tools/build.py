@@ -20,6 +20,7 @@ EN=[
 ('<h2>Mes héros (presets)</h2>','<h2>My heroes (presets)</h2>'),
 ("41 emplacements, comme le nombre maximum de héros dans Shop Titans. Un preset garde la classe, les réglages de gauche (niveau, qualité, graines, carte…), le build du mode manuel et les valeurs du jeu.","41 slots, like the maximum number of heroes in Shop Titans. A preset keeps the class, the settings on the left (level, quality, seeds, card…), the manual build and the game values."),
 ('class="sr">Emplacement</label>','class="sr">Slot</label>'),
+('aria-label="Classes enregistrées"','aria-label="Saved classes"'),
 ('placeholder="Nom du héros (ex. PartoutV2)" aria-label="Nom du héros"','placeholder="Hero name (e.g. PartoutV2)" aria-label="Hero name"'),
 ('>Enregistrer</button><button type="button" id="pLoad">Charger</button><button type="button" id="pDel">Supprimer</button><button type="button" id="pExp">Exporter tous</button><label class="fbtn">Importer<','>Save</button><button type="button" id="pLoad">Load</button><button type="button" id="pDel">Delete</button><button type="button" id="pExp">Export all</button><label class="fbtn">Import<'),
 ('Valeurs du jeu (pour comparer)','Game values (to compare)'),

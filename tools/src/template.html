@@ -123,7 +123,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
 @media (prefers-reduced-motion:reduce){.hero.calc .calcbar::before,.hero.calc .score .ui,.hero.calc .score>span,.hero.calc .sheet b,.hero.done .score>span{animation:none}}
 [hidden]{display:none!important} /* une classe avec display ne doit pas afficher un bloc caché */
 .preset{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel2)}
-.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.pcls{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}.pcls .pc{display:inline-flex;align-items:center;gap:4px}.pcls .pc b{font-size:14px}.pcls:empty{display:none}.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 @media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr)}}
 .prow input,.gvals input{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px;font:16px system-ui,sans-serif;min-height:40px}
 .gvals{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
@@ -145,7 +145,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
 <div id="changelog" class="card note clog" hidden></div>
 <div id="toolBar" class="databar update" role="status" aria-live="polite" hidden></div>
 <div id="dataBar" class="databar" role="status" aria-live="polite"></div>
-<main>
+<main hidden>
 <aside class="card">
   <h2>Héros</h2>
   <label for="obj">Objectif</label>
@@ -233,6 +233,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
       <div class="preset">
         <h2>Mes héros (presets)</h2>
         <p class="note">41 emplacements, comme le nombre maximum de héros dans Shop Titans. Un preset garde la classe, les réglages de gauche (niveau, qualité, graines, carte…), le build du mode manuel et les valeurs du jeu.</p>
+        <div class="pcls" id="pCls" aria-label="Classes enregistrées"></div>
         <div class="prow"><label for="pSlot" class="sr">Emplacement</label><select id="pSlot"></select><input id="pName" type="text" maxlength="40" placeholder="Nom du héros (ex. PartoutV2)" aria-label="Nom du héros"></div>
         <div class="mtools"><button type="button" id="pSave">Enregistrer</button><button type="button" id="pLoad">Charger</button><button type="button" id="pDel">Supprimer</button><button type="button" id="pExp">Exporter tous</button><label class="fbtn">Importer<input type="file" id="pImp" accept=".json,application/json" hidden></label></div>
         <div class="shot"><label class="fbtn acc" id="pShot">Créer depuis des captures<input type="file" id="pShotIn" accept="image/*" multiple hidden></label>
@@ -549,7 +550,10 @@ function psave(a){try{localStorage.setItem(PKEY,JSON.stringify(a));return true}c
 const SET_IDS=['obj','lvl','qual','trans','enchTier','sAtk','sDef','sHp','cardLv','bAtk','bDef','bHp'], SET_CHK=['star','srcCraft','srcChest','srcPrem'], GV_IDS=['gPow','gHp','gAtk','gDef','gEva','gEl'];
 function pfill(sel){const a=plist(),cur=sel!=null?sel:(+$('pSlot').value||0);
   $('pSlot').innerHTML=a.map((p,i)=>`<option value="${i}">${i+1}. ${p?esc(p.name||'?')+' · '+esc(nm(D.classes.find(c=>c.name===p.cls))||p.cls):'— vide —'}</option>`).join('');
-  $('pSlot').value=cur; const p=a[cur]; $('pName').value=p?p.name||'':'';}
+  $('pSlot').value=cur; const p=a[cur]; $('pName').value=p?p.name||'':'';
+  // classes enregistrées : icône + nombre de presets de cette classe (ordre de la liste des classes du jeu)
+  const n={};a.forEach(x=>{if(x&&x.cls) n[x.cls]=(n[x.cls]||0)+1});
+  $('pCls').innerHTML=D.classes.filter(c=>n[c.name]).map(c=>`<span class="pc" title="${esc(nm(c))} : ${n[c.name]}">${icoClass(c,30)}<b>${n[c.name]}</b></span>`).join('');}
 function pmsg(s){$('pMsg').textContent=s}
 $('pSlot').addEventListener('change',()=>pfill());
 $('pSave').addEventListener('click',()=>{
@@ -706,7 +710,7 @@ async function checkUpdate(manual){
     if(!current) showBar('missing');
     else if(v&&v!==current.sheetVersion) showBar('update',v);
     else showBar('ok');
-  }catch(e){ document.querySelector('main').hidden=!current;
+  }catch(e){ if(!current) document.querySelector('main').hidden=true;
 if(current) showBar('ok'); else showBar('missing'); if(manual) showBar('error',T.checkFail) }
 }
 {const C=/*CHANGELOG*/null, cl=document.getElementById('changelog'), vb=document.getElementById('verBtn');
@@ -718,9 +722,10 @@ const BUILD_DATE='/*BUILDDATE*/';
 if(current) (async()=>{
   const T=await onlineDate(BUILD_DATE);
   current=addRecent(current,GM,T.date);current.todayOnline=T.online;
-  try{startApp(current)}catch(e){console.error(e);current=null;showBar('error',TXT[LANG_UI].badData);document.querySelector('main').hidden=true}
+  try{startApp(current);document.querySelector('main').hidden=false}catch(e){console.error(e);current=null;showBar('error',TXT[LANG_UI].badData);document.querySelector('main').hidden=true}
 })();
-document.querySelector('main').hidden=!current;
+// la page reste cachée jusqu'à la fin de startApp (date en ligne puis mise en place) : sinon les textes « %%icône%% » non remplacés s'affichent un instant
+document.querySelector('main').hidden=true;
 if(current) showBar('ok'); else showBar('missing');
 // ===== Mise à jour de l'outil (GitHub) =====
 const REPO='TheLynk/ST-Hero-Calculator', TOOL_VERSION='/*VERSTR*/';

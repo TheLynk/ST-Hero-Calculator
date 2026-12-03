@@ -1,5 +1,13 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.6 — 2026-12-03
+
+- Correction d'affichage au lancement : la page restait visible pendant la lecture de l'horloge en ligne, avec des textes « %%icône%% » non remplacés. Elle s'affiche maintenant une fois prête.
+
+## v1.27.5 — 2026-12-03
+
+- Héros, « Mes héros (presets) » : au-dessus de la liste, l'icône de chaque classe enregistrée (de base ou évoluée) avec son nombre de presets.
+
 ## v1.27.4 — 2026-12-03
 
 - Quête éclair « Reine des drakes » (événement du Nouvel An lunaire) désactivée pour l'instant : elle n'apparaît plus dans le choix de quête, le calendrier ni le roster.

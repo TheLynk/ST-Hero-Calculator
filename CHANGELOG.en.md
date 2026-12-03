@@ -1,5 +1,13 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.6 — 2026-12-03
+
+- Display fix at start: the page was visible while the online clock was read, with « %%icon%% » texts not replaced yet. It now shows once ready.
+
+## v1.27.5 — 2026-12-03
+
+- Hero, « My heroes (presets) »: above the list, the icon of each saved class (base or promoted) with its number of presets.
+
 ## v1.27.4 — 2026-12-03
 
 - « Drake Queen » flash quest (Lunar New Year event) disabled for now: it no longer shows in the quest choice, the calendar or the roster.
