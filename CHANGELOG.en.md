@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.4 — 2026-12-03
+
+- « Drake Queen » flash quest (Lunar New Year event) disabled for now: it no longer shows in the quest choice, the calendar or the roster.
+
 ## v1.27.3 — 2026-12-03
 
 - « Bouffe-tout » flash quest removed: it came from the « Ghost SOS » event, which does not come back. It no longer shows in the quest choice, the calendar or the roster.

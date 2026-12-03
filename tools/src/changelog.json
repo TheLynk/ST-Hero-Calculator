@@ -1,6 +1,16 @@
 {
- "version": "1.27.3",
+ "version": "1.27.4",
  "entries": [
+  {
+   "v": "1.27.4",
+   "date": "2026-12-03",
+   "fr": [
+    "Quête éclair « Reine des drakes » (événement du Nouvel An lunaire) désactivée pour l'instant : elle n'apparaît plus dans le choix de quête, le calendrier ni le roster."
+   ],
+   "en": [
+    "« Drake Queen » flash quest (Lunar New Year event) disabled for now: it no longer shows in the quest choice, the calendar or the roster."
+   ]
+  },
   {
    "v": "1.27.3",
    "date": "2026-12-03",

@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.4 — 2026-12-03
+
+- Quête éclair « Reine des drakes » (événement du Nouvel An lunaire) désactivée pour l'instant : elle n'apparaît plus dans le choix de quête, le calendrier ni le roster.
+
 ## v1.27.3 — 2026-12-03
 
 - Quête éclair « Bouffe-tout » retirée : elle venait de l'événement « SoS fantôme », qui ne revient pas. Elle n'apparaît plus dans le choix de quête, le calendrier ni le roster.

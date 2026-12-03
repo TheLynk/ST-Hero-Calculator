@@ -128,8 +128,8 @@ function champStats(u,lvl,rank,reinf,titan,gear,seeds,par,card){
 // ----- interface -----
 let inited=false;
 // quêtes retirées du jeu (événement terminé, ne revient pas) : absentes du choix de quête, des recherches et du roster
-// slimer = Bouffe-tout, quête de l'événement « SoS fantôme »
-const RETIRED=new Set(['slimer']);
+// slimer = Bouffe-tout, quête de l'événement « SoS fantôme » ; cndragon = Reine des drakes, Nouvel An lunaire (désactivée pour l'instant, à remettre si l'événement revient)
+const RETIRED=new Set(['slimer','cndragon']);
 const QS=SD.quests.filter(q=>!RETIRED.has(q.f)), byFam={};QS.forEach(q=>(byFam[q.f]=byFam[q.f]||[]).push(q));
 const famList=Object.keys(byFam);
 const areaName=f=>L(SD.names[f]&&SD.names[f].area)||f;
