@@ -440,6 +440,16 @@ Natalya (Sorcelame niv. 39, compétences Chausse-trappes, Maître-archer, Filet 
 3. 🔶 La malédiction touche aussi les dégâts de zone (l'outil : oui, même % que l'ATQ).
 4. 🔶 Les modificateurs aléatoires de la Tombe (Puissant, Blindé, Embusqué…) ne sont pas encore simulés.
 
+### Test 25 — Comparaison avec les builds « HyperMax » de TitansDB (v1.23.0, 02/12/2026)
+
+21 classes promues, niveau 50 (captures TitansDB). L'outil fait aussi bien ou mieux sur 18 classes. À vérifier dans le jeu :
+1. 🔶 **Grand maître, critique des anneaux.** TitansDB affiche 99 % de critique avec 2 Baisers de Ronce. L'outil calcule 87 % avec les mêmes objets et compétences. TitansDB semble appliquer le bonus de la compétence innée (« +125 % de stats avec un anneau ») au critique des anneaux. Le code du jeu (`GetCriticalForItem`) ne l'applique que si la compétence a `affectSecStat`, et la compétence du Grand maître ne l'a pas. **Test :** un Grand maître avec 1 ou 2 anneaux à critique ; noter le critique de l'onglet Info.
+2. 🔶 **Seigneur : puissance ×1,05** (constante du jeu `adventurer_lord_innate_power_mult` = 0,05). TitansDB l'applique aussi. **Test :** la puissance d'un Seigneur dans le jeu, comparée à l'outil.
+3. 🔶 **Objets à deux armes** (ex. Pinces de Crabroyeur = Hache + Masse) : proposés aux classes qui acceptent l'un de ces types (code du jeu : `multiType`). Les compétences « Maître de la hache / masse… » comptent aussi ces objets (hypothèse).
+4. 🔶 **Écart de 0,3 % sur le Daimyo et l'Évêque** : mêmes objets, enchantements et compétences que TitansDB, mais l'ATQ de TitansDB est 0,3 % plus haute (Daimyo : 169 631 contre 169 142). Cause inconnue.
+5. 🔶 **Festoyeurs des Ténèbres** (deux armes, type Épée seulement, coffre de la Tombe) : l'outil les met sur le Daimyo, le Sensei et le Conquistador (Daimyo niv. 50 : 1 332 271 contre 1 208 321 chez TitansDB). TitansDB ne les utilise pas. **Test :** vérifier dans le jeu que le Daimyo peut les équiper.
+6. ✅ **Nouveaux objets absents du Google Sheet** : depuis la v1.24.0, l'outil les ajoute depuis les fichiers du jeu, le jour de leur sortie. Les 17 objets sortis au 03/12/2026 sont confirmés sur playshoptitans.com (Plans → Récent). 🔶 La source (pack / coffre / fabrication) vient du champ `excl` du jeu ; pour 8 des 54 objets récents déjà dans le Sheet, le Sheet classe autrement.
+
 ## Lecture des captures (import)
 
 | # | Test | Quoi envoyer |

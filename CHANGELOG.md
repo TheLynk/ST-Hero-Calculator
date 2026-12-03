@@ -1,5 +1,22 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.24.0 — 2026-12-03
+
+- Objets récents absents du Google Sheet : l'outil les ajoute lui-même, avec leurs stats lues dans les fichiers du jeu (v26.12.0). Le Sheet a été rempli avec le jeu v26.11.0.
+- 17 objets sont déjà sortis et confirmés sur le site officiel (Plans → Récent), par exemple l'Arsenal d'Ivoire, le Petit Abaddon, l'Armure nacrée et le chant d'aura « Présence du monde souterrain ».
+- Les objets à venir (ex. Ratatouille le 04/12, Fusil nacré le 25/12) apparaissent seuls le jour de leur sortie, selon la date de l'ordinateur. Quand le Sheet les ajoute, l'outil garde ceux du Sheet.
+- Mode manuel : ces objets portent la mention « nouveau (fichiers du jeu) ».
+- Les données changent : relancez precalcul.bat. Chaque nouvelle sortie change aussi les données ; sans nouveau pré-calcul, la page recalcule les builds.
+
+## v1.23.0 — 2026-12-02
+
+- Comparaison avec les 21 builds « HyperMax » de TitansDB (niveau 50). Quatre corrections :
+- Objets à deux armes (« Dual Wield », 20 objets, ex. Pinces de Crabroyeur, Festoyeurs des Ténèbres) : ils n'étaient proposés à aucune classe. Ils vont maintenant dans l'emplacement d'arme des classes qui acceptent un de leurs types (Hache, Masse, Épée, Dague), comme dans le jeu. Mode manuel compris.
+- Seigneur : sa compétence innée donne +5 % de puissance (constante du jeu), comme le Chevalier de la mort (+10 %).
+- Recherche du meilleur build : nouveau départ « attaque seule ». Sans lui, la recherche glissait vers un build défense. Mercenaire niv. 50 : 750 221 → 794 767 ; Sensei niv. 50 : 1 480 473 → 1 505 340.
+- Recherche : finition qui change une compétence et les enchantements des mêmes objets en même temps (Chevalier de la mort niv. 50 : 1 118 739 → 1 119 983). Le calcul prend environ 20 % de temps en plus.
+- La formule change (f21) : relancez precalcul.bat pour mettre à jour les builds pré-calculés.
+
 ## v1.22.3 — 2026-12-02
 
 - precalcul.bat : correction d'un blocage. Après la ligne « builds 168 », le calcul ne se fermait pas (un cœur de calcul restait ouvert). L'étape 2/2 (construction des pages et de precomp.js) ne démarrait donc jamais. Le calcul se ferme maintenant tout seul.

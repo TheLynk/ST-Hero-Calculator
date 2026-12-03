@@ -383,7 +383,7 @@ window.STC_pick=(name)=>{const c=D.classes.find(x=>x.name===name);curBase=c.prom
 
 // cœur du calcul : core.js (même code pour la page, les Web Workers et le pré-calcul Node.js)
 const CORE=stcCore(D);
-const {FORMULA,srcOk,maxTierFor,affList,elemBonus,itemBase,ELEM_BY_NAME,STATK,parseEffect,eligible,FAMS,bestTier,dblFx,evaluate,powerOf,buildOptions,chooseSkills,optimise,AM,gearCtx,pickOf,EMPTY_IT,makePick,packBuild,unpackBuild,optStarts,optimiseBuild,makeCtxFrom,settingsKeyOf}=CORE;
+const {fitsSlot,FORMULA,srcOk,maxTierFor,affList,elemBonus,itemBase,ELEM_BY_NAME,STATK,parseEffect,eligible,FAMS,bestTier,dblFx,evaluate,powerOf,buildOptions,chooseSkills,optimise,AM,gearCtx,pickOf,EMPTY_IT,makePick,packBuild,unpackBuild,optStarts,optimiseBuild,makeCtxFrom,settingsKeyOf}=CORE;
 let timer=null;
 let tok=0;
 function schedule(){clearTimeout(timer);const my=++tok;$('busy').textContent='Calcul en cours…';const h=$('heroCard');h.classList.remove('done');h.classList.add('calc');
@@ -506,7 +506,7 @@ function renderManual(){
     const QL=[['1','q_common','Normale'],['1.25','q_uncommon','Supérieure'],['1.5','q_flawless','Impeccable'],['2','q_epic','Épique'],['3','q_legendary','Légendaire']];
     const qa=QL.find(x=>+x[0]===+qN)||QL[4];
     const qSel=`<span class="mq">${ui(qa[1],26)}<select data-k="q" data-i="${i}" aria-label="Qualité">${QL.map(([v,,l])=>opt(v,l,+v===+qN)).join('')}</select></span>`;
-    const list=D.items.filter(x=>types.includes(x.type)&&(x.tier<=ctx.maxT||x.name===iN)).sort((a,b)=>b.tier-a.tier||nm(a).localeCompare(nm(b)));
+    const list=D.items.filter(x=>fitsSlot(x,types)&&(x.tier<=ctx.maxT||x.name===iN)).sort((a,b)=>b.tier-a.tier||nm(a).localeCompare(nm(b)));
     const eSel=!it?'<select disabled aria-label="Élément"><option>—</option></select>':it.builtElem?`<select disabled><option>${esc(nm(ENCH[it.builtElem])||it.builtElem)} (intégré)</option></select>`
       :`<select data-k="e" data-i="${i}" aria-label="Élément">${opt('','— Aucun élément —',!eN)}${elems.map(e=>opt(e.name,`${nm(e)} · T${e.tier} · ${ELFR[e.element]||e.element}`,e.name===eN)).join('')}</select>`;
     const sSel=!it?'<select disabled aria-label="Esprit"><option>—</option></select>':it.builtSpirit?`<select disabled><option>${esc(nm(ENCH[it.builtSpirit])||it.builtSpirit)} (intégré)</option></select>`
@@ -514,7 +514,7 @@ function renderManual(){
     const tv=tN==null?'':String(tN),fv=fN==null?'':String(fN);
     const tSel=`<select data-k="tr" data-i="${i}" aria-label="Transcendance de l'objet ${i+1}" title="Transcendance de cet objet">${opt('',`Transc. : réglage (${ctx.trans})`,tv==='')}${['0','1','2','3'].map(v=>opt(v,v==='0'?'Transc. : aucune':'Transc. : palier '+v,tv===v)).join('')}</select>`;
     const fSel=`<select data-k="sf" data-i="${i}" aria-label="Starforge de l'objet ${i+1}" title="Starforge de cet objet">${opt('',`Starforge : réglage (${ctx.star?'oui':'non'})`,fv==='')}${opt('1','Starforge : oui',fv==='1')}${opt('0','Starforge : non',fv==='0')}</select>`;
-    return `<div class="mrow">${(it&&icoItem(it,40))||'<span class="mempty" aria-hidden="true"></span>'}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}${x.tier>ctx.maxT?' · tier trop haut':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
+    return `<div class="mrow">${(it&&icoItem(it,40))||'<span class="mempty" aria-hidden="true"></span>'}<select data-k="it" data-i="${i}" aria-label="Objet ${i+1}">${opt('','— Aucun objet —',!iN)}${list.map(x=>{const o=opt(x.name,`${nm(x)} · ${typ(x.type)} · T${x.tier}${x.relic?' · relique':''}${x.gf?' · nouveau (fichiers du jeu)':''}${x.tier>ctx.maxT?' · tier trop haut':''}`,x.name===iN);return x.relic&&x.name!==iN&&othRel?o.replace('<option ','<option disabled title="Une seule relique par héros" '):o}).join('')}</select>${qSel}${eSel}${sSel}<span class="mts">${tSel}${fSel}</span></div>`;
   }).join('');
   const fams=ctx.fams;
   const inn=bestShown.R.inn;
@@ -610,7 +610,7 @@ function tdbParse(txt){
     const g=[];
     for(let k=0;k<6;k++){
       const m=/^(.*?) \((?:[^()]*)\) - T(\d+)$/.exec(p[9+k]||'')||/^(.*?) - T(\d+)$/.exec(p[9+k]||'');let n=m?m[1].trim():strip(p[9+k]);
-      let it=ITEM[n]||D.items.find(x=>x.name.startsWith(n)&&cls.slots[k]&&cls.slots[k].includes(x.type));if(it) n=it.name;
+      let it=ITEM[n]||D.items.find(x=>x.name.startsWith(n)&&cls.slots[k]&&fitsSlot(x,cls.slots[k]));if(it) n=it.name;
       const et=/Tier (\d+)/.exec(p[21+k]||''),eEl=p[41+k];
       const en=et&&eEl&&!(it&&it.builtElem)?(D.enchants.find(x=>x.kind==='element'&&x.element===eEl&&x.tier===+et[1])||{}).name||'':'';
       const sp=it&&it.builtSpirit?'':strip(p[27+k]);

@@ -1,5 +1,22 @@
 # Changelog — ST Hero Calculator
 
+## v1.24.0 — 2026-12-03
+
+- Recent items missing from the Google Sheet: the tool now adds them itself, with their stats read from the game files (v26.12.0). The Sheet was filled with game v26.11.0.
+- 17 items are already out and confirmed on the official site (Blueprints → Recent), e.g. Ivory Arsenal, Lesser Abaddon, Pearlescent Armor and the « Underworld Presence » aurasong.
+- Upcoming items (e.g. Ratatouille on 04/12, Pearlescent Rifle on 25/12) appear by themselves on their release day, from the computer date. When the Sheet adds them, the tool keeps the Sheet ones.
+- Manual mode: these items show « new (game files) ».
+- The data changes: run precalcul.bat again. Each new release also changes the data; without a new precompute, the page computes the builds again.
+
+## v1.23.0 — 2026-12-02
+
+- Comparison with the 21 TitansDB « HyperMax » builds (level 50). Four fixes:
+- Dual wield items (20 items, e.g. Crushtacean Pincers, Feasters of Unlight): no class got them. They now go in the weapon slot of the classes that accept one of their types (Axe, Mace, Sword, Dagger), as in the game. Manual mode included.
+- Lord: its innate skill gives +5% power (game constant), like the Death Knight (+10%).
+- Best build search: new « attack only » start. Without it, the search drifted to a defense build. Mercenary lv 50: 750,221 → 794,767; Sensei lv 50: 1,480,473 → 1,505,340.
+- Search: final step that changes one skill and the enchantments of the same items together (Death Knight lv 50: 1,118,739 → 1,119,983). The computation takes about 20% more time.
+- The formula changes (f21): run precalcul.bat again to update the precomputed builds.
+
 ## v1.22.3 — 2026-12-02
 
 - precalcul.bat: fixed a hang. After the « builds 168 » line, the computation did not close (one computing core stayed open). So step 2/2 (building the pages and precomp.js) never started. The computation now closes by itself.

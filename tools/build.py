@@ -74,6 +74,7 @@ EN=[
 ("' · tier trop haut'","' · tier too high'"),
 ("`Attention : objet au-dessus du tier max du niveau (T${ctx.maxT}). `","`Warning: item above the max tier for this level (T${ctx.maxT}). `"),
 ("x.relic?' · relique':''","x.relic?' · relic':''"),
+("x.gf?' · nouveau (fichiers du jeu)':''","x.gf?' · new (game files)':''"),
 ("title=\"Une seule relique par héros\"","title=\"Only one relic per hero\""),
 ('<select disabled aria-label="Élément"><option>','<select disabled aria-label="Element"><option>'),
 ('<select disabled aria-label="Esprit"><option>','<select disabled aria-label="Spirit"><option>'),

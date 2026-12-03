@@ -106,7 +106,11 @@ function dataVersion(D){
   return ((h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0')).slice(0,12);
 }
 function enrich(D,GM){ // noms FR, images (données du jeu)
-  for(const i of D.items.concat(D.enchants)){const g=GM.items[i.name];if(g){i.uid=g.uid;i.fr=g.fr;if(g.img!=null) i.img=g.img;if(g.relic) i.relic=1;if(g.chest) i.chest=g.chest;if(g.chestBon) i.chestBon=g.chestBon}}
+  // objets récents absents du Google Sheet : ajoutés depuis les fichiers du jeu le jour de leur sortie (date locale), tant que le Sheet ne les a pas
+  {const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+   const have=new Set(D.items.map(i=>(GM.items[i.name]||{}).uid).filter(Boolean));
+   for(const x of GM.extra||[]){const u=(GM.items[x.name]||{}).uid;if(u&&!have.has(u)&&x.rel<=today){D.items.push({...x,unlock:'',gf:x.rel});have.add(u)}}}
+  for(const i of D.items.concat(D.enchants)){const g=GM.items[i.name];if(g){i.uid=g.uid;i.fr=g.fr;if(g.img!=null) i.img=g.img;if(g.relic) i.relic=1;if(g.chest) i.chest=g.chest;if(g.chestBon) i.chestBon=g.chestBon;if(g.mt) i.mt=g.mt}}
   for(const c of D.classes){const u=GM.alias[c.name]||c.name.toLowerCase().replace(/ /g,''),g=GM.classes[u];if(g){c.uid=u;c.fr=g.fr||c.name;if(g.icon!=null) c.icon=g.icon}}
   for(const s of D.skills){const g=GM.skills[s.name];if(g){s.fam=g.fam;s.fr=g.fr}}
   D.typeFr=GM.typeFr; return D;

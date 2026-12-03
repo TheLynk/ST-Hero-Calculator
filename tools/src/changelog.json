@@ -1,6 +1,44 @@
 {
- "version": "1.22.3",
+ "version": "1.24.0",
  "entries": [
+  {
+   "v": "1.24.0",
+   "date": "2026-12-03",
+   "fr": [
+    "Objets récents absents du Google Sheet : l'outil les ajoute lui-même, avec leurs stats lues dans les fichiers du jeu (v26.12.0). Le Sheet a été rempli avec le jeu v26.11.0.",
+    "17 objets sont déjà sortis et confirmés sur le site officiel (Plans → Récent), par exemple l'Arsenal d'Ivoire, le Petit Abaddon, l'Armure nacrée et le chant d'aura « Présence du monde souterrain ».",
+    "Les objets à venir (ex. Ratatouille le 04/12, Fusil nacré le 25/12) apparaissent seuls le jour de leur sortie, selon la date de l'ordinateur. Quand le Sheet les ajoute, l'outil garde ceux du Sheet.",
+    "Mode manuel : ces objets portent la mention « nouveau (fichiers du jeu) ».",
+    "Les données changent : relancez precalcul.bat. Chaque nouvelle sortie change aussi les données ; sans nouveau pré-calcul, la page recalcule les builds."
+   ],
+   "en": [
+    "Recent items missing from the Google Sheet: the tool now adds them itself, with their stats read from the game files (v26.12.0). The Sheet was filled with game v26.11.0.",
+    "17 items are already out and confirmed on the official site (Blueprints → Recent), e.g. Ivory Arsenal, Lesser Abaddon, Pearlescent Armor and the « Underworld Presence » aurasong.",
+    "Upcoming items (e.g. Ratatouille on 04/12, Pearlescent Rifle on 25/12) appear by themselves on their release day, from the computer date. When the Sheet adds them, the tool keeps the Sheet ones.",
+    "Manual mode: these items show « new (game files) ».",
+    "The data changes: run precalcul.bat again. Each new release also changes the data; without a new precompute, the page computes the builds again."
+   ]
+  },
+  {
+   "v": "1.23.0",
+   "date": "2026-12-02",
+   "fr": [
+    "Comparaison avec les 21 builds « HyperMax » de TitansDB (niveau 50). Quatre corrections :",
+    "Objets à deux armes (« Dual Wield », 20 objets, ex. Pinces de Crabroyeur, Festoyeurs des Ténèbres) : ils n'étaient proposés à aucune classe. Ils vont maintenant dans l'emplacement d'arme des classes qui acceptent un de leurs types (Hache, Masse, Épée, Dague), comme dans le jeu. Mode manuel compris.",
+    "Seigneur : sa compétence innée donne +5 % de puissance (constante du jeu), comme le Chevalier de la mort (+10 %).",
+    "Recherche du meilleur build : nouveau départ « attaque seule ». Sans lui, la recherche glissait vers un build défense. Mercenaire niv. 50 : 750 221 → 794 767 ; Sensei niv. 50 : 1 480 473 → 1 505 340.",
+    "Recherche : finition qui change une compétence et les enchantements des mêmes objets en même temps (Chevalier de la mort niv. 50 : 1 118 739 → 1 119 983). Le calcul prend environ 20 % de temps en plus.",
+    "La formule change (f21) : relancez precalcul.bat pour mettre à jour les builds pré-calculés."
+   ],
+   "en": [
+    "Comparison with the 21 TitansDB « HyperMax » builds (level 50). Four fixes:",
+    "Dual wield items (20 items, e.g. Crushtacean Pincers, Feasters of Unlight): no class got them. They now go in the weapon slot of the classes that accept one of their types (Axe, Mace, Sword, Dagger), as in the game. Manual mode included.",
+    "Lord: its innate skill gives +5% power (game constant), like the Death Knight (+10%).",
+    "Best build search: new « attack only » start. Without it, the search drifted to a defense build. Mercenary lv 50: 750,221 → 794,767; Sensei lv 50: 1,480,473 → 1,505,340.",
+    "Search: final step that changes one skill and the enchantments of the same items together (Death Knight lv 50: 1,118,739 → 1,119,983). The computation takes about 20% more time.",
+    "The formula changes (f21): run precalcul.bat again to update the precomputed builds."
+   ]
+  },
   {
    "v": "1.22.3",
    "date": "2026-12-02",

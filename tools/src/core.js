@@ -2,8 +2,10 @@
 // Utilisé par la page, par les Web Workers (calcul en parallèle) et par le pré-calcul Node.js (tools/precompute.js).
 // stcCore(D) : D = données du Google Sheet enrichies (sheet.js : enrich). Renvoie les fonctions de calcul.
 function stcCore(D){
-const FORMULA='f20'; // à changer quand une formule de calcul change (invalide les builds stockés)
+const FORMULA='f21'; // à changer quand une formule de calcul change (invalide les builds stockés)
 const ITEM=Object.fromEntries(D.items.map(e=>[e.name,e])), ENCH=Object.fromEntries(D.enchants.map(e=>[e.name,e])), ITEM_TYPES=new Set(D.items.map(i=>i.type));
+// un objet va dans un emplacement si son type, ou un de ses types d'armes à deux mains (mt, objets « Dual Wield »), y est accepté (jeu : Item.multiType)
+const fitsSlot=(it,types)=>types.includes(it.type)||!!(it.mt&&it.mt.some(t=>types.includes(t)));
 const pct = v => v>1?v/100:v; // "30" -> 0.30, 0.3 -> 0.3
 function srcOk(s,ctx){const r=ctx&&ctx.src||{craft:true,chest:true,premium:true};return (s==='craft'&&r.craft)||(s==='chest'&&r.chest)||(s==='premium'&&r.premium)}
 function maxTierFor(l){const r=D.levels.find(x=>x.level===l);return r?r.maxTier:16}
@@ -104,7 +106,7 @@ function evaluate(ctx,picks,skillFams,fast){
     if(off.has(p)){disp.push({atk:0,def:0,hp:0,off:1});continue}
     if(T.noWeapon&&p===picks[0]) continue;
     let b=1+T.itemP/100+(p.selfP||0)/100+(quiv&&p.it.type==='Bow'?0.3:0)+chB.reduce((a,c)=>a+(p.it.chest&&p.it.chest.includes(c[0])?c[1]/100:0),0), ba=0,bd=0,bh=0; const bm=p.it.builtElem?1+T.innateElP/100:1; // Sorceguerre : ×1,5 sur tout le bonus (vérifié en jeu)
-    for(const c of conds) if(c.types.includes(p.it.type)){
+    for(const c of conds) if(fitsSlot(p.it,c.types)){
       if(c.itemP) b+=c.itemP/100;
       else if(c.stat==='Attack') ba+=c.v/100; else if(c.stat==='Defense') bd+=c.v/100; else if(c.stat==='Health') bh+=c.v/100;
     }
@@ -127,7 +129,7 @@ function evaluate(ctx,picks,skillFams,fast){
   const pp={n:cls.name,inn,atkPw,defPw,hp,crit,cm,eva,threat,aMod:1+T.atkP/100+cAtk};
   const {power,ap,dp,nEva}=powerOf(pp);
   const nRel=picks.reduce((a,p)=>a+(p.it.relic?1:0),0); // une seule relique par héros (code du jeu : GetCurrentArtifact)
-  const score=(ctx.obj==='threat'? threat*1e9+power : power)-(nRel>1?(nRel-1)*1e15:0);
+  const score=(ctx.atkOnly? ap : ctx.obj==='threat'? threat*1e9+power : power)-(nRel>1?(nRel-1)*1e15:0); // atkOnly : phase « attaque seule » de la recherche
   if(fast) return {score};
   return {score,power,pp,critSet,evaSet,ap,dp,atk,def,hp,crit,cm,eva,evaShow:eva+nEva,threat,el,anyEl,inn,skills,T,disp,ia,id,ih,aBr,dBr:1+T.defP/100,off:picks.map(p=>off.has(p))};
 }
@@ -163,7 +165,10 @@ function powerOf(P,Q){
   const exm=inn&&/defeat any enemy below (\d+)% HP/i.exec(inn.effect||'');
   // Chronomancien : 2e essai de la quête → puissance ×1,10 (constante adventurer_chronomancer_innate_power_mult = 0,1 ; vérifié sur Denam : 48 252 × 1,1 = 53 077, jeu 53 074)
   const chm=n==='Chronomancer'&&inn?0.1:0;
-  const power=(ap+dp)*(pbm?1+pbm[1]/100:1+chm)*(exm?1+exm[1]/100:1);
+  // Seigneur : « protège un allié d'une attaque mortelle » → puissance ×1,05 (constante adventurer_lord_innate_power_mult = 0,05 ;
+  // TitansDB : Seigneur niv. 50, 946 200 avec ces stats, soit le calcul sans bonus × 1,05)
+  const lom=n==='Lord'&&inn?0.05:0;
+  const power=(ap+dp)*(pbm?1+pbm[1]/100:1+chm)*(exm?1+exm[1]/100:1)*(1+lom);
   return {power,ap,dp,nEva};
 }
 
@@ -197,7 +202,7 @@ function buildOptions(ctx){
   return cls.slots.map(types=>{
     const opts=[];
     for(const it of D.items){
-      if(!types.includes(it.type)||it.tier>maxT||!srcOk(it.source,ctx)) continue;
+      if(!fitsSlot(it,types)||it.tier>maxT||!srcOk(it.source,ctx)) continue;
       const aff=affList(it.elemAff);
       // éléments : garder les meilleurs choix distincts
       let ech=[];
@@ -344,12 +349,32 @@ function optStarts(ctx){
   // (chemin de recherche différent : ex. Daimyo niv. 100, l'un ou l'autre trouve le meilleur selon les réglages)
   return {opts,starts,full:[{s:atkStart},{s:atkStart,greedy:true}].concat(chestStarts.map(c=>({s:c})))};
 }
+// finition : changer une compétence et, en même temps, les éléments et esprits des mêmes objets.
+// La recherche change les compétences OU les enchantements, jamais les deux ensemble
+// (ex. Chevalier de la mort niv. 50 : Tout naturel → Attaque puissante avec d'autres esprits : 1 118 739 → 1 119 983)
+function polish(ctx,opts,B){
+  const same=opts.map((o,k)=>o.filter(x=>x.it===B.picks[k].it));let top=B;
+  for(let i=0;i<B.skills.length;i++) for(const f of ctx.fams){
+    if(B.skills.includes(f)) continue;
+    const sk=B.skills.slice();sk[i]=f;const picks=B.picks.slice();let cur=evaluate(ctx,picks,sk,true).score;
+    for(let r=0;r<2;r++){let imp=false;
+      for(let k=0;k<same.length;k++){let bi=picks[k];for(const o of same[k]){picks[k]=o;const v=evaluate(ctx,picks,sk,true).score;if(v>cur+1e-9){cur=v;bi=o;imp=true}}picks[k]=bi}
+      if(!imp) break}
+    if(cur>top.score+1e-9) top={picks,skills:sk,score:cur};
+  }
+  if(top===B) return B;
+  const r=optimise(ctx,opts,top.picks,true,8);return r.score>top.score?r:top;
+}
 function optimiseBuild(ctx){
   const S=optStarts(ctx);if(!S) return null;const {opts,starts,full}=S;
   let best=null;
   const quick=starts.map(s=>optimise(ctx,opts,s,false,1)).sort((a,b)=>b.score-a.score);
-  for(const q of quick.slice(0,2).map(x=>({s:x.picks})).concat(full)){const r=optimise(ctx,opts,q.s,true,8,!!q.greedy);if(!best||r.score>best.score)best=r}
-  return best;
+  // départ « attaque seule » : d'abord le meilleur build pour la part attaque de la puissance (objets + compétences),
+  // puis la recherche normale. Sinon la recherche glisse vers un build défense, un pas à la fois
+  // (ex. Mercenaire niv. 50 : build défense 750 221 ; build attaque avec Faux de l'Étalon 792 086, comme TitansDB)
+  const atk=optimise({...ctx,atkOnly:true},opts,S.full[0].s,false,4);
+  for(const q of quick.slice(0,2).map(x=>({s:x.picks})).concat(full,[{s:atk.picks}])){const r=optimise(ctx,opts,q.s,true,8,!!q.greedy);if(!best||r.score>best.score)best=r}
+  return polish(ctx,opts,best);
 }
 // contexte de calcul à partir de réglages simples (page, Web Worker ou Node.js)
 // p : {cls (nom), lvl, bAtk, bDef, bHp ('' = estimation), sAtk, sDef, sHp, cardLv, trans, star, qual, enchTier, obj, src:{craft,chest,premium}}
@@ -372,7 +397,7 @@ function makeCtxFrom(p){
 }
 // clé d'un résultat stocké (mêmes champs que les versions précédentes : les builds pré-calculés restent valides)
 function settingsKeyOf(ctx){return JSON.stringify([ctx.cls.name,ctx.obj,ctx.lvl,ctx.q,ctx.trans,ctx.star,ctx.eT,ctx.goldWild,ctx.src.craft,ctx.src.chest,ctx.src.premium,ctx.base,ctx.card,ctx.cardLv])}
-return {FORMULA,ITEM,srcOk,maxTierFor,affList,elemBonus,itemBase,ELEM_BY_NAME,STATK,parseEffect,eligible,FAMS,bestTier,dblFx,evaluate,powerOf,buildOptions,chooseSkills,optimise,AM,gearCtx,pickOf,EMPTY_IT,makePick,packBuild,unpackBuild,optStarts,optimiseBuild,makeCtxFrom,settingsKeyOf,
+return {fitsSlot,FORMULA,ITEM,srcOk,maxTierFor,affList,elemBonus,itemBase,ELEM_BY_NAME,STATK,parseEffect,eligible,FAMS,bestTier,dblFx,evaluate,powerOf,buildOptions,chooseSkills,optimise,AM,gearCtx,pickOf,EMPTY_IT,makePick,packBuild,unpackBuild,optStarts,optimiseBuild,makeCtxFrom,settingsKeyOf,
   setModes:(u,c,bi)=>{if(u!=null) UPMODE=u;if(c!=null) CONDMODE=c;if(bi!=null) BIMODE=bi},modes:()=>({u:UPMODE,c:CONDMODE,b:BIMODE})};
 }
 if(typeof module!=='undefined') module.exports={stcCore};
