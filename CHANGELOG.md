@@ -1,5 +1,13 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.8 — 2026-12-03
+
+- Héros, « Toutes les stats » : chaque stat a son icône du jeu (puissance, menace, ATQ, DEF, PV, critique, esquive).
+
+## v1.27.7 — 2026-12-03
+
+- Lancement : une animation « Chargement de l'outil… » s'affiche pendant que la page se prépare.
+
 ## v1.27.6 — 2026-12-03
 
 - Correction d'affichage au lancement : la page restait visible pendant la lecture de l'horloge en ligne, avec des textes « %%icône%% » non remplacés. Elle s'affiche maintenant une fois prête.

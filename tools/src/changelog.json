@@ -1,6 +1,26 @@
 {
- "version": "1.27.6",
+ "version": "1.27.8",
  "entries": [
+  {
+   "v": "1.27.8",
+   "date": "2026-12-03",
+   "fr": [
+    "Héros, « Toutes les stats » : chaque stat a son icône du jeu (puissance, menace, ATQ, DEF, PV, critique, esquive)."
+   ],
+   "en": [
+    "Hero, « All stats »: each stat has its game icon (power, threat, ATK, DEF, HP, crit, evasion)."
+   ]
+  },
+  {
+   "v": "1.27.7",
+   "date": "2026-12-03",
+   "fr": [
+    "Lancement : une animation « Chargement de l'outil… » s'affiche pendant que la page se prépare."
+   ],
+   "en": [
+    "Start: a « Loading the tool… » animation shows while the page gets ready."
+   ]
+  },
   {
    "v": "1.27.6",
    "date": "2026-12-03",

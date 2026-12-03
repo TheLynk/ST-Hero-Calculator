@@ -123,7 +123,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
 @media (prefers-reduced-motion:reduce){.hero.calc .calcbar::before,.hero.calc .score .ui,.hero.calc .score>span,.hero.calc .sheet b,.hero.done .score>span{animation:none}}
 [hidden]{display:none!important} /* une classe avec display ne doit pas afficher un bloc caché */
 .preset{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel2)}
-.pcls{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}.pcls .pc{display:inline-flex;align-items:center;gap:4px}.pcls .pc b{font-size:14px}.pcls:empty{display:none}.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.boot{display:flex;flex-direction:column;align-items:center;gap:14px;padding:70px 20px;color:var(--mut);font-size:15px}.boot[hidden]{display:none}.bspin{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:var(--acc,#f5b83d);animation:bspin .8s linear infinite}@keyframes bspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.bspin{animation-duration:2.4s}}.stat .sth{display:flex;align-items:center;gap:5px}.pcls{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 8px}.pcls .pc{display:inline-flex;align-items:center;gap:4px}.pcls .pc b{font-size:14px}.pcls:empty{display:none}.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 @media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr)}}
 .prow input,.gvals input{width:100%;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:8px;font:16px system-ui,sans-serif;min-height:40px}
 .gvals{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
@@ -145,6 +145,7 @@ details.man>summary{cursor:pointer;font-weight:700;color:var(--txt);min-height:3
 <div id="changelog" class="card note clog" hidden></div>
 <div id="toolBar" class="databar update" role="status" aria-live="polite" hidden></div>
 <div id="dataBar" class="databar" role="status" aria-live="polite"></div>
+<div id="boot" class="boot" role="status" aria-live="polite"><span class="bspin" aria-hidden="true"></span><span>Chargement de l’outil…</span></div>
 <main hidden>
 <aside class="card">
   <h2>Héros</h2>
@@ -486,8 +487,12 @@ function render(ctx,B){
   $('skills').innerHTML=rows.join('');
   $('skillNote').textContent=`${ctx.nSlots} emplacement(s) de compétence au niveau ${lvl}. Le rang de chaque compétence dépend de la valeur d'élément (${R.el}).`;
   bestShown={ctx,B,R}; renderManual();
-  $('stats').innerHTML=[['Puissance',fs(R.power)],['Menace',fr(R.threat)],['ATK',fs(R.atk)],['DEF',fs(R.def)],['PV',fs(R.hp)],['Crit %',R.crit.toFixed(0)],['Mult. crit',R.cm.toFixed(2)+'x'],['Esquive %',R.eva.toFixed(0)]]
-    .map(([k,v])=>`<div class="stat"><div>${k}</div><b>${v}</b></div>`).join('');
+  renderStats(R);
+}
+// « Toutes les stats » ; icônes critique et menace : atlas de l'onglet Équipe (window.STC_ta, prêt après team.js → nouvel affichage à ce moment)
+function renderStats(R){const tI=n=>window.STC_ta?window.STC_ta(n,18):'';
+  $('stats').innerHTML=[[ui('power',18),'Puissance',fs(R.power)],[tI('icon_tomb_modifier_hate'),'Menace',fr(R.threat)],[ui('atk',18),'ATK',fs(R.atk)],[ui('defense',18),'DEF',fs(R.def)],[ui('hp',18),'PV',fs(R.hp)],[tI('icon_global_critchance'),'Crit %',R.crit.toFixed(0)],[tI('icon_global_critchance'),'Mult. crit',R.cm.toFixed(2)+'x'],[ui('eva',18),'Esquive %',R.eva.toFixed(0)]]
+    .map(([i,k,v])=>`<div class="stat"><div class="sth">${i}${k}</div><b>${v}</b></div>`).join('');
 }
 window.STC={D,parseEffect,FAMS,evaluate,evalBuild,makeCtx,makePick,setMode:m=>CORE.setModes(m),setCond:m=>CORE.setModes(null,m),setBI:m=>CORE.setModes(null,null,m)};
 // ===== Mode manuel =====
@@ -711,6 +716,7 @@ async function checkUpdate(manual){
     else if(v&&v!==current.sheetVersion) showBar('update',v);
     else showBar('ok');
   }catch(e){ if(!current) document.querySelector('main').hidden=true;
+if(!current) document.getElementById('boot').hidden=true; // pas de données : la barre du haut propose le téléchargement
 if(current) showBar('ok'); else showBar('missing'); if(manual) showBar('error',T.checkFail) }
 }
 {const C=/*CHANGELOG*/null, cl=document.getElementById('changelog'), vb=document.getElementById('verBtn');
@@ -723,6 +729,7 @@ if(current) (async()=>{
   const T=await onlineDate(BUILD_DATE);
   current=addRecent(current,GM,T.date);current.todayOnline=T.online;
   try{startApp(current);document.querySelector('main').hidden=false}catch(e){console.error(e);current=null;showBar('error',TXT[LANG_UI].badData);document.querySelector('main').hidden=true}
+  document.getElementById('boot').hidden=true;
 })();
 // la page reste cachée jusqu'à la fin de startApp (date en ligne puis mise en place) : sinon les textes « %%icône%% » non remplacés s'affichent un instant
 document.querySelector('main').hidden=true;

@@ -21,6 +21,7 @@ EN=[
 ("41 emplacements, comme le nombre maximum de héros dans Shop Titans. Un preset garde la classe, les réglages de gauche (niveau, qualité, graines, carte…), le build du mode manuel et les valeurs du jeu.","41 slots, like the maximum number of heroes in Shop Titans. A preset keeps the class, the settings on the left (level, quality, seeds, card…), the manual build and the game values."),
 ('class="sr">Emplacement</label>','class="sr">Slot</label>'),
 ('aria-label="Classes enregistrées"','aria-label="Saved classes"'),
+('<span>Chargement de l’outil…</span>','<span>Loading the tool…</span>'),
 ('placeholder="Nom du héros (ex. PartoutV2)" aria-label="Nom du héros"','placeholder="Hero name (e.g. PartoutV2)" aria-label="Hero name"'),
 ('>Enregistrer</button><button type="button" id="pLoad">Charger</button><button type="button" id="pDel">Supprimer</button><button type="button" id="pExp">Exporter tous</button><label class="fbtn">Importer<','>Save</button><button type="button" id="pLoad">Load</button><button type="button" id="pDel">Delete</button><button type="button" id="pExp">Export all</button><label class="fbtn">Import<'),
 ('Valeurs du jeu (pour comparer)','Game values (to compare)'),
@@ -175,8 +176,8 @@ EN=[
 ("<tr><td>Innée</td>","<tr><td>Innate</td>"),("<tr><td>Compétence ${i+1}</td>","<tr><td>Skill ${i+1}</td>"),
 ("`${ctx.nSlots} emplacement(s) de compétence au niveau ${lvl}. Le rang de chaque compétence dépend de la valeur d'élément (${R.el}).`",
  "`${ctx.nSlots} skill slot(s) at level ${lvl}. Each skill rank depends on the element value (${R.el}).`"),
-("[['Puissance',fs(R.power)],['Menace',fr(R.threat)],['ATK',fs(R.atk)],['DEF',fs(R.def)],['PV',fs(R.hp)],['Crit %',R.crit.toFixed(0)],['Mult. crit',R.cm.toFixed(2)+'x'],['Esquive %',R.eva.toFixed(0)]]",
- "[['Power',fs(R.power)],['Threat',fr(R.threat)],['ATK',fs(R.atk)],['DEF',fs(R.def)],['HP',fs(R.hp)],['Crit %',R.crit.toFixed(0)],['Crit mult.',R.cm.toFixed(2)+'x'],['Evasion %',R.eva.toFixed(0)]]"),
+("'Puissance',fs(R.power)],[tI('icon_tomb_modifier_hate'),'Menace',fr(R.threat)],[ui('atk',18),'ATK',fs(R.atk)],[ui('defense',18),'DEF',fs(R.def)],[ui('hp',18),'PV',fs(R.hp)],[tI('icon_global_critchance'),'Crit %',R.crit.toFixed(0)],[tI('icon_global_critchance'),'Mult. crit',R.cm.toFixed(2)+'x'],[ui('eva',18),'Esquive %'",
+ "'Power',fs(R.power)],[tI('icon_tomb_modifier_hate'),'Threat',fr(R.threat)],[ui('atk',18),'ATK',fs(R.atk)],[ui('defense',18),'DEF',fs(R.def)],[ui('hp',18),'HP',fs(R.hp)],[tI('icon_global_critchance'),'Crit %',R.crit.toFixed(0)],[tI('icon_global_critchance'),'Crit mult.',R.cm.toFixed(2)+'x'],[ui('eva',18),'Evasion %'"),
 ]
 d=open(data,encoding='utf-8').read() if data!='none' else 'null'
 rd=lambda n:open(os.path.join(src,n),encoding='utf-8').read()

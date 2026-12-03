@@ -1,5 +1,13 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.8 — 2026-12-03
+
+- Hero, « All stats »: each stat has its game icon (power, threat, ATK, DEF, HP, crit, evasion).
+
+## v1.27.7 — 2026-12-03
+
+- Start: a « Loading the tool… » animation shows while the page gets ready.
+
 ## v1.27.6 — 2026-12-03
 
 - Display fix at start: the page was visible while the online clock was read, with « %%icon%% » texts not replaced yet. It now shows once ready.
