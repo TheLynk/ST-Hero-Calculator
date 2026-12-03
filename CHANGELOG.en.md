@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.14 — 2026-12-03
+
+- Champions, « Best champion gear »: each value of the table has its icon (power, champion element, HP, ATK, DEF). HP, ATK and DEF are on 3 lines.
+
 ## v1.27.13 — 2026-12-03
 
 - Champions, « Best champion gear »: game icons on the 3 goals (power, element, clock), on the table columns (power, element, HP, ATK, DEF) and quality chosen with icons, like in the Team tab.

@@ -1,6 +1,16 @@
 {
- "version": "1.27.13",
+ "version": "1.27.14",
  "entries": [
+  {
+   "v": "1.27.14",
+   "date": "2026-12-03",
+   "fr": [
+    "Champions, « Meilleur équipement des champions » : chaque valeur du tableau a son icône (puissance, élément du champion, PV, ATK, DEF). PV, ATK et DEF sont sur 3 lignes."
+   ],
+   "en": [
+    "Champions, « Best champion gear »: each value of the table has its icon (power, champion element, HP, ATK, DEF). HP, ATK and DEF are on 3 lines."
+   ]
+  },
   {
    "v": "1.27.13",
    "date": "2026-12-03",
