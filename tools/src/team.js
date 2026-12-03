@@ -127,7 +127,10 @@ function champStats(u,lvl,rank,reinf,titan,gear,seeds,par,card){
 }
 // ----- interface -----
 let inited=false;
-const QS=SD.quests, byFam={};QS.forEach(q=>(byFam[q.f]=byFam[q.f]||[]).push(q));
+// quêtes retirées du jeu (événement terminé, ne revient pas) : absentes du choix de quête, des recherches et du roster
+// slimer = Bouffe-tout, quête de l'événement « SoS fantôme »
+const RETIRED=new Set(['slimer']);
+const QS=SD.quests.filter(q=>!RETIRED.has(q.f)), byFam={};QS.forEach(q=>(byFam[q.f]=byFam[q.f]||[]).push(q));
 const famList=Object.keys(byFam);
 const areaName=f=>L(SD.names[f]&&SD.names[f].area)||f;
 // ----- calendrier des quêtes éclair -----
@@ -634,16 +637,22 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
   <h3>${EN?'By quest':'Par quête'}</h3><p class="note">${EN?'Win rate of each team in parallel, with its champion for this quest (team 1 gets the best champion for the quest, team 2 the second one…). Hover a cell to see the champion and the heroes sent.':'Victoire de chaque équipe en parallèle, avec son champion pour cette quête (l’équipe 1 reçoit le meilleur champion de la quête, l’équipe 2 le 2e…). Survolez une case pour voir le champion et les héros envoyés.'}</p>
   <div class="scroll"><table><thead><tr><th>${TT.quest}</th>${teams.map((x,j)=>`<th class="n">${j+1}</th>`).join('')}<th class="n">${EN?'≥ 90 %':'≥ 90 %'}</th></tr></thead><tbody>${QN.map((qq,qi)=>{const w=teams.map(x=>x.r.per[qi].win);return `<tr><td>${esc(qq.lab)}</td>${w.map((v,j)=>{const c=cellT(j,qi);return `<td class="n ${v>=0.9?'g5':v>=0.5?'g3':'g1'}" title="${esc(c.txt)}">${c.u?ta('icon_global_'+c.u,18)+' ':''}${pc0(v)}</td>`}).join('')}<td class="n"><b>${w.filter(v=>v>=0.9).length}/${teams.length}</b></td></tr>`}).join('')}</tbody></table></div>`;
   // transfert vers « Mes héros » (onglet Héros) : héros théoriques seulement (les presets y sont déjà) ;
-  // les presets d'un transfert précédent (src « roster ») sont remplacés ; le roster prend les emplacements 1, 2, 3…
+  // le roster prend les emplacements 1, 2, 3… et écrase ce qui s'y trouve (avertissement + confirmation si des presets personnalisés sont touchés)
   {const nNew=teams.reduce((a,x)=>a+x.t.filter(i=>P[i].pr).length,0);
-   (box.querySelector('h3+p')||box).insertAdjacentHTML('afterend',`<div class="mtools" style="margin-top:10px"><button type="button" id="roSave" class="acc">${EN?'Save this roster in « My heroes » (Hero tab)':'Enregistrer ce roster dans « Mes héros » (onglet Héros)'} (${nNew})</button></div><p class="note" id="roSaveMsg" role="status"></p>`);
-   $t('roSave').onclick=()=>{const a0=plist(),freed=a0.filter(p=>p&&p.src==='roster').length,others=a0.filter(p=>p&&p.src!=='roster');
+   (box.querySelector('h3+p')||box).insertAdjacentHTML('afterend',`<div class="mtools" style="margin-top:10px"><button type="button" id="roSave" class="acc">${EN?'Save this roster in « My heroes » (Hero tab)':'Enregistrer ce roster dans « Mes héros » (onglet Héros)'} (${nNew})</button></div><p class="note">${EN?`The roster is saved in slots 1 to ${nNew} of « My heroes » and overwrites the presets already there, including your custom heroes.`:`Le roster s’enregistre dans les emplacements 1 à ${nNew} de « Mes héros » et écrase les presets déjà présents, y compris vos héros personnalisés.`}</p><p class="note" id="roSaveMsg" role="status"></p>`);
+   let armed=false;
+   $t('roSave').onclick=()=>{const a=plist();
      const todo=[];teams.forEach((x,j)=>x.t.forEach((i,m)=>{if(P[i].pr) todo.push({...JSON.parse(JSON.stringify(P[i].pr)),name:`${EN?'Team':'Équipe'} ${j+1}.${m+1} · ${P[i].lab}`,saved:Date.now(),game:{},src:'roster'})}));
-     // le roster prend les premiers emplacements (1, 2, 3…) ; vos autres presets sont décalés juste après, dans le même ordre, sans être effacés
-     const put=Math.max(0,Math.min(todo.length,a0.length-others.length)),a=todo.slice(0,put).concat(others);while(a.length<a0.length) a.push(null);
+     const put=Math.min(todo.length,a.length);
+     // le roster écrase les emplacements 1 à N, même vos presets : 1er clic = avertissement avec la liste, 2e clic = enregistrement
+     const lost=a.slice(0,put).map((p,k)=>p&&p.src!=='roster'?`${k+1}. ${p.name||p.cls}`:null).filter(Boolean);
+     if(lost.length&&!armed){armed=true;$t('roSave').textContent=EN?`Confirm: overwrite slots 1 to ${put}`:`Confirmer : écraser les emplacements 1 à ${put}`;
+       $t('roSaveMsg').innerHTML=`<b class="g1">${EN?'Warning':'Attention'} :</b> ${EN?`this erases ${lost.length} custom hero preset(s)`:`cela efface ${lost.length} preset(s) de héros personnalisé(s)`} : ${lost.map(esc).join(', ')}. ${EN?'Click again to confirm.':'Cliquez encore pour confirmer.'}`;return}
+     armed=false;for(let k=0;k<put;k++) a[k]=todo[k];
      if(!psave(a)){$t('roSaveMsg').textContent=EN?'The browser refuses to save.':'Le navigateur refuse d’enregistrer.';return}
      if(typeof pfill==='function') pfill();refreshPresets();
-     $t('roSaveMsg').textContent=(EN?`${put} hero(es) saved in « My heroes »`:`${put} héros enregistré(s) dans « Mes héros »`)+(freed?(EN?` (${freed} from the previous roster replaced)`:` (${freed} du roster précédent remplacé(s))`):'')+(put<todo.length?(EN?` · ${todo.length-put} without a free slot (41 presets at most): free some slots in the Hero tab.`:` · ${todo.length-put} sans place libre (41 presets au maximum) : libérez des emplacements dans l’onglet Héros.`):'.')}}
+     $t('roSave').textContent=EN?`Save this roster in « My heroes » (Hero tab) (${todo.length})`:`Enregistrer ce roster dans « Mes héros » (onglet Héros) (${todo.length})`;
+     $t('roSaveMsg').textContent=(EN?`${put} hero(es) saved in slots 1 to ${put} of « My heroes »`:`${put} héros enregistré(s) dans les emplacements 1 à ${put} de « Mes héros »`)+(lost.length?(EN?` · ${lost.length} custom preset(s) erased.`:` · ${lost.length} preset(s) personnalisé(s) effacé(s).`):'.')}}
   {const bad=QN.filter((qq,qi)=>teams.every(x=>x.r.per[qi].win<0.1)).map(x=>x.lab);
    if(bad.length) box.insertAdjacentHTML('beforeend',`<p class="note"><b class="g1">${EN?'No team wins':'Aucune équipe ne gagne'} :</b> ${bad.map(esc).join(', ')}. ${EN?'Raise the hero level or quality of the theoretical team, or choose the priority « hardest quests first ».':'Montez le niveau ou la qualité des héros de l’équipe théorique, ou choisissez la priorité « quêtes les plus dures d’abord ».'}</p>`)}
   msg.textContent='';}

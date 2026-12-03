@@ -1,8 +1,12 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.3 — 2026-12-03
+
+- « Bouffe-tout » flash quest removed: it came from the « Ghost SOS » event, which does not come back. It no longer shows in the quest choice, the calendar or the roster.
+
 ## v1.27.2 — 2026-12-03
 
-- Versatile roster, saving in « My heroes »: the roster takes the first slots (1, 2, 3…). Your other presets move right after it, in the same order, without being erased. If there is not enough room, the tool saves fewer roster heroes rather than erasing your presets.
+- Versatile roster, saving in « My heroes »: the roster takes slots 1, 2, 3… and overwrites the presets there. A note says so below the button. If custom presets would be erased, the 1st click lists them as a warning, and the 2nd click confirms.
 
 ## v1.27.1 — 2026-12-03
 

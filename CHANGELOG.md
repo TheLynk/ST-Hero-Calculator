@@ -1,8 +1,12 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.3 — 2026-12-03
+
+- Quête éclair « Bouffe-tout » retirée : elle venait de l'événement « SoS fantôme », qui ne revient pas. Elle n'apparaît plus dans le choix de quête, le calendrier ni le roster.
+
 ## v1.27.2 — 2026-12-03
 
-- Roster polyvalent, enregistrement dans « Mes héros » : le roster prend les premiers emplacements (1, 2, 3…). Vos autres presets sont décalés juste après, dans le même ordre, sans être effacés. S'il manque de la place, l'outil enregistre moins de héros du roster plutôt que d'effacer vos presets.
+- Roster polyvalent, enregistrement dans « Mes héros » : le roster prend les emplacements 1, 2, 3… et écrase les presets qui s'y trouvent. Une note le rappelle sous le bouton. Si des presets personnalisés vont être effacés, le 1er clic les liste en avertissement, et le 2e clic confirme.
 
 ## v1.27.1 — 2026-12-03
 
