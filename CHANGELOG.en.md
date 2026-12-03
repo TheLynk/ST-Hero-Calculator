@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.25.2 — 2026-12-03
+
+- Best theoretical team: at each step, the search keeps the best-ranked partial teams AND the ones that remove the most monster HP. Before, a partial team of tanks (which survives) could push out a team of heavy hitters, faster once complete.
+
 ## v1.25.1 — 2026-12-03
 
 - Team & quests, result: ATK, DEF, HP, crit and evasion show the value in the quest, with the champion bonuses (leader and aurasong), the quest booster and the miniboss. In ( ): the value without these bonuses. The fight already used these bonuses; only the display changes.

@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.25.2 — 2026-12-03
+
+- Meilleure équipe théorique : la recherche garde à chaque étape les équipes partielles les mieux classées ET celles qui retirent le plus de PV au monstre. Avant, une équipe partielle de tanks (qui survit) pouvait écarter une équipe de gros frappeurs, plus rapide une fois complète.
+
 ## v1.25.1 — 2026-12-03
 
 - Équipe et quêtes, résultat : ATQ, DEF, PV, critique et esquive affichent la valeur dans la quête, avec les bonus du champion (chef et chant d'aura), du bonus de quête et du mini-boss. Entre ( ) : la valeur sans ces bonus. Le combat utilisait déjà ces bonus ; seul l'affichage change.

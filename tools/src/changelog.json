@@ -1,6 +1,16 @@
 {
- "version": "1.25.1",
+ "version": "1.25.2",
  "entries": [
+  {
+   "v": "1.25.2",
+   "date": "2026-12-03",
+   "fr": [
+    "Meilleure équipe théorique : la recherche garde à chaque étape les équipes partielles les mieux classées ET celles qui retirent le plus de PV au monstre. Avant, une équipe partielle de tanks (qui survit) pouvait écarter une équipe de gros frappeurs, plus rapide une fois complète."
+   ],
+   "en": [
+    "Best theoretical team: at each step, the search keeps the best-ranked partial teams AND the ones that remove the most monster HP. Before, a partial team of tanks (which survives) could push out a team of heavy hitters, faster once complete."
+   ]
+  },
   {
    "v": "1.25.1",
    "date": "2026-12-03",

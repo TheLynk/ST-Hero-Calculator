@@ -555,7 +555,12 @@ async function bestTheo(){const msg=$t('thMsg'),box=$t('tExtra'),q0=curQuest();i
   for(const u of U){say(`${TT.thSearch} : ${L(SD.champs[u].n)} (${++done}/${U.length})`);await new Promise(z=>setTimeout(z,0));
     let beam=[[]];for(let step=0;step<k;step++){const cand=[],seen=new Set();
       for(const b of beam){const st=b.length?b[b.length-1]+(uniq?1:0):0;for(let i=st;i<F.length;i++){const t=b.concat(i),key=t.join();if(seen.has(key)) continue;seen.add(key);cand.push({u,c:t,r:sim(u,t,n1)})}}
-      cand.sort(cmpR);beam=cand.slice(0,B).map(x=>x.c);if(step===k-1) all=all.concat(cand.slice(0,B))}}
+      cand.sort(cmpR);
+      // faisceau : les B meilleures équipes partielles (victoire, risque de mort, tours) + les B qui retirent le plus de PV au monstre.
+      // Sans la 2e liste, une équipe partielle de tanks (qui survit) écarte une équipe partielle de gros frappeurs,
+      // alors que l'équipe complète de frappeurs gagne plus vite (ex. Argon + 4 Grands maîtres : 2 tours, 0 % de mort)
+      const byP=cand.slice().sort((a,b)=>b.r.prog-a.r.prog||cmpR(a,b)).slice(0,B),keep=new Map();for(const x of cand.slice(0,B).concat(byP)) keep.set(x.c.join(),x);
+      beam=[...keep.values()].map(x=>x.c);if(step===k-1) all=all.concat([...keep.values()])}}
   all.sort(cmpR);top=all.slice(0,10);for(const x of top) x.r=sim(x.u,x.c,n2);top.sort(cmpR);simSet(ck,top)}
   box.innerHTML=`<h2>${TT.thTop}</h2><p class="note">${F.length} ${TT.thCls.toLowerCase()} · ${TT.thLvl.toLowerCase()} ${o.lvl} · ${QOPT.find(x=>x[0]===o.q)?.[1]||o.q} · T${o.t} · ${n2} ${TT.sims.toLowerCase()}</p><div class="scroll"><table><thead><tr><th>#</th><th>${TT.champ}</th><th>${ta('icon_global_heroes',18)} ${TT.heroes}</th><th class="n">${ta('icon_global_trophy_s',18)} ${TT.win}</th><th class="n">${ta('icon_global_clock',18)} ${TT.rounds}</th><th class="n">${ta('icon_global_class_monster',18)} ${TT.prog}</th><th class="n">${ta('icon_global_health_risk_small',18)} ${TT.death} max</th></tr></thead><tbody>${top.map((x,i)=>`<tr class="thrw" data-i="${i}"><td>${i+1}</td><td><span class="tmem">${ta('icon_global_'+x.u,24)}${esc(CH[x.u].name)}</span></td><td><span class="tmems">${x.c.map(j=>`<span class="tmem">${icoClass(F[j].c,24)}${esc(F[j].f.name)}</span>`).join('')}</span></td><td class="n">${pc(x.r.win)}</td><td class="n">${rTxt(x.r)}</td><td class="n">${pc(x.r.prog)}</td><td class="n">${face(gOf(Math.max(...x.r.death)),22)} ${pc(Math.max(...x.r.death))}</td></tr>`).join('')}</tbody></table></div>`;
   if(cached) box.querySelector('h2').insertAdjacentHTML('afterend',cacheNote('bestTheo'));
