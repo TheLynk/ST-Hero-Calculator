@@ -364,7 +364,7 @@ function champFill(){const u=edU;gearIcons();
   $t('tCAtk').placeholder=s.atk;$t('tCDef').placeholder=s.def;$t('tCHp').placeholder=s.hp;$t('tCEva').placeholder=Math.round(s.eva*100);$t('tCEl').placeholder=s.el;$t('tCPow').placeholder=cfgPower(u);
   $t('tCLvl').max=$t('tCPar').checked?100:50;
   $t('cCmp').innerHTML=cmpTable(u);
-  $t('tCInfo').innerHTML=champSummary(u,true);$t('cTitle').innerHTML=`${ta('icon_global_'+u,40)} <span>${esc(L(SD.champs[u].n))}</span>`;cList()}
+  $t('tCInfo').innerHTML=champSummary(u,true);$t('cTitle').innerHTML=`${ta('icon_global_'+u,40)} <span>${esc(L(SD.champs[u].n))}</span>`;$t('cIRank').innerHTML=ui('icon_story_'+u,20);$t('cIRe').innerHTML=ui('token_'+u,20);cList()}
 // écart entre le calcul et les stats du jeu (vert : moins de 1 %)
 const CMPK=[['tCHp','hp',EN?'HP':'PV','hp'],['tCAtk','atk','ATK','atk'],['tCDef','def','DEF','defense'],['tCEva','eva',TT.eva,'eva'],['tCEl','el',TT.el,null]];
 // puissance du jeu (tCPow) : comparée à la puissance calculée ; jamais utilisée à la place du calcul pour les stats
@@ -380,9 +380,9 @@ let cInited=false;
 function initChamps(){if(cInited){champLoad(edU);champFill();return} cInited=true;
   cm.innerHTML=`<aside class="card"><h2>${TT.tabChamps}</h2><p class="note">${TT.cHelp}</p><div class="mtools"><button type="button" id="cExp">${TT.bkExp}</button><label class="fbtn">${TT.bkImp}<input type="file" id="cImp" accept=".json,application/json" hidden></label></div><p class="note" style="margin:0 0 8px">${TT.bkHelp}</p><p id="cBkMsg" class="note" role="status" style="margin:0 0 8px"></p><div id="cList" class="clist"></div></aside>
   <section class="right"><div class="card"><h2 id="cTitle" class="ctitle"></h2>
-  <div class="row2"><div><label for="tCRank">${TT.rank}</label><select id="tCRank">${Array.from({length:11},(_,i)=>`<option value="${i+1}"${i===10?' selected':''}>${i+1}</option>`).join('')}</select></div>
-  <div><label for="tCRe">${TT.reinf}</label><input id="tCRe" type="number" min="0" max="999" value="0"></div>
-  <div><label for="tCLvl">${TT.lvl}</label><input id="tCLvl" type="number" min="1" max="100" value="50"></div><div class="chk2"><label class="chk tit" for="tCTitan"><input type="checkbox" id="tCTitan" checked>${ta('championtitansoul',28)}<span>${TT.titan}</span></label><label class="chk tit" for="tCPar"><input type="checkbox" id="tCPar">${ui('paragonsoul',28)}<span>${TT.parag}</span></label></div></div>
+  <div class="row2"><div><label for="tCRank" class="lab"><span id="cIRank"></span>${TT.rank}</label><select id="tCRank">${Array.from({length:11},(_,i)=>`<option value="${i+1}"${i===10?' selected':''}>${i+1}</option>`).join('')}</select></div>
+  <div><label for="tCRe" class="lab"><span id="cIRe"></span>${TT.reinf}</label><input id="tCRe" type="number" min="0" max="999" value="0"></div>
+  <div><label for="tCLvl" class="lab">${ui('icon_global_level_hero_s',20)}${TT.lvl}</label><input id="tCLvl" type="number" min="1" max="100" value="50"></div><div class="chk2"><label class="chk tit" for="tCTitan"><input type="checkbox" id="tCTitan" checked>${ta('championtitansoul',28)}<span>${TT.titan}</span></label><label class="chk tit" for="tCPar"><input type="checkbox" id="tCPar">${ui('paragonsoul',28)}<span>${TT.parag}</span></label></div></div>
   <label for="tCCard" style="margin-top:8px">${ui('icon_global_collection_book_small',20)} ${TT.card}</label><select id="tCCard">${TT.cards.map((n,i)=>`<option value="${i}">${n}</option>`).join('')}</select>
   <p class="note" style="margin:10px 0 0">${TT.seeds}</p><div class="row3"><div><label for="tCSa">${ui('seedattack1',20)} ATK</label><input id="tCSa" type="number" min="0" max="80" value="0"></div><div><label for="tCSd">${ui('seeddef1',20)} DEF</label><input id="tCSd" type="number" min="0" max="80" value="0"></div><div><label for="tCSh">${ui('seedhp1',20)} ${EN?'HP':'PV'}</label><input id="tCSh" type="number" min="0" max="80" value="0"></div></div>
   ${gearRow('Fam',TT.fam,'Familiar')}${gearRow('Aur',TT.aura,'Aurasong')}

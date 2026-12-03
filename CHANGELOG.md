@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.12 — 2026-12-03
+
+- Champions : icônes du jeu devant « Rang » (livre d'histoire du champion), « Renforts » (jeton du champion) et « Niveau » (insigne de niveau).
+
 ## v1.27.11 — 2026-12-03
 
 - Réglages, « Stats de base du héros » : icônes du jeu devant ATK, DEF et PV.

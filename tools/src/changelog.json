@@ -1,6 +1,16 @@
 {
- "version": "1.27.11",
+ "version": "1.27.12",
  "entries": [
+  {
+   "v": "1.27.12",
+   "date": "2026-12-03",
+   "fr": [
+    "Champions : icônes du jeu devant « Rang » (livre d'histoire du champion), « Renforts » (jeton du champion) et « Niveau » (insigne de niveau)."
+   ],
+   "en": [
+    "Champions: game icons in front of « Rank » (champion story book), « Reinforcements » (champion token) and « Level » (level badge)."
+   ]
+  },
   {
    "v": "1.27.11",
    "date": "2026-12-03",
