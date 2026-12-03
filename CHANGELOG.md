@@ -1,5 +1,13 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.26.7 — 2026-12-03
+
+- Roster polyvalent : les quêtes de la Cité d'or affichent leur difficulté T1 à T13, sans « Normal » (ce mot n'existe pas pour la Cité d'or dans le jeu).
+
+## v1.26.6 — 2026-12-03
+
+- Équipe théorique et roster polyvalent : nouvelle case « Objets starforgés (+25 % de stats de base) ». Avant, leurs builds n'avaient jamais le starforge. Les héros enregistrés (presets) gardent le starforge réglé dans le mode manuel, comme avant.
+
 ## v1.26.5 — 2026-12-03
 
 - Roster polyvalent : il a maintenant ses propres réglages de builds (niveau, classes promues / de base / les deux, qualité, tier des enchantements, graines, transcendance, objets de coffre et de pack). Avant, il prenait ceux de l'équipe théorique. Les classes de base ne vont pas au-delà du niveau 50.

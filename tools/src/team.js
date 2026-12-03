@@ -176,7 +176,7 @@ function initTeam(){
    <label>${TT.thQ}</label><div class="seg" id="thQ" role="group">${[['1','q_common'],['1.25','q_uncommon'],['1.5','q_flawless'],['2','q_epic'],['3','q_legendary']].map(([v,k],i)=>`<button type="button" data-v="${v}" class="${v==='3'?'on':''}" aria-pressed="${v==='3'}" title="${QOPT[i][1]}" aria-label="${QOPT[i][1]}">${ui(k,26)}</button>`).join('')}</div>
    <div class="row2"><div><label for="thT">${TT.thT}</label><select id="thT">${[16,15,14,13,12,11,10,9,8].map(t=>`<option value="${t}"${t===14?' selected':''}>T${t}</option>`).join('')}</select></div><div><label for="thS">${TT.thSeeds}</label><input type="number" id="thS" min="0" max="80" value="40"></div></div>
    <div class="row2"><div><label for="thTr">${TT.thTr}</label><select id="thTr">${[0,1,2,3].map(t=>`<option value="${t}">${t}</option>`).join('')}</select></div><div></div></div>
-   <label class="chk"><input type="checkbox" id="thSrc" checked> ${TT.thSrc}</label><label class="chk"><input type="checkbox" id="thUniq" checked> ${TT.thUniq}</label>
+   <label class="chk"><input type="checkbox" id="thSrc" checked> ${TT.thSrc}</label><label class="chk"><input type="checkbox" id="thStar"> ${EN?'Starforged items (+25% base stats)':'Objets starforgés (+25 % de stats de base)'}</label><label class="chk"><input type="checkbox" id="thUniq" checked> ${TT.thUniq}</label>
    <div class="mtools"><button type="button" id="thRun" class="acc">${TT.thRun}</button></div><p class="note" id="thMsg" role="status"></p><p class="note">${TT.thNote}</p></details>
   <details class="thbox" id="tRo"><summary>${EN?'Versatile roster (merchant level)':'Roster polyvalent (niveau de marchand)'}</summary>
    <p class="note">${EN?'The tool picks the heroes to recruit for your hero slots: teams that succeed in the most quests, and that can do the same quest several times in parallel (each parallel team gets another champion).':'L’outil choisit les héros à recruter pour vos emplacements : des équipes qui réussissent le plus de quêtes, et qui peuvent faire la même quête plusieurs fois en parallèle (chaque équipe en parallèle reçoit un autre champion).'}</p>
@@ -185,7 +185,7 @@ function initTeam(){
    <label>${TT.thQ}</label><div class="seg" id="roQual" role="group">${[['1','q_common'],['1.25','q_uncommon'],['1.5','q_flawless'],['2','q_epic'],['3','q_legendary']].map(([v,k],i)=>`<button type="button" data-v="${v}" class="${v==='3'?'on':''}" aria-pressed="${v==='3'}" title="${QOPT[i][1]}" aria-label="${QOPT[i][1]}">${ui(k,26)}</button>`).join('')}</div>
    <div class="row2"><div><label for="roT">${TT.thT}</label><select id="roT">${[16,15,14,13,12,11,10,9,8].map(t=>`<option value="${t}"${t===14?' selected':''}>T${t}</option>`).join('')}</select></div><div><label for="roS">${TT.thSeeds}</label><input type="number" id="roS" min="0" max="80" value="40"></div></div>
    <div class="row2"><div><label for="roTr">${TT.thTr}</label><select id="roTr">${[0,1,2,3].map(t=>`<option value="${t}">${t}</option>`).join('')}</select></div><div></div></div>
-   <label class="chk"><input type="checkbox" id="roSrc" checked> ${TT.thSrc}</label></fieldset>
+   <label class="chk"><input type="checkbox" id="roSrc" checked> ${TT.thSrc}</label><label class="chk"><input type="checkbox" id="roStar"> ${EN?'Starforged items (+25% base stats)':'Objets starforgés (+25 % de stats de base)'}</label></fieldset>
    <div class="row2"><div><label for="roLvl">${EN?'Merchant level':'Niveau de marchand'}</label><input type="number" id="roLvl" min="1" max="200" value="50"></div><div><label>${EN?'Hero slots':'Emplacements de héros'}</label><p class="note" id="roSlots" style="margin:6px 0 0"></p></div></div>
    <div class="row2"><div><label for="roQ">${EN?'Quests':'Quêtes'}</label><select id="roQ"><option value="sel">${EN?'Chosen areas':'Zones choisies'}</option><option value="zones">${EN?'All areas':'Toutes les zones'}</option><option value="all" selected>${EN?'All areas + flash quests':'Toutes les zones + quêtes éclair'}</option></select></div>
    <div><label for="roD">${TT.diff}</label><select id="roD">${(SD.txt.diff||[]).map((t,i)=>`<option value="${i}"${i===3?' selected':''}>${esc(L(t))}</option>`).join('')}</select></div></div>
@@ -552,7 +552,7 @@ async function bestAll(){const {q,opts}=setup();const pre=plist(),ids=pre.map((p
 
 // ===== équipe théorique : meilleur build de chaque classe (réglages choisis), puis recherche des meilleures équipes avec champion =====
 function theoPreset(c,o){const set={obj:'power',lvl:String(o.lvl),qual:String(o.q),trans:String(o.tr),enchTier:String(o.t),sAtk:String(o.sd),sDef:String(o.sd),sHp:String(o.sd),cardLv:'1',bAtk:'',bDef:'',bHp:''};
-  const chk={star:false,srcCraft:true,srcChest:o.src,srcPrem:o.src};
+  const chk={star:!!o.star,srcCraft:true,srcChest:o.src,srcPrem:o.src};
   const keep={};SET_IDS.forEach(k=>keep[k]=$(k).value);const keepC={};SET_CHK.forEach(k=>keepC[k]=$(k).checked);const keepCls=$('cls').value;let b=null;
   try{SET_IDS.forEach(k=>$(k).value=set[k]);SET_CHK.forEach(k=>$(k).checked=chk[k]);$('cls').value=D.classes.indexOf(c);b=buildFor(makeCtx())}catch(e){b=null}
   finally{SET_IDS.forEach(k=>$(k).value=keep[k]);SET_CHK.forEach(k=>$(k).checked=keepC[k]);$('cls').value=keepCls;makeCtx()}
@@ -572,17 +572,17 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
   const Q=[],QN=[];
   const addQ=(q,lab)=>{const els=q.bp>0&&q.el&&q.el.length?q.el:[null];const qi=QN.length;QN.push({q,lab});for(const e of els) Q.push({q,qi,bel:e,w:1/els.length})};
   const gcAll=$t('roGC').checked&&fams.includes('goldcity');
-  if(gcAll) for(const q of byFam.goldcity||[]) addQ(q,`${areaName('goldcity')} · T${q.d+1} · ${q.b?TT.boss:TT.normal}`);
+  if(gcAll) for(const q of byFam.goldcity||[]) addQ(q,`${areaName('goldcity')} · T${q.d+1}${q.b?' · '+TT.boss:''}`); // Cité d'or : difficulté T1 à T13 ; pas de « Normal » dans le jeu
   // Tour des Titans : les 30 étages du palier choisi (étages boss : barrière d'un élément au hasard, chaque élément compte pour une part) ; Tombe à la profondeur choisie
   {const tw=$t('roTw').value;if(tw!==''){const d=+tw,tn=L((SD.txt.tower||[])[d])||'',fl=L(SD.txt.floor)||'{0}';
     for(const q of (byFam.titantower||[]).filter(q=>q.d===d&&!q.tomb).sort((a,b)=>a.lv-b.lv)) addQ(q,`${areaName('titantower')} · ${tn} · ${fl.replace('{0}',q.lv)}`);
     const dp=$t('roTb').value;if(dp!==''){const tq=(byFam.titantower||[]).find(q=>q.d===d&&q.tomb);if(tq) addQ(tombQ(tq,Math.max(0,+dp||0)),`${L(SD.names.titantower&&SD.names.titantower.tomb)||'Tombe'} · ${tn} · ${EN?'depth':'profondeur'} ${Math.max(0,+dp||0)}`)}}}
   for(const f of fams){if(f==='goldcity'&&gcAll) continue;const L0=byFam[f]||[];const ds=[...new Set(L0.map(q=>q.d))].sort((a,b)=>a-b);if(!ds.length) continue;const d=ds[Math.min(ds.length-1,Math.round(dsel*(ds.length-1)/3))];
-    for(const q of L0.filter(q=>q.d===d)) addQ(q,(q.fl?fqName(f):areaName(f))+(f==='goldcity'?' · T'+(q.d+1):'')+(q.fl?'':' · '+(q.b?TT.boss:TT.normal)))}
+    for(const q of L0.filter(q=>q.d===d)) addQ(q,(q.fl?fqName(f):areaName(f))+(f==='goldcity'?' · T'+(q.d+1)+(q.b?' · '+TT.boss:''):q.fl?'':' · '+(q.b?TT.boss:TT.normal)))}
   if(!Q.length){msg.textContent=EN?'Choose at least one area or the Titan Tower.':'Choisissez au moins une zone ou la Tour des Titans.';return}
   box.hidden=false;box.innerHTML=`<h2>${T0}</h2><p class="note">${TT.busy}</p>`;
   // 2. héros : builds théoriques (réglages de l'équipe théorique) + presets
-  const o={lvl:Math.max(1,Math.min(100,+$t('roHL').value||50)),q:+($t('roQual').querySelector('.on')||{dataset:{v:3}}).dataset.v,t:+$t('roT').value,sd:Math.max(0,Math.min(80,+$t('roS').value||0)),tr:+$t('roTr').value,src:$t('roSrc').checked};
+  const o={lvl:Math.max(1,Math.min(100,+$t('roHL').value||50)),q:+($t('roQual').querySelector('.on')||{dataset:{v:3}}).dataset.v,t:+$t('roT').value,sd:Math.max(0,Math.min(80,+$t('roS').value||0)),tr:+$t('roTr').value,src:$t('roSrc').checked,star:$t('roStar').checked};
   const cg=$t('roCls').value,cls=D.classes.filter(c=>(cg==='2'||!!c.promoted===(cg==='1'))&&c.slots&&c.slots.length&&(o.lvl<=50||c.promoted));
   const P=[];
   if($t('roPre').checked){const pre=plist();pre.forEach((p,i)=>{if(!p) return;const f=fighterFromPreset(p);if(f) P.push({f,uniq:true,lab:p.name||f.name,ic:f.ic,pre:1})})}
@@ -636,7 +636,7 @@ async function roster(){const msg=$t('roMsg'),box=$t('tExtra'),T0=EN?'Versatile 
    if(bad.length) box.insertAdjacentHTML('beforeend',`<p class="note"><b class="g1">${EN?'No team wins':'Aucune équipe ne gagne'} :</b> ${bad.map(esc).join(', ')}. ${EN?'Raise the hero level or quality of the theoretical team, or choose the priority « hardest quests first ».':'Montez le niveau ou la qualité des héros de l’équipe théorique, ou choisissez la priorité « quêtes les plus dures d’abord ».'}</p>`)}
   msg.textContent='';}
 async function bestTheo(){const msg=$t('thMsg'),box=$t('tExtra'),q0=curQuest();if(!q0) return;
-  const o={lvl:Math.max(1,Math.min(100,+$t('thLvl').value||50)),q:+($t('thQ').querySelector('.on')||{dataset:{v:3}}).dataset.v,t:+$t('thT').value,sd:Math.max(0,Math.min(80,+$t('thS').value||0)),tr:+$t('thTr').value,src:$t('thSrc').checked};
+  const o={lvl:Math.max(1,Math.min(100,+$t('thLvl').value||50)),q:+($t('thQ').querySelector('.on')||{dataset:{v:3}}).dataset.v,t:+$t('thT').value,sd:Math.max(0,Math.min(80,+$t('thS').value||0)),tr:+$t('thTr').value,src:$t('thSrc').checked,star:$t('thStar').checked};
   const promo=$t('thCls').value==='1',uniq=$t('thUniq').checked;
   const cls=D.classes.filter(c=>!!c.promoted===promo&&c.slots&&c.slots.length);
   box.hidden=false;box.innerHTML=`<h2>${TT.thTop}</h2><p class="note">${TT.busy}</p>`;const say=t=>{box.querySelector('.note').textContent=t;msg.textContent=t};

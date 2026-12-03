@@ -1,5 +1,13 @@
 # Changelog — ST Hero Calculator
 
+## v1.26.7 — 2026-12-03
+
+- Versatile roster: Golden City quests show their difficulty T1 to T13, without « Normal » (this word does not exist for the Golden City in the game).
+
+## v1.26.6 — 2026-12-03
+
+- Theoretical team and versatile roster: new « Starforged items (+25% base stats) » box. Before, their builds never had starforge. Saved heroes (presets) keep the starforge set in manual mode, as before.
+
 ## v1.26.5 — 2026-12-03
 
 - Versatile roster: it now has its own build settings (level, promoted / base / both classes, quality, enchantment tier, seeds, transcendence, chest and pack items). Before, it used the theoretical team ones. Base classes do not go above level 50.

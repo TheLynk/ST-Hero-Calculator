@@ -1,6 +1,26 @@
 {
- "version": "1.26.5",
+ "version": "1.26.7",
  "entries": [
+  {
+   "v": "1.26.7",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent : les quêtes de la Cité d'or affichent leur difficulté T1 à T13, sans « Normal » (ce mot n'existe pas pour la Cité d'or dans le jeu)."
+   ],
+   "en": [
+    "Versatile roster: Golden City quests show their difficulty T1 to T13, without « Normal » (this word does not exist for the Golden City in the game)."
+   ]
+  },
+  {
+   "v": "1.26.6",
+   "date": "2026-12-03",
+   "fr": [
+    "Équipe théorique et roster polyvalent : nouvelle case « Objets starforgés (+25 % de stats de base) ». Avant, leurs builds n'avaient jamais le starforge. Les héros enregistrés (presets) gardent le starforge réglé dans le mode manuel, comme avant."
+   ],
+   "en": [
+    "Theoretical team and versatile roster: new « Starforged items (+25% base stats) » box. Before, their builds never had starforge. Saved heroes (presets) keep the starforge set in manual mode, as before."
+   ]
+  },
   {
    "v": "1.26.5",
    "date": "2026-12-03",
