@@ -64,7 +64,7 @@ EN=[
 ('aria-label="Compétence ${k+1}">${opt(\'\',\'— Aucune compétence —\'','aria-label="Skill ${k+1}">${opt(\'\',\'— No skill —\''),
 ("(t?'Rang '+t.tier:'Rang —')","(t?'Rank '+t.tier:'Rank —')"),
 ("[['pw','Puissance',fs(R.power)],['hp','PV',fs(R.hp)],['atk','ATQ',fs(R.atk)],['def','DEF',fs(R.def)],['eva','ESQ',Math.round(R.evaShow??R.eva)+' %'],['el','ÉLÉMENT',R.el]]","[['pw','Power',fs(R.power)],['hp','HP',fs(R.hp)],['atk','ATK',fs(R.atk)],['def','DEF',fs(R.def)],['eva','EVA',Math.round(R.evaShow??R.eva)+'%'],['el','ELEMENT',R.el]]"),
-("<div><span>Crit</span><b>${R.crit.toFixed(0)} % · ×${R.cm.toFixed(2)}</b></div><div><span>Menace</span>","<div><span>Crit</span><b>${R.crit.toFixed(0)}% · ×${R.cm.toFixed(2)}</b></div><div><span>Threat</span>"),
+("Crit</span><b>${R.crit.toFixed(0)} % · ×${R.cm.toFixed(2)}</b></div><div><span>${window.STC_ta?window.STC_ta('icon_tomb_modifier_hate',22):''}Menace</span>","Crit</span><b>${R.crit.toFixed(0)}% · ×${R.cm.toFixed(2)}</b></div><div><span>${window.STC_ta?window.STC_ta('icon_tomb_modifier_hate',22):''}Threat</span>"),
 ('<h2 style="margin-top:18px">Réglages de la page</h2>','<h2 style="margin-top:18px">Page settings</h2>'),
 ('>Copier les réglages</button><button type="button" id="cfgPaste">Coller les réglages</button>','>Copy settings</button><button type="button" id="cfgPaste">Paste settings</button>'),
 ('aria-label="Réglages à coller" placeholder="Appuyez sur Ctrl+V ici."','aria-label="Settings to paste" placeholder="Press Ctrl+V here."'),

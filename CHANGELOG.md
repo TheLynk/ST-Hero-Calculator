@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.10 — 2026-12-03
+
+- Mode manuel : les cases « Crit » et « Menace » ont leur icône du jeu, comme les autres stats.
+
 ## v1.27.9 — 2026-12-03
 
 - Mode manuel : icônes du jeu devant les choix « Transcendance » (3 étoiles bleues) et « Starforge » de chaque objet. Le réglage « Transcendance des objets » a aussi son icône.
