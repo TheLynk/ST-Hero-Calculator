@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.15 — 2026-12-03
+
+- Équipe et quêtes, « Équipe théorique » et « Roster polyvalent » : icônes du jeu devant les réglages (niveau, classes, tier des enchantements, graines, transcendance, objets de coffre, starforge, une seule fois chaque classe).
+
 ## v1.27.14 — 2026-12-03
 
 - Champions, « Meilleur équipement des champions » : chaque valeur du tableau a son icône (puissance, élément du champion, PV, ATK, DEF). PV, ATK et DEF sont sur 3 lignes.

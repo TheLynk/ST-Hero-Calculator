@@ -1,6 +1,16 @@
 {
- "version": "1.27.14",
+ "version": "1.27.15",
  "entries": [
+  {
+   "v": "1.27.15",
+   "date": "2026-12-03",
+   "fr": [
+    "Équipe et quêtes, « Équipe théorique » et « Roster polyvalent » : icônes du jeu devant les réglages (niveau, classes, tier des enchantements, graines, transcendance, objets de coffre, starforge, une seule fois chaque classe)."
+   ],
+   "en": [
+    "Team & quests, « Theoretical team » and « Versatile roster »: game icons in front of the settings (level, classes, enchantment tier, seeds, transcendence, chest items, starforge, each class only once)."
+   ]
+  },
   {
    "v": "1.27.14",
    "date": "2026-12-03",
