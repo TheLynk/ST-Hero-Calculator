@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.9 — 2026-12-03
+
+- Manual mode: game icons in front of the « Transcendence » (3 blue stars) and « Starforge » choices of each item. The « Item transcendence » setting also has its icon.
+
 ## v1.27.8 — 2026-12-03
 
 - Hero, « All stats »: each stat has its game icon (power, threat, ATK, DEF, HP, crit, evasion).

@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.9 — 2026-12-03
+
+- Mode manuel : icônes du jeu devant les choix « Transcendance » (3 étoiles bleues) et « Starforge » de chaque objet. Le réglage « Transcendance des objets » a aussi son icône.
+
 ## v1.27.8 — 2026-12-03
 
 - Héros, « Toutes les stats » : chaque stat a son icône du jeu (puissance, menace, ATQ, DEF, PV, critique, esquive).
