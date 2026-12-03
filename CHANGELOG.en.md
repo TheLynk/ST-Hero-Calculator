@@ -1,5 +1,14 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.1 — 2026-12-03
+
+- Versatile roster: the « Save this roster in « My heroes » » button is now right below the « Heroes to recruit » list.
+
+## v1.27.0 — 2026-12-03
+
+- Versatile roster: new button « Save this roster in « My heroes » (Hero tab) ». It saves the roster theoretical heroes as presets, named « Team 1.1 · Chieftain », « Team 1.2 · … » (team, then place in the team). Your presets already used are not copied.
+- A new transfer replaces the presets of the previous transfer, then fills the empty slots. Your other presets are never erased. Beyond 41 presets, the tool tells how many heroes have no slot.
+
 ## v1.26.8 — 2026-12-03
 
 - Team & quests: only one quest booster at a time, as in the game. Choosing a lantern removes the ATK booster, and the other way round.

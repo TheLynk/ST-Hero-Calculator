@@ -1,5 +1,14 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.1 — 2026-12-03
+
+- Roster polyvalent : le bouton « Enregistrer ce roster dans « Mes héros » » est maintenant juste sous la liste « Héros à recruter ».
+
+## v1.27.0 — 2026-12-03
+
+- Roster polyvalent : nouveau bouton « Enregistrer ce roster dans « Mes héros » (onglet Héros) ». Il enregistre les héros théoriques du roster comme presets, nommés « Équipe 1.1 · Grand chef », « Équipe 1.2 · … » (équipe, puis place dans l'équipe). Vos presets déjà utilisés ne sont pas copiés.
+- Un nouveau transfert remplace les presets du transfert précédent, puis remplit les emplacements vides. Vos autres presets ne sont jamais effacés. Au-delà de 41 presets, l'outil indique combien de héros n'ont pas de place.
+
 ## v1.26.8 — 2026-12-03
 
 - Équipe et quêtes : un seul bonus de quête à la fois, comme dans le jeu. Choisir une lanterne retire le bonus d'ATQ, et l'inverse.

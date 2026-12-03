@@ -1,6 +1,28 @@
 {
- "version": "1.26.8",
+ "version": "1.27.1",
  "entries": [
+  {
+   "v": "1.27.1",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent : le bouton « Enregistrer ce roster dans « Mes héros » » est maintenant juste sous la liste « Héros à recruter »."
+   ],
+   "en": [
+    "Versatile roster: the « Save this roster in « My heroes » » button is now right below the « Heroes to recruit » list."
+   ]
+  },
+  {
+   "v": "1.27.0",
+   "date": "2026-12-03",
+   "fr": [
+    "Roster polyvalent : nouveau bouton « Enregistrer ce roster dans « Mes héros » (onglet Héros) ». Il enregistre les héros théoriques du roster comme presets, nommés « Équipe 1.1 · Grand chef », « Équipe 1.2 · … » (équipe, puis place dans l'équipe). Vos presets déjà utilisés ne sont pas copiés.",
+    "Un nouveau transfert remplace les presets du transfert précédent, puis remplit les emplacements vides. Vos autres presets ne sont jamais effacés. Au-delà de 41 presets, l'outil indique combien de héros n'ont pas de place."
+   ],
+   "en": [
+    "Versatile roster: new button « Save this roster in « My heroes » (Hero tab) ». It saves the roster theoretical heroes as presets, named « Team 1.1 · Chieftain », « Team 1.2 · … » (team, then place in the team). Your presets already used are not copied.",
+    "A new transfer replaces the presets of the previous transfer, then fills the empty slots. Your other presets are never erased. Beyond 41 presets, the tool tells how many heroes have no slot."
+   ]
+  },
   {
    "v": "1.26.8",
    "date": "2026-12-03",
