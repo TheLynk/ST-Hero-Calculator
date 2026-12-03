@@ -1,6 +1,16 @@
 {
- "version": "1.25.0",
+ "version": "1.25.1",
  "entries": [
+  {
+   "v": "1.25.1",
+   "date": "2026-12-03",
+   "fr": [
+    "Équipe et quêtes, résultat : ATQ, DEF, PV, critique et esquive affichent la valeur dans la quête, avec les bonus du champion (chef et chant d'aura), du bonus de quête et du mini-boss. Entre ( ) : la valeur sans ces bonus. Le combat utilisait déjà ces bonus ; seul l'affichage change."
+   ],
+   "en": [
+    "Team & quests, result: ATK, DEF, HP, crit and evasion show the value in the quest, with the champion bonuses (leader and aurasong), the quest booster and the miniboss. In ( ): the value without these bonuses. The fight already used these bonuses; only the display changes."
+   ]
+  },
   {
    "v": "1.25.0",
    "date": "2026-12-03",

@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.25.1 — 2026-12-03
+
+- Team & quests, result: ATK, DEF, HP, crit and evasion show the value in the quest, with the champion bonuses (leader and aurasong), the quest booster and the miniboss. In ( ): the value without these bonuses. The fight already used these bonuses; only the display changes.
+
 ## v1.25.0 — 2026-12-03
 
 - Tomb of Titans (basement): new quest boosters « Blessed Lantern » (−30%), « Super Blessed Lantern » (−50%) and « Mega Blessed Lantern » (−90%). They weaken the Tomb curse (boss HP, DEF and ATK), as in the game: % = round(curse × (1 − reduction), 2 decimals). They show only for the Tomb.

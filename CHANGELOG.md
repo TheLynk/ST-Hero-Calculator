@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.25.1 — 2026-12-03
+
+- Équipe et quêtes, résultat : ATQ, DEF, PV, critique et esquive affichent la valeur dans la quête, avec les bonus du champion (chef et chant d'aura), du bonus de quête et du mini-boss. Entre ( ) : la valeur sans ces bonus. Le combat utilisait déjà ces bonus ; seul l'affichage change.
+
 ## v1.25.0 — 2026-12-03
 
 - Tombe des Titans (sous-sol) : nouveaux bonus de quête « Lanterne Bénie » (−30 %), « Super Lanterne Bénie » (−50 %) et « Méga Lanterne Bénie » (−90 %). Ils affaiblissent la malédiction de la Tombe (PV, DEF et ATQ des boss), comme dans le jeu : % = arrondi(malédiction × (1 − réduction), 2 décimales). Ils s'affichent seulement pour la Tombe.
