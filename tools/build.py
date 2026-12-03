@@ -123,7 +123,7 @@ EN=[
 
 ('Stats de base du héros','Hero base stats'),
 ('Valeurs sans objets ni compétences. Vide = estimation.','Values without items or skills. Empty = estimate.'),
-('<label for="bHp">PV</label>','<label for="bHp">HP</label>'),
+('<label for="bHp" class="lab">%%hp%% PV</label>','<label for="bHp" class="lab">%%hp%% HP</label>'),
 ('Sources autorisées','Allowed sources'),('Objets fabricables','Craftable items'),('Objets de coffres','Chest items'),('Packs, pass, événements','Packs, passes, events'),
 ('<h2 style="margin-top:18px">Règles</h2>','<h2 style="margin-top:18px">Rules</h2>'),
 

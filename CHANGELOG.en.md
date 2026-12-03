@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.11 — 2026-12-03
+
+- Settings, « Hero base stats »: game icons in front of ATK, DEF and HP.
+
 ## v1.27.10 — 2026-12-03
 
 - Manual mode: the « Crit » and « Threat » boxes have their game icon, like the other stats.

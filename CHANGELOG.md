@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.11 — 2026-12-03
+
+- Réglages, « Stats de base du héros » : icônes du jeu devant ATK, DEF et PV.
+
 ## v1.27.10 — 2026-12-03
 
 - Mode manuel : les cases « Crit » et « Menace » ont leur icône du jeu, comme les autres stats.
