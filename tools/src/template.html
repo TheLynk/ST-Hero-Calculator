@@ -713,7 +713,13 @@ if(current) showBar('ok'); else showBar('missing'); if(manual) showBar('error',T
  const H={fr:'Journal des modifications',en:'Changelog'}[LANG_UI];
  cl.innerHTML=`<h2>${H}</h2>`+C.entries.map(e=>`<h3>v${esc0(e.v)} · ${esc0(e.date)}</h3><ul>${(e[LANG_UI]||e.fr).map(x=>`<li>${esc0(x)}</li>`).join('')}</ul>`).join('');
  vb.title=H; vb.onclick=()=>{cl.hidden=!cl.hidden;vb.setAttribute('aria-expanded',!cl.hidden)};}
-if(current){ try{startApp(current)}catch(e){console.error(e);current=null;showBar('error',TXT[LANG_UI].badData)} }
+// objets récents (fichiers du jeu) : ajoutés selon la date d'une horloge en ligne, pas celle de l'ordinateur
+const BUILD_DATE='/*BUILDDATE*/';
+if(current) (async()=>{
+  const T=await onlineDate(BUILD_DATE);
+  current=addRecent(current,GM,T.date);current.todayOnline=T.online;
+  try{startApp(current)}catch(e){console.error(e);current=null;showBar('error',TXT[LANG_UI].badData);document.querySelector('main').hidden=true}
+})();
 document.querySelector('main').hidden=!current;
 if(current) showBar('ok'); else showBar('missing');
 // ===== Mise à jour de l'outil (GitHub) =====

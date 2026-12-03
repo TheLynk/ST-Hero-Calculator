@@ -1,5 +1,9 @@
 # Changelog — ST Hero Calculator
 
+## v1.24.1 — 2026-12-03
+
+- Recent items: today's date now comes from an online clock (Cloudflare, then timeapi.io), in UTC. Changing the computer clock no longer shows upcoming items. Offline, the tool uses the page build date. precalcul.bat does the same and shows the date it uses.
+
 ## v1.24.0 — 2026-12-03
 
 - Recent items missing from the Google Sheet: the tool now adds them itself, with their stats read from the game files (v26.12.0). The Sheet was filled with game v26.11.0.

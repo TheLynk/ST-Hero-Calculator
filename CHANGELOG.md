@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.24.1 — 2026-12-03
+
+- Objets récents : la date du jour vient maintenant d'une horloge en ligne (Cloudflare, puis timeapi.io), en UTC. Changer l'horloge de l'ordinateur ne fait plus apparaître les objets à venir. Hors ligne, l'outil prend la date de construction de la page. precalcul.bat fait de même et affiche la date utilisée.
+
 ## v1.24.0 — 2026-12-03
 
 - Objets récents absents du Google Sheet : l'outil les ajoute lui-même, avec leurs stats lues dans les fichiers du jeu (v26.12.0). Le Sheet a été rempli avec le jeu v26.11.0.

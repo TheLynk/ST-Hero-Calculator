@@ -101,16 +101,32 @@ function extractSheet(T,GM){
 }
 // signature des données de calcul (sans noms, images ni traductions)
 function dataVersion(D){
-  const s=JSON.stringify(D,(k,v)=>['fr','img','icon','uid','fam','typeFr','sheetVersion','relic','chest','chestBon'].includes(k)?undefined:v);
+  const s=JSON.stringify(D,(k,v)=>['fr','img','icon','uid','fam','typeFr','sheetVersion','relic','chest','chestBon','today','todayOnline'].includes(k)?undefined:v);
   let h1=0x811c9dc5,h2=0x1b873593;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^c,2246822519)}
   return ((h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0')).slice(0,12);
 }
+// date du jour lue sur une horloge en ligne (UTC), pas sur l'horloge de l'ordinateur (qu'on peut avancer).
+// 3 sources ; la 1re qui répond gagne. Sans réponse (hors ligne) : la date de secours (date de construction de la page).
+async function onlineDate(fallback){
+  const get=(u,f)=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok) throw new Error(r.status);return r.text()}).then(f);
+  const trace=t=>{const m=String(t).match(/ts=(\d+)/);if(!m) throw new Error('ts');return new Date(m[1]*1000)};
+  const src=[get('https://www.cloudflare.com/cdn-cgi/trace',trace),get('https://1.1.1.1/cdn-cgi/trace',trace),
+    get('https://timeapi.io/api/Time/current/zone?timeZone=UTC',t=>{const j=JSON.parse(t);return new Date(j.dateTime.slice(0,19)+'Z')})];
+  const late=new Promise((_,ko)=>setTimeout(()=>ko(new Error('délai')),4000));
+  try{const d=await Promise.race([Promise.any(src),late]);if(isNaN(d)) throw new Error('date');return {date:d.toISOString().slice(0,10),online:true}}
+  catch(e){return {date:fallback,online:false}}
+}
+// objets récents absents du Google Sheet : ajoutés depuis les fichiers du jeu à partir de leur date de sortie, tant que le Sheet ne les a pas.
+// today : date « AAAA-MM-JJ » de onlineDate (UTC). Les données du Sheet en cache restent sans ces objets.
+function addRecent(D,GM,today){
+  const have=new Set(D.items.map(i=>i.uid).filter(Boolean)),add=[];
+  for(const x of GM.extra||[]){const g=GM.items[x.name]||{};if(!g.uid||have.has(g.uid)||!(x.rel<=today)) continue;
+    const i={...x,unlock:'',gf:x.rel,uid:g.uid,fr:g.fr||x.name};if(g.img!=null) i.img=g.img;if(g.chest) i.chest=g.chest;if(g.mt) i.mt=g.mt;if(g.chestBon) i.chestBon=g.chestBon;
+    add.push(i);have.add(g.uid)}
+  return {...D,items:D.items.concat(add),today};
+}
 function enrich(D,GM){ // noms FR, images (données du jeu)
-  // objets récents absents du Google Sheet : ajoutés depuis les fichiers du jeu le jour de leur sortie (date locale), tant que le Sheet ne les a pas
-  {const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-   const have=new Set(D.items.map(i=>(GM.items[i.name]||{}).uid).filter(Boolean));
-   for(const x of GM.extra||[]){const u=(GM.items[x.name]||{}).uid;if(u&&!have.has(u)&&x.rel<=today){D.items.push({...x,unlock:'',gf:x.rel});have.add(u)}}}
-  for(const i of D.items.concat(D.enchants)){const g=GM.items[i.name];if(g){i.uid=g.uid;i.fr=g.fr;if(g.img!=null) i.img=g.img;if(g.relic) i.relic=1;if(g.chest) i.chest=g.chest;if(g.chestBon) i.chestBon=g.chestBon;if(g.mt) i.mt=g.mt}}
+for(const i of D.items.concat(D.enchants)){const g=GM.items[i.name];if(g){i.uid=g.uid;i.fr=g.fr;if(g.img!=null) i.img=g.img;if(g.relic) i.relic=1;if(g.chest) i.chest=g.chest;if(g.chestBon) i.chestBon=g.chestBon;if(g.mt) i.mt=g.mt}}
   for(const c of D.classes){const u=GM.alias[c.name]||c.name.toLowerCase().replace(/ /g,''),g=GM.classes[u];if(g){c.uid=u;c.fr=g.fr||c.name;if(g.icon!=null) c.icon=g.icon}}
   for(const s of D.skills){const g=GM.skills[s.name];if(g){s.fam=g.fam;s.fr=g.fr}}
   D.typeFr=GM.typeFr; return D;

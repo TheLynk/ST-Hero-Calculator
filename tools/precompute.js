@@ -9,8 +9,8 @@ const {Worker,isMainThread,parentPort,workerData}=require('worker_threads');
 const SRC=path.join(__dirname,'src');
 const rd=n=>fs.readFileSync(path.join(SRC,n),'utf8');
 function load(){ // charge sheet.js et core.js dans un contexte isolé
-  const cx={console,setTimeout,clearTimeout};vm.createContext(cx);
-  vm.runInContext(rd('sheet.js')+'\n;this.extractSheet=extractSheet;this.enrich=enrich;this.dataVersion=dataVersion;this.sheetVersionOf=sheetVersionOf;this.SHEETS=SHEETS;this.SHEET_ID=SHEET_ID;',cx);
+  const cx={console,setTimeout,clearTimeout,fetch};vm.createContext(cx);
+  vm.runInContext(rd('sheet.js')+'\n;this.extractSheet=extractSheet;this.enrich=enrich;this.dataVersion=dataVersion;this.sheetVersionOf=sheetVersionOf;this.onlineDate=onlineDate;this.addRecent=addRecent;this.SHEETS=SHEETS;this.SHEET_ID=SHEET_ID;',cx);
   vm.runInContext(rd('core.js')+'\n;this.stcCore=stcCore;',cx);
   return cx;
 }
@@ -45,6 +45,10 @@ if(!isMainThread){ // ----- travailleur : un cœur -----
     }
     D=cx.enrich(cx.extractSheet(T,GM),GM);
   }
+  // objets récents : date d'une horloge en ligne (comme la page) ; hors ligne, date de l'ordinateur
+  const loc=new Date().toISOString().slice(0,10),TD=await cx.onlineDate(loc);
+  D=cx.addRecent(D,GM,TD.date);
+  console.log('Date du jour          :',TD.date,TD.online?'(horloge en ligne)':'(HORS LIGNE : date de l\'ordinateur)','·',D.items.filter(i=>i.gf).length,'objets récents ajoutés');
   const DV=cx.dataVersion(D),FORMULA=cx.stcCore(JSON.parse(JSON.stringify(D))).FORMULA,version=DV+'-'+FORMULA;
   const sv=D.sheetVersion||'',vOf=k=>(sv.match(new RegExp(k+': v([\\d.]+)'))||[])[1]||'?';
   console.log('Version du pré-calcul :',version,'(données + formule de calcul)');

@@ -1,6 +1,16 @@
 {
- "version": "1.24.0",
+ "version": "1.24.1",
  "entries": [
+  {
+   "v": "1.24.1",
+   "date": "2026-12-03",
+   "fr": [
+    "Objets récents : la date du jour vient maintenant d'une horloge en ligne (Cloudflare, puis timeapi.io), en UTC. Changer l'horloge de l'ordinateur ne fait plus apparaître les objets à venir. Hors ligne, l'outil prend la date de construction de la page. precalcul.bat fait de même et affiche la date utilisée."
+   ],
+   "en": [
+    "Recent items: today's date now comes from an online clock (Cloudflare, then timeapi.io), in UTC. Changing the computer clock no longer shows upcoming items. Offline, the tool uses the page build date. precalcul.bat does the same and shows the date it uses."
+   ]
+  },
   {
    "v": "1.24.0",
    "date": "2026-12-03",
