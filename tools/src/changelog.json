@@ -1,6 +1,16 @@
 {
- "version": "1.27.12",
+ "version": "1.27.13",
  "entries": [
+  {
+   "v": "1.27.13",
+   "date": "2026-12-03",
+   "fr": [
+    "Champions, « Meilleur équipement des champions » : icônes du jeu sur les 3 objectifs (puissance, élément, horloge), sur les colonnes du tableau (puissance, élément, PV, ATK, DEF) et choix de la qualité par icônes, comme dans l'onglet Équipe."
+   ],
+   "en": [
+    "Champions, « Best champion gear »: game icons on the 3 goals (power, element, clock), on the table columns (power, element, HP, ATK, DEF) and quality chosen with icons, like in the Team tab."
+   ]
+  },
   {
    "v": "1.27.12",
    "date": "2026-12-03",

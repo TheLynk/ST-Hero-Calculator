@@ -1,5 +1,9 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.13 — 2026-12-03
+
+- Champions, « Meilleur équipement des champions » : icônes du jeu sur les 3 objectifs (puissance, élément, horloge), sur les colonnes du tableau (puissance, élément, PV, ATK, DEF) et choix de la qualité par icônes, comme dans l'onglet Équipe.
+
 ## v1.27.12 — 2026-12-03
 
 - Champions : icônes du jeu devant « Rang » (livre d'histoire du champion), « Renforts » (jeton du champion) et « Niveau » (insigne de niveau).
