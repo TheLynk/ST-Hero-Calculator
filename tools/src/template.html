@@ -309,14 +309,16 @@ const pct = v => v>1?v/100:v; // "30" -> 0.30, 0.3 -> 0.3
 /* ---------- réglages ---------- */
 D.classes.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${c.name} (${FR[c.family]}${c.promoted?', promu':''})`;$('cls').appendChild(o)});
 const AT=/*ATLAS*/null;
-const icoItem=(it,sz)=>{if(!it||it.img==null) return '';const c=AT.itemCols,i=it.img;return `<span class="ico${sz<40?' s':''}${it.relic&&sz>=40?' relic':''}" ${it.relic&&sz>=40?'title="Relique"':''} style="background-image:url(${AT.itemsImg});background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px"></span>`};
-const icoClass=(c,sz=36)=>c.icon==null?'':`<span class="cico" style="width:${sz}px;height:${sz}px;background-image:url(${AT.classesImg});background-size:${Object.keys(AT.classes).length*sz}px ${sz}px;background-position:-${c.icon*sz}px 0"></span>`;
+// une image d'atlas = une seule règle CSS (et non l'image recopiée dans chaque icône : des dizaines de Mo de texte sinon)
+const ACSS={},aCls=(k,u)=>{if(!ACSS[k]){ACSS[k]=1;const e=document.createElement('style');e.textContent='.'+k+'{background-image:url("'+u+'")}';document.head.appendChild(e)}return k};
+const icoItem=(it,sz)=>{if(!it||it.img==null) return '';const c=AT.itemCols,i=it.img;return `<span class="ico ${aCls('aI',AT.itemsImg)}${sz<40?' s':''}${it.relic&&sz>=40?' relic':''}" ${it.relic&&sz>=40?'title="Relique"':''} style="background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px"></span>`};
+const icoClass=(c,sz=36)=>c.icon==null?'':`<span class="cico ${aCls('aC',AT.classesImg)}" style="width:${sz}px;height:${sz}px;background-size:${Object.keys(AT.classes).length*sz}px ${sz}px;background-position:-${c.icon*sz}px 0"></span>`;
 const UIK={trans:'icon_global_transcendencentrack_color',power:'icon_global_power',hp:'icon_global_health',atk:'icon_global_attack',defense:'icon_global_defense',eva:'icon_global_evasion',
   q_common:'icon_global_quality_common',q_uncommon:'icon_global_quality_uncommon',q_flawless:'icon_global_quality_flawless',q_epic:'icon_global_quality_epic',q_legendary:'icon_global_quality_legendary',
   seedatk:'seedattack1',seeddef:'seeddef1',seedhp:'seedhp1',xp:'icon_worker_xp_bonus',craft:'icon_global_craft',chest:'icon_global_chest',crown:'icon_achievements_sp_vip01',
   gold:'icon_global_element_gold',starforge:'icon_global_battlepass_starforge_currency',relic:'icon_global_artifact',elall:'icon_global_element_all',paragon:'paragonsoul',book:'icon_global_collection_book_small'};
 const UA=/*UIATLAS*/null;
-const ui=(name,sz=22)=>{const i=UA.ui[UIK[name]||name];if(i==null) return '';const c=UA.uiCols;return `<span class="ui" style="width:${sz}px;height:${sz}px;background-image:url(${UA.uiImg});background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px" aria-hidden="true"></span>`};
+const ui=(name,sz=22)=>{const i=UA.ui[UIK[name]||name];if(i==null) return '';const c=UA.uiCols;return `<span class="ui ${aCls('aU',UA.uiImg)}" style="width:${sz}px;height:${sz}px;background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px" aria-hidden="true"></span>`};
 {const i=UA.ui[UIK.relic],c=UA.uiCols,s=document.documentElement.style;if(i!=null){s.setProperty('--relic',`url(${UA.uiImg})`);s.setProperty('--relic-size',`${c*18}px auto`);s.setProperty('--relic-pos',`-${(i%c)*18}px -${Math.floor(i/c)*18}px`)}}
 const elIco=(el,sz=22)=>ui('icon_global_element_'+(el==='Any'?'all':String(el).toLowerCase()),sz);
 // remplace les marques %%nom%% du HTML par les icônes du jeu

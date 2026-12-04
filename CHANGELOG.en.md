@@ -1,5 +1,14 @@
 # Changelog — ST Hero Calculator
 
+## v1.27.19 — 2026-12-04
+
+- Fix for the freeze of « Best champion gear » in « Barrier breaker » mode: each icon copied the full icon image. The result table went over the maximum text size (about 540 MB) and never showed. The icons now use one shared image. All the pages of the tool are also lighter and faster.
+- Champions, « Best champion gear »: the calculation runs one champion at a time. The progress shows (e.g. « 3/11 · Sia »). An error on one champion no longer stops the calculation: the tool shows the other results and names the champion with the error. The button is disabled during the calculation.
+
+## v1.27.18 — 2026-12-04
+
+- Champions, « Best champion gear »: the calculation is about 50 times faster (3 s instead of 50 s to 3 min). The page no longer seems frozen in « Barrier breaker » mode. The tool removes useless combinations before the calculation. The results do not change.
+
 ## v1.27.17 — 2026-12-03
 
 - Tool icon (the game's hero crest) in the browser tab and in front of the « ST Hero Calculator » title.

@@ -23,7 +23,7 @@ const TT={fr:{tabHero:'Héros',tabTeam:'Équipe et quêtes',tabChamps:'Champions
 const ELN={fire:['Feu','Fire'],water:['Eau','Water'],air:['Air','Air'],earth:['Terre','Earth'],light:['Lumière','Light'],dark:['Ténèbres','Dark']};
 const GRADE=['D','C','B','A','S','SSS'];
 const TA=/*TEAMATLAS*/null; // icônes du jeu : champions, compétences de chef, zones, âme de titan
-const ta=(n,sz=32)=>{if(!TA) return '';const i=TA.i[n];if(i==null) return '';const c=TA.cols;return `<span class="ui" style="display:inline-block;flex:none;width:${sz}px;height:${sz}px;background-image:url(${TA.img});background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px" aria-hidden="true"></span>`};
+const ta=(n,sz=32)=>{if(!TA) return '';const i=TA.i[n];if(i==null) return '';const c=TA.cols;return `<span class="ui ${aCls('aT',TA.img)}" style="display:inline-block;flex:none;width:${sz}px;height:${sz}px;background-size:${c*sz}px auto;background-position:-${(i%c)*sz}px -${Math.floor(i/c)*sz}px" aria-hidden="true"></span>`};
 window.STC_ta=ta;try{if(bestShown&&bestShown.R) renderStats(bestShown.R);if(man&&$('manual').open) manualCompute()}catch(e){} // icônes de « Toutes les stats » (onglet Héros)
 const AREA_ICO={lcog:'icon_quest_goldcity'}; // Tombeau doré : le jeu affiche la pyramide dorée (l'icône « lcog » du paquet UI est une grotte de glace)
 const areaIco=(f,sz)=>(AREA_ICO[f]&&ta(AREA_ICO[f],sz))||ta('icon_global_questarea_'+f+'_small',sz)||ta('FQ'+f,sz)||ta('fq'+f,sz)||ta('FQ'+f[0].toUpperCase()+f.slice(1),sz)||ta('icon_global_flashquest',sz);
@@ -318,9 +318,12 @@ function bestGear(u,mode,q,maxT){const v=cfg(u),c=SD.champs[u],lvl=Math.max(1,Ma
   // options distinctes d'un objet : même stats, même élément compté, même menace → une seule option
   const opts=it=>{const o=[],seen=new Set();for(const e of it.builtElem?[null]:[null,...elems]) for(const sp of it.builtSpirit?[null]:[null,...spir]){let pk;try{pk=makePick(ctx,it.name,e&&e.name,sp&&sp.name)}catch(x){continue}
       const x=pk.sfx||{},r={i:it.name,e:e?e.name:'',s:sp?sp.name:'',a:Math.round(pk.st.atk),d:Math.round(pk.st.def_),h:Math.round(pk.st.hp),ev:(pk.eva||0)+(x.eva||0)/100,el:pk.val||0,th:pk.s.threat||0,pa:(x.atkP||0)/100,pd:(x.defP||0)/100,ph:(x.hpP||0)/100,cr:(x.crit||0)/100};const k=[r.a,r.d,r.h,r.ev,r.el,r.th,r.pa,r.pd,r.ph,r.cr].join();if(!seen.has(k)){seen.add(k);o.push(r)}}return o};
-  const fams=D.items.filter(i=>i.type==='Familiar').flatMap(opts);let aur=D.items.filter(i=>i.type==='Aurasong');
+  // options dominées (≤ sur toutes les stats) retirées : le calcul croît avec chaque stat → même résultat, beaucoup plus vite
+  const DK=['a','d','h','ev','el','th','pa','pd','ph','cr'],pareto=(L,gk)=>{const by={};for(const r of L)(by[gk?gk(r):'']||(by[gk?gk(r):'']=[])).push(r);const out=[];
+    for(const G of Object.values(by)){G.sort((x,y)=>DK.reduce((n,k)=>n+y[k]-x[k],0));const keep=[];for(const r of G){if(!keep.some(k=>DK.every(d=>k[d]>=r[d]))) keep.push(r)}out.push(...keep)}return out};
+  const fams=pareto(D.items.filter(i=>i.type==='Familiar').flatMap(opts));let aur=D.items.filter(i=>i.type==='Aurasong');
   if(mode===2){const tm=n=>{const m=auraModI(n);return m&&m.time?m.time:1};const mn=Math.min(...aur.map(i=>tm(i.name)));aur=aur.filter(i=>tm(i.name)===mn)}
-  const aurs=aur.flatMap(opts),cf=b0.base&&(+[1,1.05,1.10,1.25][+v.tCCard||0]||1),elB=b0.el;
+  const aurs=pareto(aur.flatMap(opts),r=>r.i),cf=b0.base&&(+[1,1.05,1.10,1.25][+v.tCCard||0]||1),elB=b0.el;
   // tri rapide (approché), puis calcul exact des meilleurs
   const fast=(f,a)=>{const am=auraModI(a.i),s={atk:(b0.base.atk+f.a+a.a)*cf*(1+f.pa+a.pa),def:(b0.base.def+f.d+a.d)*cf*(1+f.pd+a.pd),hp:(b0.base.hp+f.h+a.h)*cf*(1+f.ph+a.ph),eva:c.eva+f.ev+a.ev,crit:c.cr+f.cr+a.cr,cm:c.cm,sk:b0.sk};const p=champPower(u,s,am,f.th+a.th);return {p,el:elB+f.el+a.el}};
   const exact=(g,am,th)=>{const s=run(g);return s?{s,p:champPower(u,s,am,th),el:s.el}:null};
@@ -420,13 +423,18 @@ function initChamps(){if(cInited){champLoad(edU);champFill();return} cInited=tru
   const gTxt=g=>g.map(x=>x.i&&ITEM[x.i]?`<span class="opg">${icoItem(ITEM[x.i],28)}<span><b>${esc(nm(ITEM[x.i]))}</b>${x.e&&ENCH[x.e]?'<span class="ope">'+icoItem(ENCH[x.e],24)+'<span>'+esc(nm(ENCH[x.e]))+'</span></span>':''}${x.s&&ENCH[x.s]?'<span class="ope">'+icoItem(ENCH[x.s],24)+'<span>'+esc(nm(ENCH[x.s]))+'</span></span>':''}</span></span>`:`<span class="opg alt">${TT.opNone}</span>`).join('');
   let opRes={};const opS=s=>`<span class="opst"><span class="cst">${ui('hp',18)}${fmt(s.hp)}</span><span class="cst">${ui('atk',18)}${fmt(s.atk)}</span><span class="cst">${ui('defense',18)}${fmt(s.def)}</span></span>`;
   $t('opRun').addEventListener('click',()=>{const m=$t('opMsg'),o=$t('opOut'),q=($t('opQ').querySelector('.on')||{dataset:{v:'3'}}).dataset.v,t=+$t('opT').value;m.textContent=TT.busy;o.innerHTML='';
-    setTimeout(()=>{const t0=performance.now();opRes={};const rows=Object.keys(SD.champs).map(u=>{const r=bestGear(u,opM,q,t);opRes[u]=r;if(!r||!r.best) return '';const b=r.best,c=r.cur,am=auraModI(b.g[1].i);
+    const t0=performance.now(),U=Object.keys(SD.champs),R=[],err=[];opRes={};$t('opRun').disabled=true;
+    const row=u=>{const r=bestGear(u,opM,q,t);opRes[u]=r;if(!r||!r.best) return '';const b=r.best,c=r.cur,am=auraModI(b.g[1].i);
       const d=c?b.p-c.p:0,elI=ui('icon_global_element_'+(SD.champs[u].el||'all'),18);return `<tr><td>${ta('icon_global_'+u,36)}<br><b>${esc(L(SD.champs[u].n))}</b></td><td>${gTxt(b.g)}${am?`<div class="alt" style="font-size:12px">${modTxt(am)}</div>`:''}</td>
         <td><span class="cst">${ui('power',18)}<b>${fmt(b.p)}</b></span>${c?`<br><span class="alt">${TT.opNow} ${fmt(c.p)}</span><br><b class="${d>0?'g5':'g3'}">${d>0?'+':''}${fmt(d)}</b>`:''}</td><td><span class="cst">${elI}<b>${fmt(b.el)}</b></span>${c?`<br><span class="alt">${TT.opNow} ${fmt(c.el)}</span>`:''}</td>
         <td>${opS(b.s)}</td><td><button type="button" class="opAp" data-u="${u}">${TT.opApply}</button></td></tr>`+(r.alt?(()=>{const x=r.alt,ax=auraModI(x.g[1].i);return `<tr class="opalt"><td class="alt">${TT.opAlt}</td><td>${gTxt(x.g)}${ax?`<div class="alt" style="font-size:12px">${modTxt(ax)}</div>`:''}</td>
-        <td><span class="cst">${ui('power',18)}<b>${fmt(x.p)}</b></span><br><b class="g5">+${fmt(x.p-b.p)}</b></td><td><span class="cst">${ui('icon_global_element_'+(SD.champs[u].el||'all'),18)}<b>${fmt(x.el)}</b></span><br><b class="g2">${fmt(x.el-b.el)}</b></td><td>${opS(x.s)}</td><td><button type="button" class="opAp" data-u="${u}" data-alt="1">${TT.opApply}</button></td></tr>`})():'')}).join('');
+        <td><span class="cst">${ui('power',18)}<b>${fmt(x.p)}</b></span><br><b class="g5">+${fmt(x.p-b.p)}</b></td><td><span class="cst">${ui('icon_global_element_'+(SD.champs[u].el||'all'),18)}<b>${fmt(x.el)}</b></span><br><b class="g2">${fmt(x.el-b.el)}</b></td><td>${opS(x.s)}</td><td><button type="button" class="opAp" data-u="${u}" data-alt="1">${TT.opApply}</button></td></tr>`})():'')};
+    // un champion à la fois : la page reste active, la progression s'affiche, une erreur n'arrête pas le calcul
+    const step=i=>{if(i<U.length){m.textContent=`${TT.busy} ${i+1}/${U.length} · ${L(SD.champs[U[i]].n)}`;setTimeout(()=>{try{R.push(row(U[i]))}catch(e){err.push(L(SD.champs[U[i]].n));console.error(e)}step(i+1)},0);return}
+      $t('opRun').disabled=false;const rows=R.join('');
       o.innerHTML=`<div class="tscroll"><table class="optab"><thead><tr><th>${TT.champ}</th><th>${TT.fam} · ${TT.aura}</th><th>${ui('power',18)} ${TT.opPow}</th><th>${ui('icon_global_element_all',18)} ${TT.el}</th><th>${ui('hp',18)} ${EN?'HP':'PV'} / ${ui('atk',18)} ATK / ${ui('defense',18)} DEF</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
-      m.textContent=`${TT.opModes[opM]} · ${(performance.now()-t0)/1000<1?'<1':Math.round((performance.now()-t0)/1000)} s`},30)});
+      m.textContent=`${TT.opModes[opM]} · ${(performance.now()-t0)/1000<1?'<1':Math.round((performance.now()-t0)/1000)} s`+(err.length?` · ${EN?'error for':'erreur pour'} ${err.join(', ')}`:'')};
+    setTimeout(()=>step(0),30)});
   $t('opOut').addEventListener('click',e=>{const b=e.target.closest('.opAp');if(!b) return;const u=b.dataset.u,r=opRes[u];if(!r||!r.best) return;const a=cGet(),c={...(a[u]||{})};
     const [f,au]=(b.dataset.alt?r.alt:r.best).g;Object.assign(c,{tFamI:f.i,tFamQ:f.q,tFamE:f.e,tFamS:f.s,tAurI:au.i,tAurQ:au.q,tAurE:au.e,tAurS:au.s});a[u]=c;try{localStorage.setItem(CSK,JSON.stringify(a))}catch(x){}
     if(edU===u){champLoad(u);champFill()}else cList();b.textContent='✓';$t('opMsg').textContent=TT.opApplied});

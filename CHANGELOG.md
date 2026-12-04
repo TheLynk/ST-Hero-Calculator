@@ -1,5 +1,14 @@
 # Journal des modifications — ST Hero Calculator
 
+## v1.27.19 — 2026-12-04
+
+- Correction du blocage de « Meilleur équipement des champions » en mode « Briseur de barrière » : chaque icône recopiait toute l'image des icônes. Le tableau des résultats dépassait la taille maximale d'un texte (environ 540 Mo) et ne s'affichait jamais. Les icônes utilisent maintenant une seule image partagée. Toutes les pages de l'outil sont aussi plus légères et plus rapides.
+- Champions, « Meilleur équipement des champions » : le calcul se fait un champion à la fois. La progression s'affiche (ex. « 3/11 · Sia »). Une erreur sur un champion n'arrête plus le calcul : l'outil affiche les autres résultats et nomme le champion en erreur. Le bouton est désactivé pendant le calcul.
+
+## v1.27.18 — 2026-12-04
+
+- Champions, « Meilleur équipement des champions » : le calcul est environ 50 fois plus rapide (3 s au lieu de 50 s à 3 min). La page ne semble plus bloquée en mode « Briseur de barrière ». L'outil retire les combinaisons inutiles avant le calcul. Les résultats ne changent pas.
+
 ## v1.27.17 — 2026-12-03
 
 - Icône de l'outil (le blason des héros du jeu) dans l'onglet du navigateur et devant le titre « ST Hero Calculator ».
