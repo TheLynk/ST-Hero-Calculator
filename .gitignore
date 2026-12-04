@@ -17,3 +17,4 @@ precalcul.bat
 tools/src/precomp.json.part*
 tools/src/precomp.old.json
 /_to_delete
+/Claude outputs*
